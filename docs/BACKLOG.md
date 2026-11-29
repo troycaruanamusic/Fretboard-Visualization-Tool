@@ -7,7 +7,7 @@ Planned and proposed work, in order. Source for §1–§3: `docs/reviews/Competi
 2. **Left-handed neck** (U3; §6.2). Mirror the fret axis on every neck, card and ruler; kept per browser. Effort M.
 3. **No CDN at launch; installable; works offline** (U14; §6.5, §6.7). Bundle React, precompile JSX (already on the Round G "what comes next" list), manifest and service worker. Effort M.
 4. **Saved paths → Saved views v1** (U11, with U6 and U8; §5). **Planned by TC (29 Nov); not built.** See §2 below.
-5. **Color-vision-safe CAGED option** (U13; §6.1). Mock-up with contrast figures first; added Dot colour choice; default palette unchanged. Effort S–M. Mock-up round first..
+5. **Color-vision-safe CAGED option** (U13; §6.1). Mock-up with contrast figures first; added Dot colour choice; default palette unchanged. Effort S–M. Mock-up round first.
 6. **Feedback address, dated change list, privacy paragraph** (U12, U16; §6.7). Effort S.
 7. **Naming and clearance round** (§6.6), docs only. Price model (U1) still open (HANDOFF §4).
 8. **Hands-on test**, seven users, five tasks (§7), after items 1–4 unless TC says otherwise.
