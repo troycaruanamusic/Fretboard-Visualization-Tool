@@ -1,4 +1,5 @@
-// Fretboard Trainer · the Chord tab (Build A, E9 model; mock-up call 6): Show = Voicing | All positions | In key.
+// Fretboard Trainer · the Chord tab (Build A, E9 model; mock-up call 6): Voicing | All positions | In key, as sub-tabs since
+// v0.50 (TC 29 Nov; was the bar's Show group).
 //   Voicing: one voicing on the neck, the list of the chord's voicings under it (Build C).
 //   All positions: the chord's tones across the neck (v0.41's Neck, Show: Chord).
 //   In key: the seven chords of the key in one voicing (v0.41's Chords page).
@@ -6,7 +7,7 @@
 import { KEY_NAME } from "../../core/notes.js";
 import { uniAcc } from "../../core/spelling.js";
 import { QUAL_COMMON, QUAL_MORE, DIATONIC } from "../../core/chords.js";
-import { Seg, Track, Grp, Sel, CHORD_LABELS } from "../../core/ui.jsx";
+import { Seg, Track, Grp, Sel, Tabs, LabelsGrp, CHORD_LABELS, INKEY_LABELS } from "../../core/ui.jsx";
 import { Board, KeyGroup, SizeGrp } from "./neck.jsx";
 import { ChordsPage } from "./chords.jsx";
 import { VoicingView } from "./atlaschords.jsx";
@@ -27,15 +28,20 @@ export function ChordGroups({ cfg, update, onChange = () => {} }) {
   );
 }
 
-export function ChordPage({ tuning, cfg, update, globals, cshow, setCshow, ch, setCh, at, setAt, onAll }) {
-  const { keyRoot, keyMode, arpMode, diaLabel, root } = cfg;
-  const show = (
-    <Grp cap="Show">
-      <Track label="Show" cols={3}>{SHOWS.map(([k, l]) => <Seg key={k} active={cshow === k} onClick={() => setCshow(k)}>{l}</Seg>)}</Track>
-    </Grp>
+export function ChordPage(props) {
+  return (
+    <React.Fragment>
+      <Tabs label="Chord views" sub items={SHOWS} value={props.cshow} onChange={props.setCshow} />
+      <ChordView {...props} />
+    </React.Fragment>
   );
+}
+
+function ChordView({ tuning, cfg, update, globals, cshow, ch, setCh, at, setAt, onAll }) {
+  const { keyRoot, keyMode, arpMode, diaLabel, root } = cfg;
+  const show = null;
   // In key: Neck size applies; Frets does not (the ladders walk the whole neck; Build C).
-  if (cshow === "inkey") return <ChordsPage tuning={tuning} cfg={cfg} update={update} ch={ch} setCh={setCh} labelMode={globals.labelMode} setLabelMode={globals.setLabelMode} size={globals.neckSize} lead={<React.Fragment>{show}<KeyGroup cfg={cfg} update={update} names={KEY_NAME[keyMode].map((n, i) => [i, uniAcc(n)])} /></React.Fragment>} tail={<SizeGrp globals={globals} />} />;
+  if (cshow === "inkey") return <ChordsPage tuning={tuning} cfg={cfg} update={update} ch={ch} setCh={setCh} labelMode={globals.labelMode} setLabelMode={globals.setLabelMode} size={globals.neckSize} lead={<React.Fragment>{show}<KeyGroup cfg={cfg} update={update} names={KEY_NAME[keyMode].map((n, i) => [i, uniAcc(n)])} /></React.Fragment>} tail={<React.Fragment><SizeGrp globals={globals} /><LabelsGrp value={globals.labelMode} set={globals.setLabelMode} opts={INKEY_LABELS} /></React.Fragment>} />;
   const clearLit = () => setAt((a) => ({ ...a, clit: null }));
   if (cshow === "voicing") return <VoicingView tuning={tuning} cfg={cfg} at={at} setAt={setAt} globals={globals} onAll={onAll} lead={<React.Fragment>{show}<ChordGroups cfg={cfg} update={update} onChange={clearLit} /></React.Fragment>} />;
 

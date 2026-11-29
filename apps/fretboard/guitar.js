@@ -11,8 +11,10 @@ export function colPx(frets) {
 // Neck size (Build C, E9 model; TC 25 Nov: M is v0.43's neck, S and L about 15 % either side, kept per browser like Theme).
 // String row height, note tile (chord tones and the shape's notes), small tile (other scale notes, open squares), the In key
 // ladder's outlined shapes, label size (never under 11 px), string-label column, inlay dot, the × at the nut, column scale.
-export const NECK_SIZES = [["S", "Small"], ["M", "Medium"], ["L", "Large"]];
+// XS (v0.50, TC 29 Nov): one step below S, about 28 % under M.
+export const NECK_SIZES = [["XS", "Extra small"], ["S", "Small"], ["M", "Medium"], ["L", "Large"]];
 export const NECK = {
+  XS: { cellH: 33, tile: 23, small: 18, ladder: 19, font: 11, labW: 22, inlay: 8, mute: 11, k: 0.72 },
   S: { cellH: 39, tile: 26, small: 20, ladder: 22, font: 11, labW: 26, inlay: 9, mute: 13, k: 0.85 },
   M: { cellH: 46, tile: 30, small: 24, ladder: 26, font: 11, labW: 30, inlay: 11, mute: 15, k: 1 },
   L: { cellH: 53, tile: 34, small: 28, ladder: 30, font: 12, labW: 34, inlay: 13, mute: 17, k: 1.15 },
@@ -30,12 +32,29 @@ export function neckCols(tuning, g, lo = 0, hi = tuning.frets) {
 }
 // Frets (Build C, E9 model; mock-up of 25 Nov): the part of the neck shown. The necks draw only these frets and the lists under
 // them keep only what fits inside (TC, 25 Nov). One setting for the Scale and Chord tabs, in the link.
-export const FRET_RANGES = [["0-21", "0–21"], ["0-12", "0–12"], ["0-7", "0–7"], ["5-12", "5–12"], ["7-15", "7–15"], ["12-21", "12–21"]];
+// v0.50 (TC 29 Nov): Full neck, 0–15, or a window of 5 or 7 frets that slides a fret at a time (key w5-3 = frets 3–7). The
+// v0.44–v0.49 ranges read as 0–15 (0-12) or Full (the rest).
+export const FRET_MENU = [["0-21", "Full neck"], ["0-15", "0–15"], ["w5", "5-fret window"], ["w7", "7-fret window"]];
 export const FULL_RANGE = "0-21";
+export const WINDOWS = [5, 7];
+export const windowKey = (n, lo) => `w${n}-${Math.max(0, lo)}`;
+export const fretKind = (key) => (/^w(\d)/.test(key || "") ? "w" + key[1] : key === "0-15" ? "0-15" : "0-21");
+// A link's Frets value: a menu range or a window; anything else (an older range) as listed above, or undefined.
+export function fretsIn(v) {
+  if (v === "0-21" || v === "0-15") return v;
+  const m = /^w([57])-(\d{1,2})$/.exec(v);
+  if (m) return v;
+  if (v === "0-12") return "0-15";
+  return /^\d{1,2}-\d{1,2}$/.test(v) ? "0-21" : undefined;
+}
 export function rangeOf(tuning, key) {
-  const m = /^(\d+)-(\d+)$/.exec(key || "");
-  const lo = m ? Math.min(+m[1], tuning.frets) : 0, hi = m ? Math.min(+m[2], tuning.frets) : tuning.frets;
-  return { key, lo, hi, full: lo === 0 && hi === tuning.frets, label: `${lo}–${hi}` };
+  const w = /^w([57])-(\d+)$/.exec(key || "");
+  if (w) {
+    const n = +w[1], top = tuning.frets, lo = Math.min(+w[2], top - n + 1), hi = lo + n - 1;
+    return { key: windowKey(n, lo), n, lo, hi, top, full: false, label: `${lo}–${hi}` };
+  }
+  const hi = key === "0-15" ? Math.min(15, tuning.frets) : tuning.frets;
+  return { key: hi === tuning.frets ? FULL_RANGE : key, n: 0, lo: 0, hi, top: tuning.frets, full: hi === tuning.frets, label: `0–${hi}` };
 }
 // Cells inside the range.
 export const inRange = (r, cells) => cells.every((c) => c.f >= r.lo && c.f <= r.hi);

@@ -4,11 +4,11 @@ import { useMemo, useEffect } from "../../core/react.js";
 import { THEME } from "../../core/theme.js";
 import { toggle } from "../../core/util.js";
 import { NOTES_SHARP, NOTES_FLAT, LETTERS } from "../../core/notes.js";
-import { DEG_LABEL, DEG_OVERRIDE, MODE_NAME, KEY_DEG, MODE_IV, MODE_Q, scaleCT, scopeIntervals } from "../../core/scales.js";
+import { DEG_LABEL, DEG_OVERRIDE, MODE_NAME, modeTitle, KEY_DEG, MODE_IV, MODE_Q, scaleCT, scopeIntervals } from "../../core/scales.js";
 import { accs, spellAt, keySpelling, autoLetter, neckLetter } from "../../core/spelling.js";
 import { QUAL_NAME } from "../../core/chords.js";
-import { Seg, Track, Btn, Bar, Grp, Sel, Labels, Chip, ClearAll } from "../../core/ui.jsx";
-import { MARKERS, inlayAt, neckOf, neckCols, FRET_RANGES, NECK_SIZES } from "./guitar.js";
+import { Seg, Track, Btn, Bar, Grp, Sel, LabelsGrp, Chip, ClearAll } from "../../core/ui.jsx";
+import { MARKERS, inlayAt, neckOf, neckCols, FRET_MENU, fretKind, windowKey, NECK_SIZES } from "./guitar.js";
 import { NEUTRAL_CT, NEUTRAL_OTHER, POS_COLOR, POS_TINT, HATCH, POS_MAJOR, POS_MINOR, CAGED_ANCHOR } from "./caged.js";
 import { TILE, ROOT } from "../../core/marker.js";
 import { keyPatch } from "./state.js";
@@ -31,13 +31,28 @@ export function KeyGroup({ cfg, update, view = cfg, names = null }) {
 
 // Frets and Neck size (Build C, E9 model; mock-up of 25 Nov): two bar groups for every neck of the Scale and Chord tabs.
 // Frets is the part of the neck shown (the lists keep what fits inside it); Neck size scales the neck (kept per browser).
+// Frets (v0.50, TC 29 Nov): Full neck, 0–15, or a 5- or 7-fret window that ‹ › slide a fret at a time across the neck.
 export function FretsGrp({ globals }) {
-  return <Grp cap="Frets"><Sel label="Fret range" value={globals.range.key} options={FRET_RANGES} onChange={(v) => globals.setRange(v)} /></Grp>;
+  const r = globals.range, kind = fretKind(r.key);
+  const pick = (v) => globals.setRange(v === "w5" || v === "w7" ? windowKey(+v.slice(1), r.lo) : v);
+  const slide = (d) => globals.setRange(windowKey(r.n, r.lo + d));
+  return (
+    <Grp cap="Frets">
+      <Sel label="Frets" value={kind} options={FRET_MENU} onChange={pick} />
+      {r.n > 0 && (
+        <span className="stepper" role="group" aria-label="Window">
+          <Btn onClick={() => slide(-1)} disabled={r.lo <= 0} aria-label="Window down a fret">‹</Btn>
+          <span className="stepval" aria-live="polite" data-window>{r.label}</span>
+          <Btn onClick={() => slide(1)} disabled={r.hi >= r.top} aria-label="Window up a fret">›</Btn>
+        </span>
+      )}
+    </Grp>
+  );
 }
 export function SizeGrp({ globals }) {
   return (
     <Grp cap="Neck size">
-      <Track label="Neck size" cols={3}>{NECK_SIZES.map(([k, l]) => <Seg key={k} active={globals.neckSize === k} onClick={() => globals.setNeckSize(k)} aria-label={l}>{k}</Seg>)}</Track>
+      <Track label="Neck size" cols={NECK_SIZES.length}>{NECK_SIZES.map(([k, l]) => <Seg key={k} active={globals.neckSize === k} onClick={() => globals.setNeckSize(k)} aria-label={l}>{k}</Seg>)}</Track>
     </Grp>
   );
 }
@@ -417,7 +432,7 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
   const rootName = noteName(root, root);
   const summary = scope === "arpeggio"
     ? (arp === "triad" ? `${rootName} ${tonality}` : arp === "dim" ? `${rootName} diminished` : arp === "aug" ? `${rootName} augmented` : rootName + QUAL_NAME[arp])
-    : scope === "scale" ? `${rootName} ${MODE_NAME[mode]}`
+    : scope === "scale" ? `${rootName} ${modeTitle(mode)}`
     : scope === "blended" ? `${rootName} major and minor pentatonic`
     : `${rootName} ${tonality} ${scope}`;
 
@@ -435,9 +450,10 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
 
   return (
     <div>
-      {/* The bar (Build A, E9 model): the tab's groups, then Position (Chord tab; the Scale tab lists the windows, Build B) and More. */}
-      <Bar>
-        {lead}
+      {/* The bar in two rows on every view (v0.50, TC 29 Nov): what is shown (the tab's groups), then how it is shown
+          (Position on the Chord tab, Frets, Neck size, Labels, More). */}
+      <Bar label="Choose">{lead}</Bar>
+      <Bar label="Display">
         {posInBar && <Grp cap="Position">
           {/* Seven equal cells: the shape letter as the label, its number small, the colour as the underline (mock-up C).
               The number is 11 px, the floor (BR-05); the accessible name stays "1 C". */}
@@ -449,8 +465,9 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
         </Grp>}
         <FretsGrp globals={globals} />
         <SizeGrp globals={globals} />
+        <LabelsGrp value={labelMode} set={setLabelMode} opts={labelOpts} />
         <Grp cap="More">
-          <Btn onClick={() => setMore((m) => !m)} aria-expanded={more} aria-controls="bar-more" aria-label="More: strings, notes, focus, other notes, dot colour">Strings · Notes · Focus{drop}</Btn>
+          <Btn onClick={() => setMore((m) => !m)} aria-expanded={more} aria-controls="bar-more" aria-label="More: strings, tones, focus, other notes, dot colour">Strings · Tones · Focus{drop}</Btn>
         </Grp>
       </Bar>
       {more && (
@@ -463,8 +480,9 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
               </Track>
             </Grp>
             {/* Was the Isolate chord tones toggle: same state, unavailable in All (IA-01). */}
-            <Grp cap="Notes">
-              <Track label="Notes" cols={2}>
+            {/* Tones (v0.50; was Notes, which Labels also uses). */}
+            <Grp cap="Tones">
+              <Track label="Tones" cols={2}>
                 <Seg active={!isolate || interlock} disabled={interlock} onClick={() => setIsolate(false)}>All</Seg>
                 <Seg active={isolate && !interlock} disabled={interlock} onClick={() => setIsolate(true)}>Chord tones</Seg>
               </Track>
@@ -498,13 +516,12 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
         </div>
       )}
 
-      {/* Summary row and board; sticky on an upright phone (RS-03). Labels sits at the right end of the summary row. */}
+      {/* Summary row and board; sticky on an upright phone (RS-03). Labels is in the bar (v0.50). */}
       <div ref={boardRef} className="boardwrap">
         <div className="sumrow">
           <span data-summary className="text-sm font-semibold text-body">{summary}</span>
           {chips.map(([t, clear]) => <Chip key={t} text={t} onClear={clear} />)}
           {chips.length > 0 && <ClearAll onClick={clearAll} />}
-          <Labels value={labelMode} set={setLabelMode} opts={labelOpts} />
         </div>
         <div ref={scrollRef} className="overflow-x-auto pb-2 rounded-xl" style={{ background: THEME.panel2 }}>
           <div className="grid p-3" style={{ gridTemplateColumns: COLS, width: "100%", minWidth: "min-content" }}>
