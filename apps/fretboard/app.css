@@ -45,8 +45,9 @@
   }
   .sumrow{display:flex;align-items:center;gap:8px;min-height:34px;overflow-x:auto;white-space:nowrap;margin-bottom:8px}
   @media (pointer:coarse){.sumrow{min-height:44px}}
-  /* Below 700 px the summary line wraps, so a long In key summary and Labels both stay on screen (Build A). */
-  @media (max-width:699px){.sumrow{flex-wrap:wrap;white-space:normal;overflow:visible}}
+  /* Below 700 px the summary line wraps, so a long In key summary and Labels both stay on screen (Build A). Labels (a menu
+     there, v0.49) stays on the summary's line; filter chips wrap below. */
+  @media (max-width:699px){.sumrow{flex-wrap:wrap;white-space:normal;overflow:visible}.sumrow>*{order:2}.sumrow>[data-summary]{order:0}.sumrow>.labs{order:1}}
   .boardwrap{background:var(--bg);padding-bottom:8px}
   /* Sticky on a phone held upright, so the result of a tap stays on screen (RS-03). */
   @media (max-width:899px) and (min-height:600px){.boardwrap{position:sticky;top:0;z-index:10}}

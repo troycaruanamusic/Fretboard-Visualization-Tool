@@ -61,7 +61,7 @@ export function ScalePage({ tuning, cfg, update, globals, at, setAt }) {
     chip: `${chosen.name}${chosen.nps ? " " + chosen.nps : ""} · ${chosen.fretsTxt}` } : null;
   return (
     <Board tuning={tuning} cfg={cfg} update={update} globals={globals} lead={<ScaleGroups cfg={cfg} update={update} />} boardRef={boardRef}
-      posInBar={false} path={path} stepCell={stepCell} onClearPath={whole}
+      posInBar={false} path={path} stepCell={stepCell} onClearPath={whole} lowCopies={at.pcopy !== "all"}
       foot={<PathPanel tuning={tuning} data={data} at={at} setAt={setAt} onPick={(r) => pick(r)} onWhole={whole} labelMode={globals.labelMode} />}>
       <PathList tuning={tuning} cfg={cfg} data={data} at={at} setAt={setAt} onPick={(r) => pick(r, true)} labelMode={globals.labelMode} range={globals.range} />
     </Board>

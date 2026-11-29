@@ -9,7 +9,7 @@ import { CH_QUALS, CH_TYPE_KEYS, CH_FRETS, chIvs, chTon } from "./chordshapes.js
 import { FRET_RANGES, FULL_RANGE } from "./guitar.js";
 import { STANDARD } from "./tunings.js";
 import { emptyShape, shapeTok, shapeIn } from "./identify.js";
-import { PATH_DEFAULTS, pathStrOk } from "./pathlist.jsx";
+import { PATH_DEFAULTS, pathStrOk, pathSetOk } from "./pathlist.jsx";
 
 const STR_TOK = ["13", "24", "35", "46"];
 const STR7_TOK = ["14", "25", "36"];
@@ -103,12 +103,16 @@ const URL_FIELDS = [
   ["list", "at", "pl", "runs", String, oneOf("runs", "pos")],
   ["path", "at", "pid", null, String, (v) => (/^\d{1,2}-\d{1,2}-[1-9]{1,8}$/.test(v) ? v : undefined)],
   ["step", "at", "pstep", 0, (v) => String(v + 1), (v) => { const n = intIn(1, 24)(v); return n === undefined ? undefined : n - 1; }],
-  ["sort", "at", "psort", "lo", String, oneOf("path", "strs", "nps", "lo", "span", "start", "pos", "src")],
+  ["sort", "at", "psort", "lo", String, oneOf("path", "strs", "nps", "lo", "span", "start", "pos")],
   ["desc", "at", "pdesc", false, () => "1", (v) => (v === "1" ? true : undefined)],
   ["pstr", "at", "pstr", "all", String, (v) => (v === "all" ? v : ((n) => ([1, 2, 3, 5, 6].includes(n) ? n : undefined))(intIn(1, 6)(v)))],
   ["oct", "at", "poct", 1, String, intIn(1, 2)],
   ["start", "at", "pstart", "root", String, oneOf("root", "any")],
-  ["pspan", "at", "pspan", "any", String, oneOf("any", "5")],
+  // v0.49: Span is exact (pspan=7: runs spanning 7 frets; was any or 5 for ≤ 5), Set the string set (the lowest string's place,
+  // 0 = low E) and Octave up (copies=shown; hidden by default).
+  ["pspan", "at", "pspan", "any", String, (v) => (v === "any" ? v : intIn(0, 21)(v))],
+  ["pset", "at", "pset", "any", String, (v) => (v === "any" ? v : intIn(0, 5)(v))],
+  ["octup", "at", "pcopy", "low", () => "shown", (v) => (v === "shown" ? "all" : undefined)],
   ["view", "at", "pview", "rows", String, oneOf("rows", "cards")],
 ];
 const URL_DEFAULT = {
@@ -180,6 +184,7 @@ export function queryToState(search) {
   // keeps only the string counts its Octaves can have, as the control does.
   if (st.at.pid) st.cfg.pos = null;
   if (!pathStrOk(st.at.poct, st.at.pstr)) st.at.pstr = "all";
+  if (!pathSetOk(STANDARD.strings, st.at.pstr, st.at.pset)) st.at.pset = "any";
   // v0.43's voicing types (Build C): a link with one type opens on that Type; several or none open on All.
   if (!q.has("ctype") && st.lg.vt && st.lg.vt.length === 1) st.at.ctype = st.lg.vt[0];
   // A 3-note chord has no 3rd inversion; the control drops it, so a hand-edited link does too.
