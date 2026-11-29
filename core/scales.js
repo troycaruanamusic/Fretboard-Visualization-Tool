@@ -20,6 +20,11 @@ export const KEY_DEG = {
 // The seven modes of major in parent order (IA-review decision 4), in any key, numbered from the mode root; harmonic and
 // melodic minor under Other scales. A mode sets Major or Minor by its 3rd (Round 4b), so windows and chord tones follow it.
 export const MODES = [["ionian","Ionian"],["dorian","Dorian"],["phrygian","Phrygian"],["lydian","Lydian"],["mixolydian","Mixolydian"],["aeolian","Aeolian"],["locrian","Locrian"]];
+// The Scale tab's Mode menu and titles (v0.50, TC 29 Nov): Ionian and Aeolian also named as the major and minor scale, for
+// players who know them by those names. The Modes chart keeps the mode names alone.
+const MODE_TITLE = { ionian: "Major / Ionian", aeolian: "Minor / Aeolian" };
+export const modeTitle = (k) => MODE_TITLE[k] || MODE_NAME[k];
+export const MODE_MENU = MODES.map(([k, l]) => [k, MODE_TITLE[k] || l]);
 // Build D (TC 25 Nov, the parked scale types; 26 Nov: both diminished scales): Lydian dominant, altered, Phrygian dominant,
 // diminished half-whole and whole-half, whole tone, after the two minor scales in the Scale menu.
 export const OTHER_SCALES = [["harmonic","Harmonic minor"],["melodic","Melodic minor"],

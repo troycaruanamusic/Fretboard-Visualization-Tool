@@ -1,6 +1,6 @@
 // Fretboard Trainer · the Scale tab (Build A and B, E9 model): Key, Scale and Mode in the bar, the neck, the panel under it
 // (what is on the neck, ▲ ▼, ‹ ›) and the list of paths and positions (Build B; it replaced the scale cards).
-import { MODES, OTHER_SCALES, MODE_Q } from "../../core/scales.js";
+import { MODE_MENU, OTHER_SCALES, MODE_Q } from "../../core/scales.js";
 import { Grp, Sel } from "../../core/ui.jsx";
 import { Board, KeyGroup } from "./neck.jsx";
 import { usePathRows, stepsOf, PathPanel, PathList } from "./pathlist.jsx";
@@ -27,7 +27,7 @@ export function ScaleGroups({ cfg, update }) {
       <KeyGroup cfg={cfg} update={update} />
       <Grp cap="Scale"><Sel label="Scale" value={scaleValue(cfg)} options={SCALES} onChange={pick} /></Grp>
       {/* Mode: only for the seven-note scale of the modes (mock-up call 5). */}
-      {scope === "scale" && !OTHER_KEYS.includes(mode) && <Grp cap="Mode"><Sel label="Mode" value={mode} options={MODES} onChange={(v) => update(modePatch(cfg, v))} /></Grp>}
+      {scope === "scale" && !OTHER_KEYS.includes(mode) && <Grp cap="Mode"><Sel label="Mode" value={mode} options={MODE_MENU} onChange={(v) => update(modePatch(cfg, v))} /></Grp>}
     </React.Fragment>
   );
 }

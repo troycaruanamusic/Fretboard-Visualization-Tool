@@ -3,7 +3,7 @@ import { useState, useEffect } from "../../core/react.js";
 import { THEME, storedTheme, applyTheme } from "../../core/theme.js";
 import { MODE_Q } from "../../core/scales.js";
 import { normSpell } from "../../core/spelling.js";
-import { Seg, Track, Btn, useMedia, PHONE_Q } from "../../core/ui.jsx";
+import { Btn, Tabs, useMedia, PHONE_Q } from "../../core/ui.jsx";
 import { keyPatch } from "./state.js";
 import { Help } from "./help.jsx";
 import { ScalePage } from "./scale.jsx";
@@ -160,15 +160,14 @@ function FretboardTrainer() {
           Tuning and Clear are out. On a phone: title, Theme, Copy link and Help on one row, the tabs on the next. */}
       <header className="head">
         <h1 className="text-xl font-bold text-body" style={{ margin: 0, whiteSpace: "nowrap" }}>Fretboard Trainer</h1>
-        <nav className="pagenav" aria-label="Tabs">
-          <Track label="Tab" cols={4}>{TABS.map(([k, l]) => <Seg key={k} active={page === k && !help} onClick={() => go(k)}>{l}</Seg>)}</Track>
-        </nav>
         <div className="hbtns">
           <ThemeMenu theme={theme} setTheme={setTheme} phone={phone} />
           <Btn onClick={copyLink} aria-live="polite" className="btn copyl text-sm transition-colors">{copied || "Copy link"}</Btn>
           <Btn onClick={() => setHelp((h) => !h)} aria-pressed={help} className="btn text-sm transition-colors">Help</Btn>
         </div>
       </header>
+      {/* The tabs (v0.50, TC 29 Nov): a tab bar of their own under the head, so they read as places, not as settings. */}
+      <nav aria-label="Tabs"><Tabs label="Tabs" items={TABS} value={help ? null : page} onChange={(k) => go(k)} /></nav>
 
       {help ? <Help onExample={applyPreset} />
         : page === "scale" ? <ScalePage tuning={tuning} cfg={cfg} update={up} globals={globals} at={at} setAt={setAt} />

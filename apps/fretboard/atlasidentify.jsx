@@ -3,7 +3,7 @@
 // identify.js.
 import { useMemo, useEffect } from "../../core/react.js";
 import { THEME } from "../../core/theme.js";
-import { Btn, Labels, useMedia, PHONE_Q } from "../../core/ui.jsx";
+import { Btn, Bar, LabelsGrp, useMedia, PHONE_Q } from "../../core/ui.jsx";
 import { CardGrid, AtlasCard } from "../../core/atlas.jsx";
 import { TILE, ROOT } from "../../core/marker.js";
 import { MARKERS, colPx, inlayAt } from "./guitar.js";
@@ -141,7 +141,6 @@ export function IdentifyPage({ tuning, at, setAt, labelMode, setLabelMode, onOpe
   }, [tuning, chosen && chosen.id, shape.join(","), range.key]);
 
   const toChords = () => toVoicings(chosen.root, chosen.q);
-  const labels = <Labels value={labelMode} set={setLabelMode} />;
   const shapeBtns = (u, c) => (
     <span className="flex" style={{ gap: 8 }}>
       <Btn onClick={undo} disabled={!HIST.length}>{u}</Btn>
@@ -152,10 +151,11 @@ export function IdentifyPage({ tuning, at, setAt, labelMode, setLabelMode, onOpe
 
   return (
     <React.Fragment>
+      {/* The bar (v0.50): Labels in the same place as on the other tabs. */}
+      <Bar><LabelsGrp value={labelMode} set={setLabelMode} /></Bar>
       <section className="card" aria-label="Your shape" data-ishape>
         <div className="ihead">
           <h2>Your shape{!phone && <span className="text-muted" style={{ fontWeight: 500, fontSize: 12.5 }}>{TAP_HINT}</span>}</h2>
-          {labels}
         </div>
         <TapBoard tuning={tuning} shape={shape} setShape={setShape} dotOf={dotOf} />
         {!empty && (

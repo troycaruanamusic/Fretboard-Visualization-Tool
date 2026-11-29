@@ -4,7 +4,7 @@
 // a window row sets the board's Position as the bar did (all copies, gap fill; TC 25 Nov), All keeps the five together.
 import { useMemo, useEffect, useState } from "../../core/react.js";
 import { THEME } from "../../core/theme.js";
-import { MODE_NAME, scopeIntervals } from "../../core/scales.js";
+import { modeTitle, scopeIntervals } from "../../core/scales.js";
 import { atScale } from "../../core/atlas.jsx";
 import { Seg, Track, Btn, Bar, Grp, Sel, ClearAll, Stepper } from "../../core/ui.jsx";
 import { TILE, ROOT } from "../../core/marker.js";
@@ -13,15 +13,30 @@ import { POS_COLOR, POS_MAJOR, POS_MINOR, CAGED_ANCHOR, winsAt, coverWins } from
 import { FILL_LAYERS, windowCopies } from "./neck.jsx";
 import { pathScale, scalePaths, scale3nps } from "./paths.js";
 
-// v0.49 (TC 29 Nov): pspan is an exact span in frets ("any" or a number; was "≤ 5"); pset the string set (the lowest
-// string's place, low to high, for the chosen Strings count); pcopy Octave up: "low" hides a copy 12 frets above another
-// that is shown, "all" shows every copy.
-export const PATH_DEFAULTS = { pl: "runs", pid: null, pstep: 0, psort: "lo", pdesc: false, pstr: "all", pset: "any", poct: 1, pstart: "root", pspan: "any", pview: "rows", pcopy: "low" };
-const FILTER_KEYS = ["pstr", "pset", "poct", "pstart", "pspan"];
-const STR_OPTS = { 1: [["all", "All"], [1, "1"], [2, "2"], [3, "3"]], 2: [["all", "All"], [5, "5"], [6, "6"]] };
-export const pathStrOk = (oct, v) => STR_OPTS[oct].some(([k]) => k === v);
-// A string set fits the Strings count: its lowest string's place plus the count stays on the neck (and there is a choice).
-export const pathSetOk = (strings, str, set) => set === "any" || (typeof str === "number" && str < strings && set >= 0 && set + str <= strings);
+// v0.49 (TC 29 Nov): pspan is an exact span in frets ("any" or a number; was "≤ 5"); pcopy Octave up: "low" hides a copy 12
+// frets above another that is shown, "all" shows every copy.
+// v0.50 (TC 29 Nov): runs start on the root only (Starts on: Any note is gone). Strings is one menu in string numbers, as on
+// the Chord tab: "all", "n3" (any three strings), or a set, "2-4" (strings 2 to 4) or "5" (string 5 alone).
+export const PATH_DEFAULTS = { pl: "runs", pid: null, pstep: 0, psort: "lo", pdesc: false, pstr: "all", poct: 1, pspan: "any", pview: "rows", pcopy: "low" };
+const FILTER_KEYS = ["pstr", "poct", "pspan"];
+const COUNT_WORD = { 1: "one string", 2: "two strings", 3: "three strings", 5: "five strings", 6: "six strings" };
+const setTok = (a, b) => (a === b ? String(a) : `${a}-${b}`);
+const setsOf = (strings, k) => Array.from({ length: strings - k + 1 }, (_, i) => setTok(i + 1, i + k));
+// The Strings menu for 1 or 2 octaves: per string count, Any, then each adjacent set.
+export function strMenu(strings, oct) {
+  const ks = oct === 1 ? [1, 2, 3] : [5, 6];
+  return [["all", "All"], ...ks.map((k) => ({ group: COUNT_WORD[k][0].toUpperCase() + COUNT_WORD[k].slice(1),
+    items: [...(k < strings ? [["n" + k, `Any ${k} string${k === 1 ? "" : "s"}`]] : []), ...setsOf(strings, k).map((t) => [t, t.replace("-", "–")])] }))];
+}
+export const pathStrOk = (oct, v, strings = 6) => strMenu(strings, oct).some((o) => (Array.isArray(o) ? o[0] === v : o.items.some(([k]) => k === v)));
+// A row's strings as numbers: lowest number first, "2–4", or one number.
+const strNums = (strs) => { const ns = strs.map((s) => s + 1); return [Math.min(...ns), Math.max(...ns)]; };
+const strMatch = (tok, r) => {
+  if (tok === "all") return true;
+  if (tok[0] === "n") return r.strs.length === +tok.slice(1);
+  const [a, b = a] = tok.split("-").map(Number), [x, y] = strNums(r.strs);
+  return x === a && y === b;
+};
 // Octave up: Hidden. A row whose first note is 12 frets above the first note of a row with the same shape is left out.
 const dropUp = (rows) => {
   const ids = new Set(rows.map((r) => r.id));
@@ -37,7 +52,7 @@ export const winFill = (ws) => (ws.length > 1 ? `linear-gradient(135deg, ${POS_C
 export function listScale(cfg) {
   const sc = pathScale(cfg);
   const at = atScale(cfg.keyRoot, cfg.keyMode, cfg.scope, cfg.mode, cfg.keySpell);
-  const title = cfg.scope === "scale" ? `${at.rootName} ${MODE_NAME[cfg.mode]}` : cfg.scope === "blended" ? `${at.rootName} major and minor pentatonic` : `${at.rootName} ${cfg.keyMode} ${cfg.scope}`;
+  const title = cfg.scope === "scale" ? `${at.rootName} ${modeTitle(cfg.mode)}` : cfg.scope === "blended" ? `${at.rootName} major and minor pentatonic` : `${at.rootName} ${cfg.keyMode} ${cfg.scope}`;
   return { sc, at, title };
 }
 
@@ -51,10 +66,10 @@ function decorate(tuning, root, posList, item, at) {
   const name = item.all ? "All positions" : item.win ? `Position ${item.win.num} ${item.win.letter}` : item.kind === "3nps" ? "3 per string" : item.oct === 2 ? "Two octaves" : COUNT[strsLow.length];
   return {
     ...item, wins, kindOrd, name,
-    strsTxt: strsLow.length === tuning.strings ? `All ${tuning.strings}` : strsLow.map((s) => tuning.labels[s]).join(" "),
+    strsTxt: strsLow.length ? ((n) => setTok(n[0], n[1]).replace("-", "–"))(strNums(strsLow)) : "",
     nps: item.counts.join("-"),
     fretsTxt: item.lo === item.hi ? String(item.lo) : `${item.lo}–${item.hi}`,
-    startTxt: c0 ? `${tuning.labels[c0.s]} · ${at.deg(c0.iv)}` : "",
+    startTxt: c0 ? `${c0.s + 1} · ${at.deg(c0.iv)}` : "",
     startKey: c0 ? [order(c0.s), c0.iv] : [0, 0],
   };
 }
@@ -80,9 +95,8 @@ export function usePathRows(tuning, cfg, at, range) {
   const { keyRoot: root, keyMode, scope, mode } = cfg;
   const { sc, at: names, title } = useMemo(() => listScale(cfg), [root, keyMode, scope, mode, cfg.keySpell]);
   const posList = keyMode === "major" ? POS_MAJOR : POS_MINOR;
-  const oct = at.poct, start = at.pstart, low = at.pcopy !== "all";
-  const strF = pathStrOk(oct, at.pstr) ? at.pstr : "all";
-  const setF = pathSetOk(tuning.strings, strF, at.pset) ? at.pset : "any";
+  const oct = at.poct, start = "root", low = at.pcopy !== "all";
+  const strF = pathStrOk(oct, at.pstr, tuning.strings) ? at.pstr : "all";
   // The layer's own set (Major and minor has no paths, but its windows are listed), as the neck reads it.
   const layerSet = useMemo(() => new Set(scopeIntervals(keyMode, scope, "triad", mode)), [keyMode, scope, mode]);
   const lowOrd = (r) => { const order = [...Array(tuning.strings).keys()].sort((a, b) => tuning.openAbs[a] - tuning.openAbs[b]); return order.indexOf(r.strs[0]); };
@@ -130,7 +144,7 @@ export function usePathRows(tuning, cfg, at, range) {
     if (o !== 1 && o !== 2) return null;
     const listed = o === oct ? runs.find((x) => x.id === at.pid) : null;
     if (listed) return listed;
-    const p = scalePaths(tuning, root, sc, o, "any").find((x) => x.id === at.pid);
+    const p = scalePaths(tuning, root, sc, o, "root").find((x) => x.id === at.pid);
     if (!p) return null;
     const r = decorate(tuning, root, posList, p, names); r.lowOrd = lowOrd(r); return r;
   }, [at.pid, sc, runs, positions, tuning, root, oct, start, posList, names]);
@@ -139,7 +153,7 @@ export function usePathRows(tuning, cfg, at, range) {
   const current = chosen || winRow;
 
   // Span (v0.49): exact. The stepper offers the spans the list holds under the other filters.
-  const unspanned = runs.filter((r) => (strF === "all" || r.strs.length === strF) && (setF === "any" || r.lowOrd === setF));
+  const unspanned = runs.filter((r) => strMatch(strF, r));
   const spans = [...new Set(unspanned.map((r) => r.span))].sort((a, b) => a - b);
   const list = at.pl === "pos" ? positions : unspanned.filter((r) => at.pspan === "any" || r.span === at.pspan);
   const sorted = useMemo(() => {
@@ -147,7 +161,7 @@ export function usePathRows(tuning, cfg, at, range) {
     const out = list.slice().sort((a, b) => (cmpKey(k(a), k(b)) || a.lo - b.lo || a.hi - b.hi || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)) * d);
     return at.pl === "pos" ? [allRow, ...out] : out;
   }, [list, at.psort, at.pdesc, at.pl, allRow]);
-  return { sc, names, title, posList, rows: sorted, runsCount: list.length, chosen, current, strF, setF, spans, wins: positions.filter((r) => r.win).length, nps: positions.filter((r) => !r.win).length };
+  return { sc, names, title, posList, rows: sorted, runsCount: list.length, chosen, current, strF, spans, wins: positions.filter((r) => r.win).length, nps: positions.filter((r) => !r.win).length };
 }
 
 // The steps of the current item: a path's notes, or the lowest copy of a window (gap fill included), low to high.
@@ -236,20 +250,16 @@ const WinTags = ({ wins }) => wins.map((w) => <span key={w.num} className="atag 
 
 // The list under the Scale neck.
 export function PathList({ tuning, cfg, data, at, setAt, onPick, labelMode, range }) {
-  const { sc, rows, current, title, strF, setF, spans, names, posList } = data;
+  const { sc, rows, current, title, strF, spans, names, posList } = data;
   const set = (p) => setAt((a) => ({ ...a, ...p }));
   const view = at.pview, runsTab = at.pl !== "pos";
   const [shown, setShown] = useState(PAGE[view]);
   // A new list starts at its first page; the chosen row is always shown.
-  const listKey = [cfg.keyRoot, cfg.keyMode, cfg.scope, cfg.mode, at.pl, at.poct, at.pstart, strF, setF, at.pspan, at.psort, at.pdesc, view, range.key, at.pcopy].join("|");
+  const listKey = [cfg.keyRoot, cfg.keyMode, cfg.scope, cfg.mode, at.pl, at.poct, strF, at.pspan, at.psort, at.pdesc, view, range.key, at.pcopy].join("|");
   useEffect(() => { setShown(PAGE[view]); }, [listKey]);
   const ci = current ? rows.findIndex((r) => r.id === current.id) : -1;
   const limit = Math.max(shown, ci + 1);
-  const filtered = FILTER_KEYS.some((k) => (k === "pstr" ? strF : k === "pset" ? setF : at[k]) !== PATH_DEFAULTS[k]);
-  // Set (v0.49, TC 29 Nov): which adjacent strings, for a chosen Strings count below six.
-  const order = [...Array(tuning.strings).keys()].sort((a, b) => tuning.openAbs[a] - tuning.openAbs[b]);
-  const setOpts = typeof strF === "number" && strF < tuning.strings
-    ? [["any", "Any"], ...Array.from({ length: tuning.strings - strF + 1 }, (_, i) => [String(i), order.slice(i, i + strF).map((x) => tuning.labels[x]).join(" ")])] : null;
+  const filtered = FILTER_KEYS.some((k) => (k === "pstr" ? strF : at[k]) !== PATH_DEFAULTS[k]);
   // Span: Any, then each span the list holds; a chosen span the list no longer holds keeps its place.
   const spanVals = [...new Set([...spans, ...(at.pspan === "any" ? [] : [at.pspan])])].sort((a, b) => a - b);
   const stepVals = [["any", "Any"], ...spanVals.map((n) => [n, `${n} fret${n === 1 ? "" : "s"}`])];
@@ -268,9 +278,10 @@ export function PathList({ tuning, cfg, data, at, setAt, onPick, labelMode, rang
   return (
     <section aria-label="Paths" className="plist">
       <div className="plist-h">
+        {/* One header for every list (v0.50): title, count, the list's own switch, then Show as at the right. */}
         <h2 className="text-sm font-bold text-body" style={{ margin: 0 }}>Paths · {title}</h2>
-        <Track label="List" cols={2}>{[["runs", "Runs"], ["pos", "Positions"]].map(([k, l]) => <Seg key={k} active={(k === "pos") === !runsTab} onClick={() => set({ pl: k })}>{l}</Seg>)}</Track>
         <span data-pcount aria-live="polite" className="text-xs text-muted">{none ? "" : count}</span>
+        <Track label="List" cols={2}>{[["runs", "Runs"], ["pos", "Positions"]].map(([k, l]) => <Seg key={k} active={(k === "pos") === !runsTab} onClick={() => set({ pl: k })}>{l}</Seg>)}</Track>
         {/* Octave up (v0.49, TC 29 Nov): Hidden lists one copy of each run, window and pattern, and the neck shows a Position or
             All once; Shown lists and shows the copy 12 frets up as well. */}
         <span className="labs" style={{ marginLeft: 0 }}><span className="text-xs text-muted">Octave up</span>
@@ -282,10 +293,8 @@ export function PathList({ tuning, cfg, data, at, setAt, onPick, labelMode, rang
       </div>
       {runsTab && sc && (
         <Bar label="Path filters">
-          <Grp cap="Strings"><Track label="Strings" cols={STR_OPTS[at.poct].length}>{STR_OPTS[at.poct].map(([k, l]) => <Seg key={k} active={strF === k} onClick={() => set({ pstr: k, pset: pathSetOk(tuning.strings, k, at.pset) ? at.pset : "any" })}>{l}</Seg>)}</Track></Grp>
-          {setOpts && <Grp cap="Set"><Sel label="String set" value={String(setF)} options={setOpts} onChange={(v) => set({ pset: v === "any" ? "any" : +v })} /></Grp>}
-          <Grp cap="Octaves"><Track label="Octaves" cols={2}>{[[1, "1"], [2, "2"]].map(([k, l]) => <Seg key={k} active={at.poct === k} onClick={() => { const str = pathStrOk(k, at.pstr) ? at.pstr : "all"; set({ poct: k, pstr: str, pset: pathSetOk(tuning.strings, str, at.pset) ? at.pset : "any" }); }}>{l}</Seg>)}</Track></Grp>
-          <Grp cap="Starts on"><Track label="Starts on" cols={2}>{[["root", "Root"], ["any", "Any note"]].map(([k, l]) => <Seg key={k} active={at.pstart === k} onClick={() => set({ pstart: k })}>{l}</Seg>)}</Track></Grp>
+          <Grp cap="Octaves"><Track label="Octaves" cols={2}>{[[1, "1"], [2, "2"]].map(([k, l]) => <Seg key={k} active={at.poct === k} onClick={() => set({ poct: k, pstr: pathStrOk(k, at.pstr, tuning.strings) ? at.pstr : "all" })}>{l}</Seg>)}</Track></Grp>
+          <Grp cap="Strings"><Sel label="Strings" value={strF} options={strMenu(tuning.strings, at.poct)} onChange={(v) => set({ pstr: v })} /></Grp>
           <Grp cap="Span"><Stepper label="Span" value={at.pspan} values={stepVals} onChange={(v) => set({ pspan: v })} /></Grp>
           {filtered && <ClearAll onClick={clear} />}
         </Bar>
@@ -308,8 +317,16 @@ export function PathList({ tuning, cfg, data, at, setAt, onPick, labelMode, rang
           </table>
         </div>
       ) : (
+        <React.Fragment>
+        {/* All positions (v0.50, TC 29 Nov): a full-width bar above the cards, not a card with no neck in the grid. */}
+        {rows.filter((r) => r.all).map((r) => (
+          <button key="all" data-card="all" aria-pressed={isOn(r)} className={"pall" + (isOn(r) ? " lit" : "")} onClick={() => onPick(r)}>
+            <b>All positions</b><span className="text-xs text-muted">the five windows on the neck together, frets {r.fretsTxt}</span>
+            <span className="ptags" style={{ marginLeft: "auto" }}><WinTags wins={r.wins} /></span>
+          </button>
+        ))}
         <div className="acards pcards">
-          {rows.slice(0, limit).map((r) => (
+          {rows.slice(0, limit).filter((r) => !r.all).map((r) => (
             <div key={r.id} data-card={r.id} data-lit={isOn(r) ? "1" : undefined} className={"acard" + (isOn(r) ? " lit" : "")} onClick={() => onPick(r)}>
               <button className="acard-hit" aria-pressed={isOn(r)} aria-label={`${r.name}${r.nps ? ", " + r.nps : ""}, frets ${r.fretsTxt}`} onClick={(e) => { e.stopPropagation(); onPick(r); }}>
                 <span className="acard-top"><span data-title style={{ fontSize: 14, fontWeight: 700, color: THEME.text, whiteSpace: "nowrap" }}>{r.name}{r.nps && !r.win ? " · " + r.nps : ""}</span><span className="text-xs text-muted" style={{ whiteSpace: "nowrap" }}>frets {r.fretsTxt}</span></span>
@@ -319,6 +336,7 @@ export function PathList({ tuning, cfg, data, at, setAt, onPick, labelMode, rang
             </div>
           ))}
         </div>
+        </React.Fragment>
       ))}
       {!none && !rows.length && (!range.full || filtered) && <p data-pempty className="text-sm text-muted" style={{ margin: "8px 0 0" }}>No {runsTab ? "run" : "window or pattern"} fits {filtered && runsTab ? "these filters" : ""}{filtered && runsTab && !range.full ? " and " : ""}{range.full ? "" : `frets ${range.label}`}.</p>}
       {!none && rows.length > limit && (

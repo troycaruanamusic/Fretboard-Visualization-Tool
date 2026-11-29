@@ -1,6 +1,6 @@
 // Fretboard Trainer · the Modes tab.
 import { MODES, MODE_REF, MODE_REF_OFF, MODE_ORD } from "../../core/scales.js";
-import { Btn, Bar, Grp, Sel, Labels } from "../../core/ui.jsx";
+import { Btn, Bar, Grp, Sel, LabelsGrp } from "../../core/ui.jsx";
 
 // "1m<sup>7♭5</sup>" as text with a superscript, without innerHTML.
 const supText = (s) => s.split(/<sup>|<\/sup>/).map((t, i) => (i % 2 ? <sup key={i}>{t}</sup> : t));
@@ -35,11 +35,13 @@ export function ModesPage({ md, setMd, onNeck }) {
           <Sel label="Mode" value={lkMode} options={[["", "Mode…"], ...MODE_REF.modes.map((m, i) => [i, m.name])]} onChange={(v) => lookup(lkRoot, v)} />
         </Grp>
       </Bar>
+      <Bar label="Display">
+        <LabelsGrp value={view} set={(v) => set({ view: v })} opts={[["notes", "Notes"], ["numbers", "Numbers"]]} />
+      </Bar>
       <div className="sumrow">
         <span data-lookup className="text-sm font-semibold text-body" aria-live="polite">{found
           ? `Parent key: ${key} major (${sc[hit]} ${MODE_REF.modes[hit].name} is its ${MODE_ORD[hit]} mode)`
           : <span className="text-muted" style={{ fontWeight: 500 }}>Find a parent key: choose a root and a mode.</span>}</span>
-        <Labels value={view} set={(v) => set({ view: v })} opts={[["notes", "Notes"], ["numbers", "Numbers"]]} />
       </div>
 
       <section className="card" aria-labelledby="modes-title">

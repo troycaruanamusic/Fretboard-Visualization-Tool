@@ -126,6 +126,9 @@
   .plist{margin-top:16px}
   .plist-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:8px}
   .plist .bar{margin:0 0 4px}
+  /* All positions above the Positions cards (v0.50). */
+  .pall{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;width:100%;min-height:44px;margin:0 0 12px;padding:8px 12px;border-radius:8px;background:var(--panel);border:1px solid var(--line);color:var(--text);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+  .pall:hover{border-color:var(--edge)}.pall.lit{border-color:transparent;box-shadow:0 0 0 1.5px var(--text)}
   .ptable-w{overflow-x:auto;margin-top:8px;border-radius:8px;background:var(--panel)}
   .ptable{width:100%;border-collapse:collapse;font-size:13px;color:var(--text)}
   .ptable th{text-align:left;padding:0;white-space:nowrap;background:var(--panel)}

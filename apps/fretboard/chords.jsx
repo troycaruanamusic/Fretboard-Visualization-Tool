@@ -5,7 +5,7 @@ import { KEY_NAME } from "../../core/notes.js";
 import { DEG_LABEL, DEG_OVERRIDE, KEY_DEG, MODE_IV, KEY_DEG_HM } from "../../core/scales.js";
 import { accs, keySpelling, uniAcc, hmSpelling } from "../../core/spelling.js";
 import { DIATONIC, INV_NAME, INV_NAME7, CH_Q, DIATONIC7, DROP2, DROP3 } from "../../core/chords.js";
-import { Seg, Track, Btn, Bar, Grp, Labels, INKEY_LABELS } from "../../core/ui.jsx";
+import { Seg, Track, Btn, Bar, Grp } from "../../core/ui.jsx";
 import { MARKERS, SET_NAME, inlayAt, neckOf, neckCols } from "./guitar.js";
 import { POS_COLOR, formFill, formName } from "./caged.js";
 import { chordForms } from "./chordshapes.js";
@@ -248,12 +248,11 @@ export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabel
         <Grp cap="Inversion">
           <Track label="Inversion" cols={sev ? 4 : 3}>{["Root", "1st", "2nd", "3rd"].slice(0, sev ? 4 : 3).map((l, i) => <Seg key={i} active={iv === i} onClick={() => opt(sev ? (drop3 ? "inv3" : "inv7") : "inv", i)}>{l}</Seg>)}</Track>
         </Grp>
-        {tail}
       </Bar>
+      {tail && <Bar label="Display">{tail}</Bar>}
       <div className="boardwrap">
         <div className="sumrow">
           <span data-summary aria-live="polite" className="text-sm font-semibold text-body">{summary}</span>
-          <Labels value={labelMode} set={setLabelMode} opts={INKEY_LABELS} />
         </div>
         <div ref={scrollRef} className="overflow-x-auto pb-2 rounded-xl" style={{ background: THEME.panel2 }}>
           <div className="grid p-3" style={{ gridTemplateColumns: COLS, width: "100%", minWidth: "min-content" }}>

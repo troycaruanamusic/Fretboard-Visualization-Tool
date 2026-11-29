@@ -52,7 +52,8 @@ export function Btn({ onClick, children, disabled = false, ...rest }) {
 }
 
 // The control bar (Build A, E9 model): captioned groups in one wrapping row at every width.
-export const Bar = ({ label = "Controls", children }) => <section className="bar" aria-label={label}>{children}</section>;
+// Two rows on every view (v0.50): Choose (what is shown) and Display (Frets, Neck size, Labels, More).
+export const Bar = ({ label = "Controls", children }) => <section className={"bar" + (label === "Display" ? " bview" : "")} aria-label={label}>{children}</section>;
 // One captioned group of the bar. The caption labels a single control; a group of several names itself with role="group".
 export const Grp = ({ cap, children, ...rest }) => <div className="bgrp" role="group" aria-label={cap} {...rest}><p className="cap" aria-hidden="true">{cap}</p><div className="bctl">{children}</div></div>;
 // A native menu at the bar's height. options: [value, label] or { group, items: [[value, label]] } for an optgroup. Gold for the key.
@@ -90,6 +91,35 @@ export function Stepper({ label, value, values, onChange }) {
       <span className="stepval" aria-live="polite" data-stepval>{cur ? cur[1] : String(value)}</span>
       <Btn onClick={() => onChange(values[Math.min(values.length - 1, i + 1)][0])} disabled={i >= values.length - 1} aria-label={`${label}: more`}>+</Btn>
     </span>
+  );
+}
+// Labels as a bar group (v0.50, TC 29 Nov): beside Frets and Neck size on every neck, a menu below 700 px.
+export function LabelsGrp({ value, set, opts = [["degree", "Degrees"], ["name", "Notes"], ["none", "None"]], cap = "Labels" }) {
+  const phone = useMedia(PHONE_Q);
+  const v = opts.some(([k]) => k === value) ? value : opts[0][0];
+  return (
+    <Grp cap={cap} data-labels>
+      {phone ? <Sel label={cap} value={v} options={opts} onChange={set} />
+        : <Track label={cap} cols={opts.length}>{opts.map(([k, l]) => <Seg key={k} active={v === k} onClick={() => set(k)}>{l}</Seg>)}</Track>}
+    </Grp>
+  );
+}
+// Tabs (v0.50, TC 29 Nov): a tab bar, so the app's tabs and the Chord tab's views read as places, not as settings. sub: the
+// smaller second level. Arrow keys, Home and End move between tabs and choose (the ARIA tabs pattern, automatic activation).
+export function Tabs({ label, items, value, onChange, sub = false }) {
+  const ref = React.useRef(null);
+  const onKeyDown = (e) => {
+    const k = e.key, i = items.findIndex(([v]) => v === value);
+    const n = k === "ArrowRight" ? (i + 1) % items.length : k === "ArrowLeft" ? (i - 1 + items.length) % items.length : k === "Home" ? 0 : k === "End" ? items.length - 1 : -1;
+    if (n < 0) return;
+    e.preventDefault();
+    onChange(items[n][0]);
+    setTimeout(() => { const b = ref.current && ref.current.querySelectorAll('[role="tab"]')[n]; if (b) b.focus(); }, 0);
+  };
+  return (
+    <div ref={ref} role="tablist" aria-label={label} className={"tabbar" + (sub ? " sub" : "")} onKeyDown={onKeyDown}>
+      {items.map(([v, l], i) => <button key={v} role="tab" data-tab={v} aria-selected={value === v} tabIndex={value === v || (i === 0 && !items.some(([x]) => x === value)) ? 0 : -1} className="tab" onClick={() => onChange(v)}>{l}</button>)}
+    </div>
   );
 }
 // A filter chip with its ✕.
