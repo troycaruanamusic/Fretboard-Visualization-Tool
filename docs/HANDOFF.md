@@ -3,9 +3,8 @@
 State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; round records up to Round G live in the claude.ai Project "Guitar Fretboard Trainer App" as `claude/fretboard-trainer-*.md`). Keep this file short; detail goes in the round record or the review it names.
 
 ## 1. State (29 Nov 2026)
-- `main` = v0.49 (PR #28, Round F).
-- PR #29 `round-g-layout` = v0.50 (tab bar, two-row bar, Frets windows, XS neck), open; Deploy Preview https://deploy-preview-29--fretboard-visualization-tool.netlify.app
-- This round: docs only, PR #30, branch `docs-competitor-user-voice`. No app code changed.
+- `main` = v0.50 (PR #29, Round G, merged); competitor and user-voice review merged (PR #30).
+- This branch: docs only, `docs-decisions-2026-11-29` (TC's answers to the review). No app code changed.
 - Production publishes from the `production` branch; PRs get Deploy Previews.
 - Not yet done in any round: a real-device or WebKit check.
 
@@ -20,29 +19,27 @@ State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; 
 - Four tabs: Scale · Chord · Identify · Modes, one neck with a sortable list under it (E9 Chord Finder model, 25 Nov).
 - Markers: rounded squares, root as an inner frame; CAGED colors used directly; gold for Key and Major / Minor only; greyscale for layout controls.
 - Copy: concise, matter of fact, no second person. Strings by number everywhere.
+- Competitor review answers (TC, 29 Nov):
+  - Never copy another app's design exactly; features, principles and practices that work well may be taken on.
+  - `docs/HANDOFF.md`, `docs/CHANGELOG.md`, `docs/BACKLOG.md` stay in the repo.
+  - Before-stable order accepted (BACKLOG §1). Left-handed neck before stable.
+  - Color-vision-safe CAGED option: mock-up round, then an added Dot colour choice; default palette unchanged.
+  - Saved views v1 as scoped (review §5.3); a bare address keeps opening the default view.
+  - Starter views: the four Help Examples appear in Saved on first run and stay in Help.
+  - Sound after stable (closes audit decision 15).
+  - Naming and clearance round before any store listing.
+  - Self-test: planned, after stable (supersedes the review's recommendation not to plan one).
+  - Competitor screenshot check: wanted.
+  - Reddit pass: not run.
 - Earlier decisions: the Project's round records.
 
 ## 4. Decisions needed (cumulative; answered items are removed)
-From Round G and earlier:
-1. Merge PR #29 (v0.50; includes #28).
-2. Round G calls 1–5; Round F calls 1–5; Round E calls 1–4 if not yet confirmed.
-3. Runs-list cut (54 → 17 for C Ionian): revisit.
-
-From the competitor and user-voice review (its §8 has the options and recommendations):
-4. Reddit pass with Chrome connected: run or skip.
-5. "Never copy another app" applies here as in ChordCharts: confirm.
-6. Keep `docs/HANDOFF.md`, `docs/CHANGELOG.md`, `docs/BACKLOG.md` in the repo, or keep records in the Project only.
-7. Before-stable list (BACKLOG §1): accept, reorder or cut.
-8. Left-handed neck: before stable or later.
-9. Color-vision-safe CAGED option: mock-up round, or rely on Neutral and High contrast.
-10. Saved views scope; reopen the last view on a bare address, yes or no.
-11. Starter views from the four Help Examples.
-12. Sound: after stable, before stable, or never (closes audit decision 15).
-13. Name: naming and clearance round, or keep "Fretboard Trainer".
-14. Price model, when store work starts.
-15. Self-test: not planned, or a small one after stable.
-16. Hands-on test: who the seven are; run on v0.50 or after BACKLOG §1 items 1–4.
-17. Screenshot check of five competitor store pages.
+1. Round G calls 1–5, Round F calls 1–5, Round E calls 1–4 (Claude's calls in those round records): confirm, or name the ones to change.
+2. "Left-handed first": a) before stable, in the accepted order (after the device pass) · b) moved to the front, before the device pass. Recommended: a.
+3. Price model, when store work starts (no recommendation beyond no subscription, no ads).
+4. Hands-on test: who the seven users are; run after BACKLOG §1 items 1–4 (recommended) or on v0.50 now.
+5. Screenshot check: a) Claude pulls store screenshots for the five closest competitors and lays them beside v0.50 in a docs round · b) TC looks himself or sends screenshots. Recommended: a.
+6. Runs-list cut (54 → 17 for C Ionian): kept for later (Round G); no answer needed now.
 
 ## 5. Next
-After #29 is merged: the device pass and phone-fit round (BACKLOG §1 item 1), unless TC reorders.
+The device pass and phone-fit round (BACKLOG §1 item 1).
