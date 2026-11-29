@@ -5,7 +5,7 @@ State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; 
 ## 1. State (29 Nov 2026)
 - `main` = v0.49 (PR #28, Round F).
 - PR #29 `round-g-layout` = v0.50 (tab bar, two-row bar, Frets windows, XS neck), open; Deploy Preview https://deploy-preview-29--fretboard-visualization-tool.netlify.app
-- This round: docs only, branch `docs-competitor-user-voice`. No app code changed.
+- This round: docs only, PR #30, branch `docs-competitor-user-voice`. No app code changed.
 - Production publishes from the `production` branch; PRs get Deploy Previews.
 - Not yet done in any round: a real-device or WebKit check.
 
