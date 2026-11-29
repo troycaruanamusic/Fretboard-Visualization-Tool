@@ -99,6 +99,16 @@ export function windowCopies(tuning, root, set, p, fill) {
 // list's window rows and the board's Position use this one rule.
 export const winFits = (tuning, root, set, p, fill, r) => windowCopies(tuning, root, set, p, fill).some((c) => c.cells.every((x) => x.f >= r.lo && x.f <= r.hi));
 
+// Octave up: Hidden (v0.49, TC 29 Nov). The start of a window's lowest copy that lies wholly inside frets lo to hi: copies
+// above it are not shown (the part copy at the nut, below it, stays). With no such copy, nothing is left out (Infinity).
+export function lowestStart(root, p, lo, hi) {
+  for (let c = (((root - CAGED_ANCHOR + p.off) % 12) + 12) % 12 - 12; c <= hi; c += 12) if (c >= lo && c + p.w <= hi) return c;
+  return Infinity;
+}
+// A cell belongs to a copy up to 9 frets above that copy's start: the window is at most 5 frets wide and its added notes sit
+// a fret or two outside it, while the next copy up starts 12 frets higher.
+export const COPY_REACH = 9;
+
 // The layers that take the gap fill in a single position.
 export const FILL_LAYERS = ["scale", "arpeggio", "blues", "blended"];
 // Window gap fill (SH-21, 22, 25 to 28, 30). In the lowest complete copy of window p, the layer's pitches run low to high;
@@ -167,11 +177,12 @@ function nutSubs(tuning, root, set, p, gaps) {
 // Position ruler (DS-03): each window copy on the neck as a labelled span. In All, spans take two lanes so that overlapping
 // windows never share one; a single position uses the first lane. Spans are cut at the fret range (Build C). Shared by the
 // board and, since Round E, the Voicing neck.
-export function rulerSpans(posList, root, lo, hi) {
+// top(p) (v0.49, Octave up: Hidden): the start of the highest copy to show; copies above it are left out.
+export function rulerSpans(posList, root, lo, hi, top = null) {
   const spans = [];
   posList.forEach((p) => {
     const b = (((root - CAGED_ANCHOR + p.off) % 12) + 12) % 12;
-    for (let c = b - 12; c <= hi; c += 12) {
+    for (let c = b - 12; c <= Math.min(hi, top ? top(p) : hi); c += 12) {
       const a = Math.max(lo, c), z = Math.min(hi, c + p.w);
       if (z >= a) spans.push({ p, a, z, clipped: a !== c || z !== c + p.w });
     }
@@ -210,7 +221,9 @@ export function rulerCells(tuning, ruler, lo, hi, on) {
 // stepCell, the note ‹ › stands on (ringed); onClearPath, its chip's ✕; foot, the panel under the neck, inside the board's
 // block so it stays with the neck on a phone.
 // labelOpts: the Labels control's options (the Chord tab names Degrees Intervals).
-export function Board({ tuning, cfg, update, globals, lead = null, boardRef = null, children = null, posInBar = true, path = null, stepCell = null, onClearPath = null, foot = null, labelOpts }) {
+// lowCopies (v0.49, Scale tab, Octave up: Hidden): a Position, All and the ruler show each window's lowest copy inside the
+// fret range (and the part copy at the nut below it), not the copy 12 frets up. The whole neck with no position is unchanged.
+export function Board({ tuning, cfg, update, globals, lead = null, boardRef = null, children = null, posInBar = true, path = null, stepCell = null, onClearPath = null, foot = null, labelOpts, lowCopies = false }) {
   const { scope, arp, pos, focus, keyRoot, keyMode, arpMode, diaLabel, strGroup, mode } = cfg;
   const { labelMode, isolate, ghost, dotColour, more, setLabelMode, setIsolate, setGhost, setDotColour, setMore, range, neckSize } = globals;
   // Frets and Neck size (Build C): the neck draws frets lo to hi at the chosen size.
@@ -232,6 +245,9 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
   const posList = tonality === "major" ? POS_MAJOR : POS_MINOR;
   const interlock = pos === "all";
   const activePos = typeof pos === "number" ? posList.find((p) => p.num === pos) : null;
+  const keepLow = lowCopies && (!!activePos || interlock);
+  const topOf = (p) => (keepLow ? lowestStart(root, p, lo, hi) : Infinity);
+  const inReach = (f, p) => !keepLow || f <= topOf(p) + COPY_REACH;
   // Gap fill applies in a single position only: Scale and Chord (v0.23), Blues and Major and minor (Build B, TC 25 Nov).
   // Pentatonic has no gaps and stays unfilled (16 Nov); All is unchanged.
   const gaps = useMemo(() => (activePos && FILL_LAYERS.includes(scope) ? gapCells(tuning, root, scopeSet, activePos) : null), [tuning, activePos, scope, root, scopeSet]);
@@ -266,11 +282,11 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
 
   function inPos(f, p) {
     const base = (((root - CAGED_ANCHOR + p.off) % 12) + 12) % 12;
-    return ((((f - base) % 12) + 12) % 12) <= p.w;
+    return ((((f - base) % 12) + 12) % 12) <= p.w && inReach(f, p);
   }
   // A gap-fill cell and a nut substitute count as inside the active position.
   // A chosen path (Build B) takes the window's place: its own cells count as inside.
-  function inWin(s, f) { if (path) return path.set.has(s * 100 + f); return inPos(f, activePos) || (gaps !== null && (gaps.has(s * 12 + (f % 12)) || gaps.cut.has(s * 100 + f))) || (subs !== null && subs.has(s * 100 + f)); }
+  function inWin(s, f) { if (path) return path.set.has(s * 100 + f); return inPos(f, activePos) || (gaps !== null && inReach(f, activePos) && (gaps.has(s * 12 + (f % 12)) || gaps.cut.has(s * 100 + f))) || (subs !== null && subs.has(s * 100 + f)); }
   const phase = (f, p) => { const b = (((root - CAGED_ANCHOR + p.off) % 12) + 12) % 12; return ((((f - b) % 12) + 12) % 12); };
 
   // The neck fits the width when full-size dots fit, and scrolls below that (RS-01). Neck size (Build C) scales it; M is the
@@ -282,7 +298,7 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
   const COLS = neckCols(tuning, G, lo, hi);
 
   // Position ruler (DS-03): each window copy on the neck as a labelled span (rulerSpans).
-  const ruler = useMemo(() => rulerSpans(posList, root, lo, hi), [tuning, posList, root, lo, hi]);
+  const ruler = useMemo(() => rulerSpans(posList, root, lo, hi, keepLow ? topOf : null), [tuning, posList, root, lo, hi, keepLow]);
 
   // Scroll to the chosen position when the neck scrolls (RS-03 part): the window's main copy, one fret either side, centred.
   const scrollRef = React.useRef(null);
@@ -326,6 +342,8 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
       const isCT = ctSet.has(iv);
       let dim = false;
       if (strGroup !== null && (s < strGroup || s > strGroup + 2)) dim = true;
+      // All with Octave up: Hidden: a note in no shown copy is an open square.
+      if (interlock && keepLow && !posList.some((p) => inPos(f, p))) dim = true;
       if (!interlock) {
         if ((activePos || path) && !inWin(s, f)) dim = true;
         if (anyFocus && !focusSet.has(iv)) dim = true;
@@ -355,7 +373,7 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
       // text colour, a gap of the board's colour between (call 4). The tile keeps its own inset edge or frame.
       const stepOn = stepCell !== null && stepCell.s === s && stepCell.f === f;
       const stepRing = `0 0 0 2px ${THEME.panel2}, 0 0 0 4px ${THEME.text}`;
-      const ringStyle = stepOn ? { boxShadow: dim ? stepRing : `${isRoot ? `inset 0 0 0 2px ${THEME.ink}` : `inset 0 0 0 1px ${THEME.dotEdge}`}, ${stepRing}` } : null;
+      const ringStyle = stepOn ? { boxShadow: dim ? stepRing : `inset 0 0 0 1px ${THEME.dotEdge}, ${stepRing}` } : null;
       const lab = labelOf(pc, iv);
       // All with Neutral dots: a faint tint of each window behind its frets, split where two windows meet (decision 6 = b).
       // With CAGED dots the dots carry the colour, so there is no tint (Round 6b). The ruler names the windows.

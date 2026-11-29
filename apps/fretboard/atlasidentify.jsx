@@ -15,6 +15,8 @@ import { PLAIN, shapeInfo, readings, oneOver } from "./identify.js";
 // Undo (mock-up frames): the shapes before each tap, for this visit to the app; not in the link.
 const HIST = [];
 const LOWEST = 5;
+// The board's instruction (v0.49, TC 29 Nov): a second tap removes the note and so mutes the string; the string button toggles.
+const TAP_HINT = "One note per string. A tap places a note; a second tap removes it and mutes the string (×).";
 const COARSE_Q = "(pointer:coarse)";
 
 // The tap board (mock-up call 1): the Neck's 21 frets and column widths; on touch every column is at least 44 px and the
@@ -152,7 +154,7 @@ export function IdentifyPage({ tuning, at, setAt, labelMode, setLabelMode, onOpe
     <React.Fragment>
       <section className="card" aria-label="Your shape" data-ishape>
         <div className="ihead">
-          <h2>Your shape{!phone && <span className="text-muted" style={{ fontWeight: 500, fontSize: 12.5 }}>Tap a fret to place a note on that string; tap it again, or the string's button, to mute it.</span>}</h2>
+          <h2>Your shape{!phone && <span className="text-muted" style={{ fontWeight: 500, fontSize: 12.5 }}>{TAP_HINT}</span>}</h2>
           {labels}
         </div>
         <TapBoard tuning={tuning} shape={shape} setShape={setShape} dotOf={dotOf} />
@@ -164,7 +166,7 @@ export function IdentifyPage({ tuning, at, setAt, labelMode, setLabelMode, onOpe
             <span style={{ marginLeft: "auto" }}>{shapeBtns("Undo", "Clear shape")}</span>
           </div>
         )}
-        {few && <p data-ihint className="text-sm text-muted" style={{ margin: 0 }}>{empty || phone ? "Tap a fret on each string you play. Tap it again to mute the string. " : ""}The names appear from 3 different notes.</p>}
+        {few && <p data-ihint className="text-sm text-muted" style={{ margin: 0 }}>{empty || phone ? TAP_HINT + " " : ""}Names appear from 3 different notes.</p>}
       </section>
 
       {chosen && (
@@ -210,7 +212,6 @@ export function IdentifyPage({ tuning, at, setAt, labelMode, setLabelMode, onOpe
               </ul>
             </div>
           )}
-          {shapeBtns("Undo last tap", "Clear shape")}
         </div>
       )}
     </React.Fragment>

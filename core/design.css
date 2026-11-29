@@ -17,9 +17,10 @@
   :root[data-theme="light"],:root[data-theme="contrast"]{--h-C:color-mix(in srgb,var(--c-C) 55%,#fff);--h-A:color-mix(in srgb,var(--c-A) 55%,#fff);--h-G:color-mix(in srgb,var(--c-G) 55%,#fff);--h-E:color-mix(in srgb,var(--c-E) 55%,#fff);--h-D:color-mix(in srgb,var(--c-D) 55%,#fff)}
   /* A filled note dot's edge: none in Dark and Stage, a thin dark edge in Light and High contrast. */
   .fdot{box-shadow:inset 0 0 0 1px var(--dot-edge)}
-  /* Note markers (Build A, E9 model): rounded squares, corner 27 % of the side; the root has a 2 px ink frame inside its edge. */
+  /* Note markers (Build A, E9 model): rounded squares, corner 27 % of the side. The root (v0.49): a 2 px ink ring set 2 px
+     inside the edge, so the fill still runs to the edge and the root reads the same size as the others on any board. */
   .tile{border-radius:27%}
-  .froot{box-shadow:inset 0 0 0 2px var(--ink)}
+  .froot{outline:2px solid var(--ink);outline-offset:-4px}
   /* The control bar (Build A, E9 model): captioned groups in one wrapping row, every control one height, at every width. */
   .bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 20px;margin-bottom:10px}
   .bgrp{display:flex;flex-direction:column;gap:5px;min-width:0;max-width:100%}
@@ -32,6 +33,12 @@
   @media (pointer:coarse){.sel{height:44px}}
   .clearall{color:var(--link);text-decoration:underline;padding:0 6px;font-size:.875rem;white-space:nowrap}
   .labs{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
+  .labs .sel{height:30px;min-width:0}
+  @media (pointer:coarse){.labs .sel{height:40px}}
+  /* A stepper (v0.49, Span): − value +, one height with the bar. */
+  .stepper{display:inline-flex;align-items:center;gap:4px}
+  .stepper .btn{min-width:34px;padding:0 !important}
+  .stepval{min-width:72px;text-align:center;font-size:.875rem;font-weight:700;color:var(--text)}
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg);font-family:"FT Music",ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
   button{font-family:inherit;cursor:pointer;border:none;background:transparent;padding:0;color:inherit}

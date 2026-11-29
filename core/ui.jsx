@@ -71,10 +71,24 @@ export const CHORD_LABELS = [["degree", "Intervals"], ["name", "Notes"], ["none"
 // a stored NNS reads as Degrees / Intervals.
 export const INKEY_LABELS = [["degree", "Intervals"], ["name", "Notes"], ["nns", "NNS"], ["none", "None"]];
 // Labels (Build A, streamline item 4): one control in the same spot on every board, the right end of the summary row.
+// Below 700 px (v0.49) it is a menu, so it fits on the summary's line instead of taking a line of its own.
 export function Labels({ value, set, opts = [["degree", "Degrees"], ["name", "Notes"], ["none", "None"]], cap = "Labels" }) {
+  const phone = useMedia(PHONE_Q);
+  if (phone) return <span className="labs"><span className="text-xs text-muted">{cap}</span><Sel label={cap} value={opts.some(([k]) => k === value) ? value : opts[0][0]} options={opts} onChange={set} /></span>;
   return (
     <span className="labs"><span className="text-xs text-muted">{cap}</span>
       <Track label={cap} cols={opts.length}>{opts.map(([k, l]) => <Seg key={k} active={value === k} onClick={() => set(k)}>{l}</Seg>)}</Track>
+    </span>
+  );
+}
+// A stepper (v0.49): − and + through values, the value between them. values: [value, label] in order.
+export function Stepper({ label, value, values, onChange }) {
+  const i = values.findIndex(([v]) => v === value), cur = i < 0 ? null : values[i];
+  return (
+    <span className="stepper" role="group" aria-label={label}>
+      <Btn onClick={() => onChange(values[Math.max(0, i - 1)][0])} disabled={i <= 0} aria-label={`${label}: less`}>−</Btn>
+      <span className="stepval" aria-live="polite" data-stepval>{cur ? cur[1] : String(value)}</span>
+      <Btn onClick={() => onChange(values[Math.min(values.length - 1, i + 1)][0])} disabled={i >= values.length - 1} aria-label={`${label}: more`}>+</Btn>
     </span>
   );
 }
