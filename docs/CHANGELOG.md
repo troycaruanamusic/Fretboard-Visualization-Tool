@@ -2,6 +2,14 @@
 
 One entry per round, newest first. Rounds before this file was created (v0.21 to v0.50) are recorded in the claude.ai Project "Guitar Fretboard Trainer App" (`claude/fretboard-trainer-*.md`) and in the pull requests.
 
+## v0.51 · Phone fit (2026-11-29) — branch `phone-fit-2026-11-29`
+- First run (review §6.3): a bare address opens Frets for the screen, and Neck size follows the screen until one is picked (it was M everywhere, Full neck: 2.7 screens wide on a phone). Upright phone: 7-fret window 0–6 at S. Under 500 px tall: Full neck, else 0–15, at XS. Wider screens: the first that fits of Full neck M, Full S, 0–15 M, 0–15 S. A link keeps its own Frets (no range = Full neck). `guitar.js` `firstView`, `screenView`; `main.jsx`.
+- 7-fret window at M overflowed 390 px (it needed 454 px for 0–6 and 420 px for 3–9 with padding; the review's 396 px left out 56 px of padding, so S overflowed too). A range of 7 frets or fewer now lets each fret column shrink to the note tile + 8 px, keeping the taper when there is room. Measured: every window fits 360, 375 and 390 px at XS, S and M; L fits from 390 px (352 px needed). Full neck and 0–15 unchanged. `guitar.js` `neckCols`, `neckMinWidth`.
+- Landscape phone checked (844 × 390, 800 × 360, 667 × 375): no sideways scroll at the first-run size; the head and bar take 357–359 px, so the neck starts below the first screen; the neck block is 298 px tall at XS, 334 S, 376 M, 418 L, plus a 44 px summary. Not changed; HANDOFF §4 item 7.
+- Help, Shared settings: one sentence on the first-run sizes. Version v0.51.
+- New: `docs/DEVICE_CHECKLIST.md` (iPhone, iPad, Android, projector).
+- Checked in headless Chrome only (12 viewports, 360 × 800 to 1,920 × 1,080; every Frets × Neck size on phones); no real device, no WebKit.
+
 ## Decisions on the competitor review (2026-11-29) — docs only
 - TC's answers recorded: HANDOFF §3 (decisions in force), §4 (what is still open), BACKLOG §1–§3 (accepted order; Saved views decided; self-test planned after stable; sound after stable).
 - No app code changed; `main` stays v0.50.
