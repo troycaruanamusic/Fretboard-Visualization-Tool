@@ -247,7 +247,7 @@ export function rulerCells(tuning, ruler, lo, hi, on) {
 // fret range (and the part copy at the nut below it), not the copy 12 frets up. The whole neck with no position is unchanged.
 export function Board({ tuning, cfg, update, globals, lead = null, boardRef = null, children = null, posInBar = true, path = null, stepCell = null, onClearPath = null, foot = null, labelOpts, lowCopies = false, star = null }) {
   const { scope, arp, pos, focus, keyRoot, keyMode, arpMode, diaLabel, strGroup, mode } = cfg;
-  const { labelMode, isolate, ghost, dotColour, more, setLabelMode, setIsolate, setGhost, setDotColour, setMore, range, neckSize } = globals;
+  const { labelMode, isolate, ghost, dotColour, more, setLabelMode, setIsolate, setGhost, setDotColour, setMore, range, neckSize, palette, setPalette } = globals;
   // Frets and Neck size (Build C): the neck draws frets lo to hi at the chosen size.
   const { lo, hi } = range;
   const G = neckOf(neckSize);
@@ -517,9 +517,14 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
                 <Seg active={ghost} onClick={() => setGhost(true)}>Shown</Seg>
               </Track>
             </Grp>
-            {/* With no position and in All: CAGED colours each note by its window, half and half where two share it (Round 6b). */}
+            {/* With no position and in All: CAGED colours each note by its window, half and half where two share it (Round 6b).
+                Colour-blind (v0.55) is CAGED in the colour-blind palette; the palette is kept per browser, the link keeps
+                CAGED or Neutral, so a shared link opens in each reader's own palette. Cells at their own widths, not equal (equal
+                cells wrapped Dot colour to a second row of More at 1,280 px). */}
             <Grp cap="Dot colour">
-              <Track label="Dot colour" cols={2}>{[["caged","CAGED"],["neutral","Neutral"]].map(([k,l]) => <Seg key={k} active={dotColour === k} onClick={() => setDotColour(k)}>{l}</Seg>)}</Track>
+              <Track label="Dot colour">{[["caged","CAGED","standard"],["cb","Colour-blind","cb"],["neutral","Neutral",null]].map(([k,l,pal]) => (
+                <Seg key={k} active={k === "neutral" ? dotColour === "neutral" : dotColour === "caged" && palette === pal} onClick={() => { setDotColour(k === "neutral" ? "neutral" : "caged"); if (pal) setPalette(pal); }}>{l}</Seg>
+              ))}</Track>
             </Grp>
           </Bar>
         </div>
