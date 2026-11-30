@@ -4,7 +4,7 @@ State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; 
 
 ## 1. State (30 Nov 2026, after the v0.57 layout round)
 - `main` = 4632423 (v0.56 app; PR #38, Feedback / privacy, merged).
-- v0.57 · Layout round on TC's 30 Nov feedback: PR into `main`, branch `layout-v057-2026-11-30`. Settings menu (gear: Theme, Hand, Neck size XS–XL, CAGED colors Standard · Color-safe); Filter (Strings · Highlight · Other notes); Dot color in the bar; sticky neck at every width (60 % rule); one sentence per view; ★ un-saves with Undo; American spelling; feedback address set; left-handed researched (no rendering change). Record: `docs/CHANGELOG.md` v0.57.
+- v0.57 · Layout round on TC's 30 Nov feedback: PR #39 into `main`, branch `layout-v057-2026-11-30`. Settings menu (gear: Theme, Hand, Neck size XS–XL, CAGED colors Standard · Color-safe); Filter (Strings · Highlight · Other notes); Dot color in the bar; sticky neck at every width (60 % rule); one sentence per view; ★ un-saves with Undo; American spelling; feedback address set; left-handed researched (no rendering change). Record: `docs/CHANGELOG.md` v0.57.
 - Device pass: not run (TC, 30 Nov). None of v0.51–v0.57 has been on a real device or WebKit. The checklist covers v0.51–v0.57; run it on this PR's Deploy Preview.
 - Production publishes from the `production` branch; PRs into `main` get Deploy Previews.
 

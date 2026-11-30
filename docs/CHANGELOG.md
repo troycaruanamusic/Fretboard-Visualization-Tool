@@ -2,7 +2,7 @@
 
 One entry per round, newest first. Rounds before this file was created (v0.21 to v0.50) are recorded in the claude.ai Project "Guitar Fretboard Trainer App" (`claude/fretboard-trainer-*.md`) and in the pull requests.
 
-## v0.57 · Layout round on TC's 30 Nov feedback (2026-11-30) — branch `layout-v057-2026-11-30`, on `main` 4632423 (#38 merged)
+## v0.57 · Layout round on TC's 30 Nov feedback (2026-11-30) — PR #39, branch `layout-v057-2026-11-30`, on `main` 4632423 (#38 merged)
 Spelling in this entry and in new docs is American from here on (TC 30 Nov); older entries are left as written.
 - **Feedback address** (HANDOFF §4 item 25): `FEEDBACK` = troycaruanamusic@gmail.com in `apps/fretboard/about.js`, mail only. Help now shows Feedback, its jump link and the Privacy sentence about it; the build no longer warns.
 - **American spelling** (item 36): every reader-facing string (Help, Settings, the bar, the Modes details' "Color note", the Scale list's "colored by window", the change list). Code names (`dotColour`, `ft:dots`, `cb`) and the link format (`dots=`, `notes=ct`, `focus=`, `more=1`) are unchanged, so old links and saved views open as before.
