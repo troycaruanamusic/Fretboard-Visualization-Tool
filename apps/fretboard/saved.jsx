@@ -57,10 +57,11 @@ export function useSavedViews({ canon, starters }) {
       commit(addView(ref.current, v), { text: `Saved “${v.name}”.` });
       return v.id;
     },
-    del(id) {
+    // un: ★ un-saving the view on the neck (v0.57), reported as removed from Saved rather than deleted.
+    del(id, un = false) {
       const at = ref.current.findIndex((v) => v.id === id), v = ref.current[at];
       if (!v) return;
-      commit(deleteView(ref.current, id), { text: `Deleted “${v.name}”.`, undo: () => commit(restoreView(ref.current, v, at), { text: `“${v.name}” is back.` }) });
+      commit(deleteView(ref.current, id), { text: un ? `Removed “${v.name}” from Saved.` : `Deleted “${v.name}”.`, undo: () => commit(restoreView(ref.current, v, at), { text: `“${v.name}” is back.` }) });
     },
     move: (id, d) => commit(moveView(ref.current, id, d)),
     rename: (id, name, note) => commit(renameView(ref.current, id, name, note)),

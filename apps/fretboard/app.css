@@ -49,8 +49,13 @@
      there, v0.49) stays on the summary's line; filter chips wrap below. */
   @media (max-width:699px){.sumrow{flex-wrap:wrap;white-space:normal;overflow:visible}.sumrow>*{order:2}.sumrow>[data-summary]{order:0}.sumrow>.labs{order:1}}
   .boardwrap{background:var(--bg);padding-bottom:8px}
-  /* Sticky on a phone held upright, so the result of a tap stays on screen (RS-03). */
-  @media (max-width:899px) and (min-height:600px){.boardwrap{position:sticky;top:0;z-index:10}}
+  /* Sticky at every width (v0.57, TC 30 Nov, HANDOFF §4 item 34): main.jsx sets data-stick while the summary line and the neck
+     take 60 % of the window height or less, so the result of a tap stays on screen while the list scrolls (RS-03). Taller than
+     that, the block scrolls with the page. The panel under the neck (Scale, Voicing) and In key's strip stay with it. */
+  .boardwrap[data-stick]{position:sticky;top:0;z-index:10}
+  /* Un-saved (v0.57): ★ un-saves the view; a line at the foot of the window offers Undo. */
+  .toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);padding:6px 6px 6px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--edge);box-shadow:0 8px 24px var(--shadow);font-size:.875rem;color:var(--text)}
+  .toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
   .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:12px;align-items:start}
   /* Desktop: the four groups in one row, Show widest for its panel (mock-up A); below, two columns or one. */
   @media (min-width:1200px){.groups{grid-template-columns:1fr 1.4fr 1fr .8fr}}

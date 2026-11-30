@@ -39,7 +39,12 @@
   .bctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
   .bar.bview{padding-top:10px;border-top:1px solid var(--line)}
   .bmore{background:var(--panel);border-radius:.5rem;padding:10px 12px;margin:-2px 0 10px}
-  .bmore .bar{margin:0}
+  .bmore .bar{margin:0;align-items:flex-start}
+  /* Filter (v0.57): one muted line under each control, kept to the control's own width or 340 px. */
+  .bmore .bgrp{max-width:min(100%,360px)}
+  .fdesc{margin:0;font-size:12px;line-height:1.35;color:var(--muted);white-space:normal;padding-left:2px}
+  /* The view's one-sentence description under the tab bar (v0.57). */
+  .vdesc{margin:-6px 0 12px;font-size:13px;line-height:18px;color:var(--muted)}
   .sel{height:34px;min-width:64px;padding:0 8px;border-radius:8px;background:var(--ctl);color:var(--text);border:1px solid var(--edge);font:inherit;font-size:.875rem;font-weight:600}
   .sel.gold{background:var(--sel);color:var(--on-sel);border-color:transparent;font-weight:700}
   @media (pointer:coarse){.sel{height:44px}}
@@ -123,9 +128,14 @@
   .titem:not([disabled]):hover{background:var(--ctl)}
   .tgrp+.tgrp{border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
   .tgrp .cap{padding:4px 10px 2px}
+  /* Settings (v0.57): a panel of captioned radio tracks under the gear, each track the panel's width; it scrolls inside itself
+     when the window is short (a phone on its side). */
+  .spanel{width:300px;max-width:calc(100vw - 32px);gap:12px;padding:12px;max-height:calc(100vh - 72px);overflow-y:auto}
+  .sgrp{display:flex;flex-direction:column;gap:5px}
+  .sgrp .gtrack{display:grid;width:100%}
   /* On a phone the menu hangs from the head's right edge, not the button's, so Hand's notes fit on screen (v0.52). */
   @media (max-width:699px){.head{position:relative}.head .tuning{position:static}}
-  @media (max-width:699px){.head{gap:8px}.head h1{font-size:17px!important}.pagenav{order:2;flex-basis:100%}.pagenav .track{display:grid;flex:1}.hbtns{gap:6px}.hbtns .btn{padding:0 10px!important}.hthm .btn{min-width:44px;justify-content:center}.head .copyl{min-width:0}
+  @media (max-width:699px){.head{gap:8px}.head h1{font-size:17px!important}.pagenav{order:2;flex-basis:100%}.pagenav .track{display:grid;flex:1}.hbtns{gap:6px}.hbtns .btn{padding:0 10px!important}.hset .btn{min-width:44px;justify-content:center}.head .copyl{min-width:0}
     .bar{gap:8px 12px}}
   .card{background:var(--panel);border-radius:.5rem;padding:.75rem;display:flex;flex-direction:column;gap:10px;min-width:0}
   .card h2{margin:0;font-size:.875rem;line-height:1.25rem;font-weight:700;color:var(--text)}

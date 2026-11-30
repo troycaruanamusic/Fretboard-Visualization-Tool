@@ -1,3 +1,3 @@
 // Fretboard Trainer · version label.
-export const VERSION = "v0.56";
+export const VERSION = "v0.57";
 document.title = `Fretboard Trainer · ${VERSION}`;

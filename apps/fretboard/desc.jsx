@@ -1,0 +1,11 @@
+// Fretboard Trainer · one sentence per view, shown under the tab bar (v0.57, TC 30 Nov, HANDOFF §4 item 35 a). What the view
+// shows, matter of fact, no second person. The Filter panel's own lines are in neck.jsx.
+export const DESC = {
+  scale: "One scale or mode across the neck, with its runs and CAGED positions listed below.",
+  voicing: "One voicing of a chord on the neck, with every voicing of that chord listed below.",
+  all: "Every tone of one chord across the neck, with its five CAGED positions.",
+  inkey: "The seven chords of a key in one shape on one string set, stepped through in order.",
+  identify: "One note per string, tapped on the neck, named as a chord, with the voicings that match it.",
+  modes: "The seven modes of one parent major key, with a finder for a mode's parent key.",
+};
+export const Desc = ({ view }) => <p className="vdesc" data-desc={view}>{DESC[view]}</p>;
