@@ -11,6 +11,7 @@ import { ChordPage } from "./chord.jsx";
 import { IdentifyPage } from "./atlasidentify.jsx";
 import { ModesPage } from "./modes.jsx";
 import { ThemeMenu } from "./head.jsx";
+import { storedHand, applyHand } from "../../core/hand.js";
 import { STANDARD } from "./tunings.js";
 import { rangeOf, storedNeckSize, saveNeckSize, screenView } from "./guitar.js";
 import { stateToQuery, queryToState, URL_INIT, qualPatch } from "./url.js";
@@ -19,6 +20,8 @@ import { CH_FILTER_DEFAULT } from "./atlaschords.jsx";
 
 // The screen at load (v0.51): the first-run Frets and Neck size.
 const SCREEN = screenView(STANDARD);
+// A bare address (no link state), read before the app writes its state to the URL.
+const BARE = !location.search;
 
 // The four tabs (Build A, E9 model, TC 25 Nov): one neck per working page with a list under it; Modes is the chart.
 const TABS = [["scale", "Scale"], ["chord", "Chord"], ["identify", "Identify"], ["modes", "Modes"]];
@@ -37,14 +40,24 @@ function FretboardTrainer() {
   const [more, setMore] = useState(URL_INIT.top.more);
   // Frets (Build C): the part of the neck shown on Scale and Chord, in the link. Neck size: per browser, as Theme.
   // Phone fit (v0.51): a bare address opens Frets for the screen, and Neck size follows the screen until one is picked.
-  const [rangeKey, setRange] = useState(() => (location.search ? URL_INIT.top.range : SCREEN.range));
+  const [rangeKey, setRange] = useState(() => (BARE ? SCREEN.range : URL_INIT.top.range));
   const [neckSize, setNeckSizeRaw] = useState(() => storedNeckSize() || SCREEN.size);
   const setNeckSize = (v) => { saveNeckSize(v); setNeckSizeRaw(v); };
   const range = rangeOf(tuning, rangeKey);
   const [help, setHelp] = useState(false);
+  // Phone on its side (v0.52, HANDOFF §4 item 7 a): the head and bar take most of a screen under 500 px tall, so a bare address
+  // scrolls the neck's block (summary line and neck) to the top once. A link, and every later visit to the tab, stay put.
+  useEffect(() => {
+    if (!BARE || SCREEN.kind !== "phone on its side") return undefined;
+    const id = requestAnimationFrame(() => { const b = document.querySelector(".boardwrap"); if (b) b.scrollIntoView({ block: "start" }); });
+    return () => cancelAnimationFrame(id);
+  }, []);
   // Theme (Round 15): stored per browser, applied to <html>; the template already set it before first paint.
   const [theme, setThemeRaw] = useState(() => applyTheme(storedTheme(), false));
   const setTheme = (t) => setThemeRaw(applyTheme(t));
+  // Hand (v0.52): stored per browser like Theme, applied to <html data-hand> (the template sets it before first paint).
+  const [hand, setHandRaw] = useState(() => applyHand(storedHand(), false));
+  const setHand = (h) => setHandRaw(applyHand(h));
   const [cfg, setCfgRaw] = useState(URL_INIT.cfg);
   // Every cfg change passes through normSpell, so a carried root letter is dropped when it no longer applies (Round 9).
   const setCfg = (f) => setCfgRaw((c) => normSpell(typeof f === "function" ? f(c) : f));
@@ -98,7 +111,7 @@ function FretboardTrainer() {
   // NNS labels (TC, 26 Nov) exist on Chord → In key only; every other neck reads a stored NNS as Degrees / Intervals, and the
   // setting comes back when In key is opened again.
   const lm = labelMode === "nns" && !(page === "chord" && cshow === "inkey") ? "degree" : labelMode;
-  const globals = { labelMode: lm, isolate, ghost, dotColour, more, setLabelMode, setIsolate, setGhost, setDotColour, setMore, range, setRange, neckSize, setNeckSize };
+  const globals = { labelMode: lm, isolate, ghost, dotColour, more, setLabelMode, setIsolate, setGhost, setDotColour, setMore, range, setRange, neckSize, setNeckSize, hand };
   // Key and Major / Minor (state.js keyPatch): a carried root letter goes with another key (Round 9); the Chord tab's chord
   // follows the key only when it is picked from the key (In key degrees).
   // Build B: a chosen path belongs to its key and scale, and takes Position's place, so a Key, Major / Minor, Scale or Mode
@@ -160,12 +173,12 @@ function FretboardTrainer() {
   return (
     <div className="w-full" style={{ background: THEME.bg, color: THEME.text }}>
       <div className="p-4">
-      {/* The head (Build A, streamline items 2 and 10, mock-up call 7): title, the four tabs, Theme, Copy link and Help.
-          Tuning and Clear are out. On a phone: title, Theme, Copy link and Help on one row, the tabs on the next. */}
+      {/* The head (Build A, streamline items 2 and 10, mock-up call 7): title, the four tabs, Theme (with Hand, v0.52), Copy link
+          and Help. Tuning and Clear are out. On a phone: title, Theme, Copy link and Help on one row, the tabs on the next. */}
       <header className="head">
         <h1 className="text-xl font-bold text-body" style={{ margin: 0, whiteSpace: "nowrap" }}>Fretboard Trainer</h1>
         <div className="hbtns">
-          <ThemeMenu theme={theme} setTheme={setTheme} phone={phone} />
+          <ThemeMenu theme={theme} setTheme={setTheme} hand={hand} setHand={setHand} phone={phone} />
           <Btn onClick={copyLink} aria-live="polite" className="btn copyl text-sm transition-colors">{copied || "Copy link"}</Btn>
           <Btn onClick={() => setHelp((h) => !h)} aria-pressed={help} className="btn text-sm transition-colors">Help</Btn>
         </div>
@@ -176,7 +189,7 @@ function FretboardTrainer() {
       {help ? <Help onExample={applyPreset} />
         : page === "scale" ? <ScalePage tuning={tuning} cfg={cfg} update={up} globals={globals} at={at} setAt={setAt} />
         : page === "chord" ? <ChordPage tuning={tuning} cfg={cfg} update={up} globals={globals} cshow={cshow} setCshow={setCshow} ch={ch} setCh={setCh} at={at} setAt={setAt} onAll={openChord} />
-        : page === "identify" ? <IdentifyPage tuning={tuning} at={at} setAt={setAt} labelMode={lm} setLabelMode={setLabelMode} onOpen={openChord} toVoicings={toVoicings} range={range} />
+        : page === "identify" ? <IdentifyPage tuning={tuning} at={at} setAt={setAt} labelMode={lm} setLabelMode={setLabelMode} onOpen={openChord} toVoicings={toVoicings} range={range} hand={hand} />
         : <ModesPage md={md} setMd={setMd} onNeck={showMode} />}
       </div>
     </div>

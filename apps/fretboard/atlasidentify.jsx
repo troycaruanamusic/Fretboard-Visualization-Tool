@@ -22,7 +22,8 @@ const COARSE_Q = "(pointer:coarse)";
 // The tap board (mock-up call 1): the Neck's 21 frets and column widths; on touch every column is at least 44 px and the
 // board scrolls sideways. One note per string (call 2): a fret tap places the note, a second tap mutes the string; the button
 // by each string label shows × (muted), ○ (open) or the fret, and switches muted ↔ open (a fretted string mutes). The string
-// buttons stay at the left edge while the board scrolls, so a shape high on the neck can still be muted.
+// buttons stay at the left edge while the board scrolls, so a shape high on the neck can still be muted. Left-handed (v0.52):
+// the board mirrors and the string buttons stay at the right edge, by the nut.
 function TapBoard({ tuning, shape, setShape, dotOf }) {
   const coarse = useMedia(COARSE_Q);
   const rowH = coarse ? 44 : 36, dot = coarse ? 30 : 26;
@@ -37,7 +38,7 @@ function TapBoard({ tuning, shape, setShape, dotOf }) {
     if (!el || !fs.length || el.scrollWidth <= el.clientWidth) return;
     const lo = el.querySelector(`[data-tap="0-${Math.max(0, Math.min(...fs) - 1)}"]`), hi = el.querySelector(`[data-tap="0-${Math.min(tuning.frets, Math.max(...fs) + 1)}"]`);
     const box = el.getBoundingClientRect(), l = lo.getBoundingClientRect().left - box.left + el.scrollLeft, r = hi.getBoundingClientRect().right - box.left + el.scrollLeft;
-    el.scrollLeft = r <= el.clientWidth ? 0 : Math.max(0, (l + r) / 2 - el.clientWidth / 2);
+    el.scrollLeft = l >= 0 && r <= el.clientWidth ? 0 : (l + r) / 2 - el.clientWidth / 2;
   }, []);
   const out = [];
   for (let s = 0; s < tuning.strings; s++) {
@@ -54,7 +55,7 @@ function TapBoard({ tuning, shape, setShape, dotOf }) {
       out.push(
         <button key={s + "-" + f} data-tap={`${s}-${f}`} aria-pressed={on} aria-label={`String ${s + 1} ${tuning.labels[s]}, fret ${f}, ${PLAIN[(tuning.open[s] + f) % 12]}${on ? ", on" : ""}`}
           onClick={() => place(s, f)} className="itb-c"
-          style={{ height: rowH, borderRight: f === 0 ? `5px solid ${THEME.nut}` : `2px solid ${THEME.fret}`, background: f === 0 ? THEME.track : undefined }}>
+          style={{ height: rowH, borderInlineEnd: f === 0 ? `5px solid ${THEME.nut}` : `2px solid ${THEME.fret}`, background: f === 0 ? THEME.track : undefined }}>
           {inlayAt(tuning.strings, s, f) && <span className="inlay" style={{ width: 11, height: 11 }} />}
           <span className="mn-s" style={{ height: tuning.gauges[s], marginTop: -tuning.gauges[s] / 2 }} />
           {d && (d.root
@@ -66,7 +67,7 @@ function TapBoard({ tuning, shape, setShape, dotOf }) {
   }
   out.push(<span key="n" className="itb-str" aria-hidden="true" />);
   for (let f = 0; f <= tuning.frets; f++) out.push(<span key={"n" + f} className="itb-n" style={{ color: MARKERS[f] ? THEME.text : THEME.muted, fontWeight: MARKERS[f] ? 700 : 400 }}>{f}</span>);
-  return <div ref={ref} className="itb"><div className="itb-g" style={{ gridTemplateColumns: cols }}>{out}</div></div>;
+  return <div ref={ref} className="neck itb"><div className="itb-g" style={{ gridTemplateColumns: cols }}>{out}</div></div>;
 }
 
 // Chord names as one radio group: arrow keys move and choose, as a Track does.
@@ -100,7 +101,7 @@ function NameList({ list, chosen, onPick }) {
 }
 
 // range (Build C): the fret range, so the count on the link to Chord is the Voicing list's.
-export function IdentifyPage({ tuning, at, setAt, labelMode, setLabelMode, onOpen, toVoicings, range }) {
+export function IdentifyPage({ tuning, at, setAt, labelMode, setLabelMode, onOpen, toVoicings, range, hand = "right" }) {
   const { ishape: shape, iname } = at;
   const phone = useMedia(PHONE_Q);
   const set = (p) => setAt((a) => ({ ...a, ...p }));
@@ -157,7 +158,7 @@ export function IdentifyPage({ tuning, at, setAt, labelMode, setLabelMode, onOpe
         <div className="ihead">
           <h2>Your shape{!phone && <span className="text-muted" style={{ fontWeight: 500, fontSize: 12.5 }}>{TAP_HINT}</span>}</h2>
         </div>
-        <TapBoard tuning={tuning} shape={shape} setShape={setShape} dotOf={dotOf} />
+        <TapBoard key={hand} tuning={tuning} shape={shape} setShape={setShape} dotOf={dotOf} />
         {!empty && (
           <div className="iinfo">
             <span>Frets <b data-ifrets style={{ letterSpacing: ".5px" }}>{fretsStr}</b></span>

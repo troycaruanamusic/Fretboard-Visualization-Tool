@@ -21,6 +21,13 @@
      inside the edge, so the fill still runs to the edge and the root reads the same size as the others on any board. */
   .tile{border-radius:27%}
   .froot{outline:2px solid var(--ink);outline-offset:-4px}
+  /* Handedness (v0.52, core/hand.js): Left-handed lays every .neck (a neck's scroll box) out right to left, so its grid columns,
+     fret wires and ruler spans (logical borders) mirror and the scroll starts at the nut. Labels inside a fret cell, a mini-neck
+     cell or a tap cell, and anything marked .ltr, stay left to right (♭3, C♯, 1 C). Split fills mirror with the neck: the
+     lower window stays on the nut side. */
+  :root{--d135:135deg;--d90:90deg}
+  [data-hand="left"] .neck{direction:rtl;--d135:225deg;--d90:270deg}
+  [data-hand="left"] .neck .fc>*,[data-hand="left"] .neck .mn-c>*,[data-hand="left"] .neck .itb-c>*,[data-hand="left"] .neck .itb-str>*,[data-hand="left"] .neck .ltr{direction:ltr;unicode-bidi:isolate}
   /* The control bar (Build A, E9 model): captioned groups in one wrapping row, every control one height, at every width. */
   .bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 20px;margin-bottom:10px}
   .bgrp{display:flex;flex-direction:column;gap:5px;min-width:0;max-width:100%}
@@ -110,6 +117,10 @@
   .tmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:200px;background:var(--panel2);border:1px solid var(--edge);border-radius:12px;padding:6px;box-shadow:0 12px 32px var(--shadow);display:flex;flex-direction:column;gap:2px}
   .titem{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border-radius:8px;font-size:.875rem;color:var(--text);text-align:left;white-space:nowrap}
   .titem:not([disabled]):hover{background:var(--ctl)}
+  .tgrp+.tgrp{border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+  .tgrp .cap{padding:4px 10px 2px}
+  /* On a phone the menu hangs from the head's right edge, not the button's, so Hand's notes fit on screen (v0.52). */
+  @media (max-width:699px){.head{position:relative}.head .tuning{position:static}}
   @media (max-width:699px){.head{gap:8px}.head h1{font-size:17px!important}.pagenav{order:2;flex-basis:100%}.pagenav .track{display:grid;flex:1}.hbtns{gap:6px}.hbtns .btn{padding:0 10px!important}.hthm .btn{min-width:44px;justify-content:center}.head .copyl{min-width:0}
     .bar{gap:8px 12px}}
   .card{background:var(--panel);border-radius:.5rem;padding:.75rem;display:flex;flex-direction:column;gap:10px;min-width:0}

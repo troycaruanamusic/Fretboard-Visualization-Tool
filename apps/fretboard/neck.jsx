@@ -11,6 +11,7 @@ import { Seg, Track, Btn, Bar, Grp, Sel, LabelsGrp, Chip, ClearAll } from "../..
 import { MARKERS, inlayAt, neckOf, neckCols, FRET_MENU, fretKind, windowKey, NECK_SIZES } from "./guitar.js";
 import { NEUTRAL_CT, NEUTRAL_OTHER, POS_COLOR, POS_TINT, HATCH, POS_MAJOR, POS_MINOR, CAGED_ANCHOR } from "./caged.js";
 import { TILE, ROOT } from "../../core/marker.js";
+import { isMirrored } from "../../core/hand.js";
 import { keyPatch } from "./state.js";
 
 // The Key menu's 12 roots, each spelled as the neck would spell that root in the layer shown, so G♭ in Lydian (Round 9).
@@ -32,18 +33,20 @@ export function KeyGroup({ cfg, update, view = cfg, names = null }) {
 // Frets and Neck size (Build C, E9 model; mock-up of 25 Nov): two bar groups for every neck of the Scale and Chord tabs.
 // Frets is the part of the neck shown (the lists keep what fits inside it); Neck size scales the neck (kept per browser).
 // Frets (v0.50, TC 29 Nov): Full neck, 0–15, or a 5- or 7-fret window that ‹ › slide a fret at a time across the neck.
+// Left-handed (v0.52): ‹ › follow the screen, so on a mirrored neck ‹ moves the window up the neck (to the left) and › down.
 export function FretsGrp({ globals }) {
   const r = globals.range, kind = fretKind(r.key);
   const pick = (v) => globals.setRange(v === "w5" || v === "w7" ? windowKey(+v.slice(1), r.lo) : v);
   const slide = (d) => globals.setRange(windowKey(r.n, r.lo + d));
+  const down = <Btn key="d" onClick={() => slide(-1)} disabled={r.lo <= 0} aria-label="Window down a fret">{globals.hand === "left" ? "›" : "‹"}</Btn>;
+  const up = <Btn key="u" onClick={() => slide(1)} disabled={r.hi >= r.top} aria-label="Window up a fret">{globals.hand === "left" ? "‹" : "›"}</Btn>;
+  const val = <span key="v" className="stepval" aria-live="polite" data-window>{r.label}</span>;
   return (
     <Grp cap="Frets">
       <Sel label="Frets" value={kind} options={FRET_MENU} onChange={pick} />
       {r.n > 0 && (
         <span className="stepper" role="group" aria-label="Window">
-          <Btn onClick={() => slide(-1)} disabled={r.lo <= 0} aria-label="Window down a fret">‹</Btn>
-          <span className="stepval" aria-live="polite" data-window>{r.label}</span>
-          <Btn onClick={() => slide(1)} disabled={r.hi >= r.top} aria-label="Window up a fret">›</Btn>
+          {globals.hand === "left" ? [up, val, down] : [down, val, up]}
         </span>
       )}
     </Grp>
@@ -222,8 +225,9 @@ export function rulerCells(tuning, ruler, lo, hi, on) {
       return (
         <div key={`r${sp.p.num}-${sp.a}`} data-ruler={`${sp.p.num} ${sp.p.letter}`} data-on={lit ? "1" : undefined} className={"flex items-end justify-center text-xs " + (lit ? "font-semibold text-body" : "text-muted")}
           style={{ gridRow: tuning.strings + 2 + sp.lane, gridColumn: `${sp.a - lo + 2} / ${sp.z - lo + 3}`, height: 22, margin: "0 2px", paddingBottom: 3, whiteSpace: "nowrap", overflow: "hidden",
-            borderBottom: `${lit ? 3 : 1}px solid ${c}`, borderLeft: sp.clipped && sp.a === lo ? "none" : `${side}px solid ${c}`, borderRight: sp.clipped && sp.z === hi ? "none" : `${side}px solid ${c}` }}>
-          {sp.p.num} {sp.p.letter}
+            borderBottom: `${lit ? 3 : 1}px solid ${c}`, borderInlineStart: sp.clipped && sp.a === lo ? "none" : `${side}px solid ${c}`, borderInlineEnd: sp.clipped && sp.z === hi ? "none" : `${side}px solid ${c}` }}>
+          {/* Left-handed (v0.52): the span mirrors with the neck (logical borders); its name stays left to right. */}
+          <span className="ltr">{sp.p.num} {sp.p.letter}</span>
         </div>
       );
     }),
@@ -329,10 +333,11 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
     if (!a0 || !z0) return;
     const box = el.getBoundingClientRect(), l = a0.getBoundingClientRect().left - box.left + el.scrollLeft, r = z0.getBoundingClientRect().right - box.left + el.scrollLeft;
     const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // A path wider than the view starts at its first fret, so its first notes are not cut off (Build B).
-    const left = path && r - l > el.clientWidth ? l : (l + r) / 2 - el.clientWidth / 2;
-    el.scrollTo({ left: Math.max(0, left), behavior: smooth ? "smooth" : "auto" });
-  }, [tuning, pos, root, tonality, path && path.id, lo, hi, neckSize]);
+    // A path wider than the view starts at its first fret, so its first notes are not cut off (Build B); on a mirrored neck
+    // (v0.52) the first fret is the right edge. The browser keeps the scroll inside the neck.
+    const left = path && r - l > el.clientWidth ? (isMirrored(el) ? r - el.clientWidth : l) : (l + r) / 2 - el.clientWidth / 2;
+    el.scrollTo({ left, behavior: smooth ? "smooth" : "auto" });
+  }, [tuning, pos, root, tonality, path && path.id, lo, hi, neckSize, globals.hand]);
   const keyRel = scope === "arpeggio" && arpMode === "diatonic" && diaLabel === "key";
   const degLabel = (pc, iv) => {
     if (keyRel) {
@@ -370,13 +375,13 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
       let posFill = activePos && inWin(s, f) ? POS_COLOR[activePos.letter] : null;
       if (!activePos && caged) {
         const hits = posList.filter((p) => inPos(f, p)).sort((a, b) => phase(f, b) - phase(f, a)).map((p) => POS_COLOR[p.letter]);
-        posFill = hits.length > 1 ? `linear-gradient(135deg, ${hits[0]} 0 50%, ${hits[1]} 50% 100%)` : hits[0] || null;
+        posFill = hits.length > 1 ? `linear-gradient(var(--d135), ${hits[0]} 0 50%, ${hits[1]} 50% 100%)` : hits[0] || null;
       }
       const fill = posFill || (isCT ? NEUTRAL_CT : NEUTRAL_OTHER);
       const sz = isRoot || isCT ? dotBig : dotBase;
       // A nut substitute is hatched in its position colour; on a root the hatch runs through the centre and the ring.
       const isSub = !interlock && subs !== null && subs.has(s * 100 + f);
-      const hatch = (c) => `repeating-linear-gradient(135deg, ${c} 0 3px, ${HATCH[activePos.letter]} 3px 6px)`;
+      const hatch = (c) => `repeating-linear-gradient(var(--d135), ${c} 0 3px, ${HATCH[activePos.letter]} 3px 6px)`;
       // Filtered-out notes are monochrome open squares, not faded tiles (DS-01): edge outline, muted label. The root keeps a
       // heavier outline; a nut substitute keeps a dashed one.
       const ring = (w) => `${w}px ${isSub ? "dashed" : "solid"} ${THEME.edge}`;
@@ -395,14 +400,14 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
       let tint;
       if (interlock && !caged) {
         const hits = posList.filter((p) => inPos(f, p)).sort((a, b) => phase(f, b) - phase(f, a)).map((p) => POS_TINT[p.letter]);
-        if (hits.length) tint = hits.length > 1 ? `linear-gradient(90deg, ${hits[0]} 0 50%, ${hits[1]} 50% 100%)` : `linear-gradient(${hits[0]}, ${hits[0]})`;
+        if (hits.length) tint = hits.length > 1 ? `linear-gradient(var(--d90), ${hits[0]} 0 50%, ${hits[1]} 50% 100%)` : `linear-gradient(${hits[0]}, ${hits[0]})`;
       }
       const cellBg = [tint, f === 0 && THEME.track].filter(Boolean).join(", ") || undefined;
       // The whole fret cell is the dot's hit area (A11y-W2); dots leave the tab order, the Focus chips do the same job (A11y-W5).
       const tappable = inScope && !interlock;
       const title = `${noteName(pc)} · ${fdeg(iv)}`;
       cells.push(
-        <div key={f} data-fret={s === 0 ? f : undefined} onClick={tappable ? () => update({ focus: toggle(activeFocus, iv) }) : undefined} className="relative flex items-center justify-center" style={{ height: cellH, borderRight: f === 0 ? `5px solid ${THEME.nut}` : `2px solid ${THEME.fret}`, borderLeft: f === lo && lo > 0 ? `2px solid ${THEME.fret}` : undefined, background: cellBg, cursor: tappable ? "pointer" : undefined }}>
+        <div key={f} data-fret={s === 0 ? f : undefined} onClick={tappable ? () => update({ focus: toggle(activeFocus, iv) }) : undefined} className="fc relative flex items-center justify-center" style={{ height: cellH, borderInlineEnd: f === 0 ? `5px solid ${THEME.nut}` : `2px solid ${THEME.fret}`, borderInlineStart: f === lo && lo > 0 ? `2px solid ${THEME.fret}` : undefined, background: cellBg, cursor: tappable ? "pointer" : undefined }}>
           {inlayAt(tuning.strings, s, f) && <span className="inlay" style={{ width: G.inlay, height: G.inlay }} />}
           <div className="absolute left-0 right-0" style={{ top: "50%", transform: "translateY(-50%)", height: tuning.gauges[s], background: THEME.edge }} />
           {inScope && (isRoot && !dim ? (
@@ -523,7 +528,7 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
           {chips.map(([t, clear]) => <Chip key={t} text={t} onClear={clear} />)}
           {chips.length > 0 && <ClearAll onClick={clearAll} />}
         </div>
-        <div ref={scrollRef} className="overflow-x-auto pb-2 rounded-xl" style={{ background: THEME.panel2 }}>
+        <div ref={scrollRef} className="neck overflow-x-auto pb-2 rounded-xl" style={{ background: THEME.panel2 }}>
           <div className="grid p-3" style={{ gridTemplateColumns: COLS, width: "100%", minWidth: "min-content" }}>
             {Array.from({ length: tuning.strings }, (_, s) => renderRow(s))}
             <div />

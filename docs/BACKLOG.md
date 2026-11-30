@@ -3,8 +3,8 @@
 Planned and proposed work, in order. Source for §1–§3: `docs/reviews/Competitor_User_Voice_2026-11-29.md` (pattern ids U1–U16, section numbers as cited). Accepted by TC 29 Nov (HANDOFF §3) unless marked otherwise.
 
 ## 1. Before a stable version
-1. **Device pass and phone fit** (U5, U15; review §6.3). Code half built in v0.51 (first-run Frets and Neck size from the screen; 7-fret window fits 360 px at M). Left: TC runs `docs/DEVICE_CHECKLIST.md` on iPhone, iPad, Android and a projector; landscape-phone neck below the first screen (HANDOFF §4 item 7). Effort S.
-2. **Left-handed neck** (U3; §6.2). Mirror the fret axis on every neck, card and ruler; kept per browser. Effort M.
+1. **Device pass and phone fit** (U5, U15; review §6.3). Code half built in v0.51 (first-run Frets and Neck size from the screen; 7-fret window fits 360 px at M); landscape phone scrolls the neck to the top on a bare address (v0.52). Left: TC runs `docs/DEVICE_CHECKLIST.md` on iPhone, iPad, Android and a projector (now covers v0.52 too). Effort S.
+2. **Left-handed neck** (U3; §6.2). **Built in v0.52** (Hand in the Theme menu; every neck, card and ruler mirrored; per browser). Open: HANDOFF §4 items 10–11. Effort M.
 3. **No CDN at launch; installable; works offline** (U14; §6.5, §6.7). Bundle React, precompile JSX (already on the Round G "what comes next" list), manifest and service worker. Effort M.
 4. **Saved paths → Saved views v1** (U11, with U6 and U8; §5). **Planned by TC (29 Nov); not built.** See §2 below.
 5. **Color-vision-safe CAGED option** (U13; §6.1). Mock-up with contrast figures first; added Dot colour choice; default palette unchanged. Effort S–M. Mock-up round first.
