@@ -8,8 +8,8 @@ State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; 
   - Hand in the Theme menu, per browser: Left-handed mirrors every neck, card and ruler (`core/hand.js`; CSS `[data-hand="left"] .neck`).
   - Fret-window ‹ › follow the screen when mirrored. Run step ‹ ›, In key ← → and Frets columns unchanged (§4 item 10).
   - Landscape phone: a bare address scrolls the neck's block to the top once.
-- Branch `offline-2026-11-29`, v0.53, on top of `left-handed-2026-11-29` (BACKLOG §1 item 3): React bundled from npm, JSX compiled at build time, no CDN; manifest, placeholder icons and a service worker, so the app installs and runs offline after one visit. Its PR is based on `left-handed-2026-11-29`. Not merged.
-- Device pass: not run yet (TC 29 Nov: build left-handed first; offline built before it too). `docs/DEVICE_CHECKLIST.md` covers v0.51–v0.53 (v0.53: iPhone 13–18, Android 7–9, projector 6–8). No real-device or WebKit check done yet. The v0.53 PR's Deploy Preview carries all three versions, so one pass there covers them.
+- Branch `offline-2026-11-29`, v0.53, on top of `left-handed-2026-11-29` (BACKLOG §1 item 3): React bundled from npm, JSX compiled at build time, no CDN; manifest, placeholder icons and a service worker, so the app installs and runs offline after one visit. PR #34, based on `left-handed-2026-11-29`. Not merged.
+- Device pass: not run yet (TC 29 Nov: build left-handed first; offline built before it too). `docs/DEVICE_CHECKLIST.md` covers v0.51–v0.53 (v0.53: iPhone 13–18, Android 7–9, projector 6–8). No real-device or WebKit check done yet. The PR #34's Deploy Preview carries all three versions, so one pass there covers them.
 - Production publishes from the `production` branch; PRs get Deploy Previews.
 
 ## 2. Where things are
@@ -46,12 +46,12 @@ State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; 
 6. Runs-list cut (54 → 17 for C Ionian): kept for later (Round G); no answer needed now.
 7. Landscape phone: a built in v0.52. Still open: b) a compact bar under 500 px tall (captions hidden, fewer rows; mock-up first), only if the device pass says so. No answer needed now.
 8. First-run sizes (v0.51): upright phone 7-fret window at S (as asked; M now fits too); iPad portrait 0–15 at S; a 1,024 px projector Full neck at S. Confirm, or name a change.
-9. Device pass: TC runs `docs/DEVICE_CHECKLIST.md` on the v0.53 PR's Deploy Preview (iPhone, iPad, Android, projector; it covers v0.51–v0.53) before merging PR #33 and the v0.53 PR (recommended) or after.
+9. Device pass: TC runs `docs/DEVICE_CHECKLIST.md` on the PR #34's Deploy Preview (iPhone, iPad, Android, projector; it covers v0.51–v0.53) before merging PR #33 and the PR #34 (recommended) or after.
 10. Left-handed, what stays as it is (Claude's calls, v0.52): a) run step ‹ › and its chips keep note order (previous / next), not screen direction · b) In key ← → and the chord strip keep I to vii left to right · c) Frets columns stay low E to high e (x 3 2 0 1 0), the usual chord-chart order for either hand. Confirm, or name the ones to mirror.
 11. Where Hand lives: a) in the Theme menu, captioned Theme and Hand (built; the phone head keeps one row) · b) a head button of its own (the head wraps to two rows on 375–429 px phones, 36 px taller) · c) in More on each neck. Recommended: a.
 12. New version after a deploy (v0.53): a) downloads in the background and runs from the next open, with no notice (built) · b) a "New version · Reload" line when one is ready. The state is in the link either way, so a reload loses nothing. Recommended: a until the hands-on test says otherwise.
 13. App icon (v0.53): a) keep the placeholder (a neck with five CAGED-coloured squares) until the naming round, then design the final one (recommended) · b) design it now · c) change the placeholder (say what).
-14. Merge order: PR #33 (v0.52) first, then the v0.53 PR. If GitHub does not move the v0.53 PR to `main` when #33 merges (it does when the merged branch is deleted), change its base to `main` before merging.
+14. Merge order: PR #33 (v0.52) first, then the PR #34. If GitHub does not move the PR #34 to `main` when #33 merges (it does when the merged branch is deleted), change its base to `main` before merging.
 
 ## 5. Next
-TC: the device pass on the v0.53 PR's Deploy Preview (v0.51–v0.53), answers to §4 items 10–14, then merge PR #33 and the v0.53 PR in that order. Then BACKLOG §1 item 4: Saved views v1 (BACKLOG §2).
+TC: the device pass on the PR #34's Deploy Preview (v0.51–v0.53), answers to §4 items 10–14, then merge PR #33 and the PR #34 in that order. Then BACKLOG §1 item 4: Saved views v1 (BACKLOG §2).
