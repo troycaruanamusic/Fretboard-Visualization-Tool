@@ -4,7 +4,7 @@ State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; 
 
 ## 1. State (29 Nov 2026, after the colour-blind mock-up round)
 - `main` = v0.54 (de422a6): PR #35 merged, carrying v0.53 (no CDN, installable, offline) and v0.54 (Saved views v1). The v0.53 branch mix-up is closed.
-- Colour-blind CAGED option (BACKLOG §1 item 5): mock-up round done, docs only, on branch `cvd-caged-mockup-2026-11-29` (PR into `main`). Record: `docs/reviews/CVD_CAGED_Mockup_2026-11-29.md`; canvas https://claude.ai/artifact/SQcUaNcPuHYzFcrm8edKs8. Proposed set C `#E57697` · A `#FFC08B` · G `#9E9001` · E `#6B9CF9` · D `#6FDDDC`, one for all four themes; lowest pair ΔE under deuteranopia 7.0 → 19.6 (Dark), 3.5 → 19.6 (Light). Build after §4 items 18–21.
+- Colour-blind CAGED option (BACKLOG §1 item 5): mock-up round done, docs only, PR #36, branch `cvd-caged-mockup-2026-11-29`, into `main`. Record: `docs/reviews/CVD_CAGED_Mockup_2026-11-29.md`; canvas https://claude.ai/artifact/SQcUaNcPuHYzFcrm8edKs8. Proposed set C `#E57697` · A `#FFC08B` · G `#9E9001` · E `#6B9CF9` · D `#6FDDDC`, one for all four themes; lowest pair ΔE under deuteranopia 7.0 → 19.6 (Dark), 3.5 → 19.6 (Light). Build after §4 items 18–21.
 - Device pass: results not received (the round prompt's "Device-pass results" line was left as its placeholder); treated as not run. None of v0.51–v0.54 has been on a real device or WebKit. The mock-up PR's Deploy Preview serves the same app as `main` (v0.54), so the pass can run there.
 - Production publishes from the `production` branch; PRs into `main` get Deploy Previews.
 
@@ -42,7 +42,7 @@ State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; 
 6. Runs-list cut (54 → 17 for C Ionian): kept for later (Round G); no answer needed now.
 7. Landscape phone: a built in v0.52. Still open: b) a compact bar under 500 px tall (captions hidden, fewer rows; mock-up first), only if the device pass says so. No answer needed now.
 8. First-run sizes (v0.51): upright phone 7-fret window at S (as asked; M now fits too); iPad portrait 0–15 at S; a 1,024 px projector Full neck at S. Confirm, or name a change.
-9. Device pass: TC runs `docs/DEVICE_CHECKLIST.md` (iPhone, iPad, Android, projector; it covers v0.51–v0.54) and sends the ✗ lines. PR #35 is merged, so run it on the mock-up PR's Deploy Preview (same app as `main`) or on production after `main` reaches it. Recommended: before the Colour-blind build round, so its fixes land first.
+9. Device pass: TC runs `docs/DEVICE_CHECKLIST.md` (iPhone, iPad, Android, projector; it covers v0.51–v0.54) and sends the ✗ lines. PR #35 is merged, so run it on PR #36's Deploy Preview (same app as `main`) or on production after `main` reaches it. Recommended: before the Colour-blind build round, so its fixes land first.
 10. Left-handed, what stays as it is (Claude's calls, v0.52): a) run step ‹ › and its chips keep note order (previous / next), not screen direction · b) In key ← → and the chord strip keep I to vii left to right · c) Frets columns stay low E to high e (x 3 2 0 1 0), the usual chord-chart order for either hand. Confirm, or name the ones to mirror.
 11. Where Hand lives: a) in the Theme menu, captioned Theme and Hand (built; the phone head keeps one row) · b) a head button of its own (the head wraps to two rows on 375–429 px phones, 36 px taller) · c) in More on each neck. Recommended: a.
 12. New version after a deploy (v0.53): a) downloads in the background and runs from the next open, with no notice (built) · b) a "New version · Reload" line when one is ready. The state is in the link either way, so a reload loses nothing. Recommended: a until the hands-on test says otherwise.
@@ -56,4 +56,4 @@ State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; 
 21. Colour-blind: scope. a) every place the CAGED colours appear: dots, ruler, path list, voicing cards, Identify, In key (today Dot colour changes only the neck's dots) · b) the neck's dots only. Recommended: a (goes with 18 b).
 
 ## 5. Next
-TC: run the device pass (§4 item 9) and send the ✗ lines; answer §4 items 18–21 (and the still-open 10–13, 15–17); merge the mock-up PR. Then the Colour-blind build round (BACKLOG §1 item 5), then item 6 (feedback address, dated change list, privacy paragraph).
+TC: run the device pass (§4 item 9) and send the ✗ lines; answer §4 items 18–21 (and the still-open 10–13, 15–17); merge PR #36. Then the Colour-blind build round (BACKLOG §1 item 5), then item 6 (feedback address, dated change list, privacy paragraph).

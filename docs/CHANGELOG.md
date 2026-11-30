@@ -2,7 +2,7 @@
 
 One entry per round, newest first. Rounds before this file was created (v0.21 to v0.50) are recorded in the claude.ai Project "Guitar Fretboard Trainer App" (`claude/fretboard-trainer-*.md`) and in the pull requests.
 
-## Docs · Colour-blind CAGED option mock-up (2026-11-29), no app change, v0.54 — branch `cvd-caged-mockup-2026-11-29`
+## Docs · Colour-blind CAGED option mock-up (2026-11-29), no app change, v0.54 — PR #36, branch `cvd-caged-mockup-2026-11-29`
 - BACKLOG §1 item 5 (review U13, §6.1), mock-up round. `docs/reviews/CVD_CAGED_Mockup_2026-11-29.md`: the proposed Colour-blind set (C `#E57697`, A `#FFC08B`, G `#9E9001`, E `#6B9CF9`, D `#6FDDDC`; one for all four themes), its figures against the current palettes in every theme under typical vision, deuteranopia, protanopia and tritanopia, and the open calls (HANDOFF §4 items 18–21). Design canvas: https://claude.ai/artifact/SQcUaNcPuHYzFcrm8edKs8.
 - `docs/reviews/cvd_caged_2026-11-29/`: `cvd_option.py` (search and figures, the review's method plus tritanopia; `--report` reprints), `figures.txt`, `figures.json`, and the screenshot harness (`capture_necks.py`, `capture_phone.py`: the built page with colours injected and vision simulated; no app code).
 - Found: the neck's ground is `--panel2`, not `--panel` as review §6.1's script assumed; ΔE figures are unaffected, fill-on-board figures shift slightly.
