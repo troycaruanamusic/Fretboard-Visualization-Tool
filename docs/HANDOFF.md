@@ -3,15 +3,18 @@
 State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; round records up to Round G live in the claude.ai Project "Guitar Fretboard Trainer App" as `claude/fretboard-trainer-*.md`). Keep this file short; detail goes in the round record or the review it names.
 
 ## 1. State (29 Nov 2026)
-- `main` = v0.50 (PR #29, Round G, merged); competitor and user-voice review merged (PR #30).
-- This branch: docs only, `docs-decisions-2026-11-29` (TC's answers to the review). No app code changed.
+- `main` = v0.50 (PR #29, Round G) plus the competitor review (PR #30) and TC's answers (PR #31).
+- This branch: `phone-fit-2026-11-29`, v0.51, phone-fit round (BACKLOG §1 item 1, code half). Not merged.
+  - A bare address opens Frets for the screen; Neck size follows the screen until one is picked (`guitar.js` `firstView`).
+  - Ranges of 7 frets or fewer let fret columns shrink to tile + 8 px: the 7-fret window fits 360 px at XS–M (L fits from 390 px).
+  - Landscape phone checked: the neck starts about 360 px down, below the first screen (HANDOFF §4 item 7).
+- Device pass: `docs/DEVICE_CHECKLIST.md`, to run on the Deploy Preview. No real-device or WebKit check done yet.
 - Production publishes from the `production` branch; PRs get Deploy Previews.
-- Not yet done in any round: a real-device or WebKit check.
 
 ## 2. Where things are
 - App: `apps/fretboard/`, shared core `core/`, build `build.mjs` (README has the file map).
 - Reviews: `docs/reviews/`. Competitor and user-voice review: `docs/reviews/Competitor_User_Voice_2026-11-29.md`; its coded rows `docs/reviews/competitor_2026-11-29/coded_comments.csv` and the Sheet https://claude.ai/artifact/HYAh5TV2jao7GUvBRzngqJ
-- Changes by round: `docs/CHANGELOG.md` (starts with this round). Planned work: `docs/BACKLOG.md`.
+- Changes by round: `docs/CHANGELOG.md`. Planned work: `docs/BACKLOG.md`. Device pass: `docs/DEVICE_CHECKLIST.md`.
 
 ## 3. Scope and standing decisions (TC)
 - Fingered guitar, standard tuning only (25 Nov; restated 29 Nov). Open and slide tunings go to the steel and dobro app.
@@ -40,6 +43,9 @@ State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; 
 4. Hands-on test: who the seven users are; run after BACKLOG §1 items 1–4 (recommended) or on v0.50 now.
 5. Screenshot check: a) Claude pulls store screenshots for the five closest competitors and lays them beside v0.50 in a docs round · b) TC looks himself or sends screenshots. Recommended: a.
 6. Runs-list cut (54 → 17 for C Ionian): kept for later (Round G); no answer needed now.
+7. Landscape phone: the head and bar push the neck below the first screen. a) on a bare-address load under 500 px tall, scroll the neck to the top once · b) a compact bar under 500 px tall (captions hidden, fewer rows; mock-up first) · c) leave it. Recommended: a now, b only if the device pass says so.
+8. First-run sizes (v0.51): upright phone 7-fret window at S (as asked; M now fits too); iPad portrait 0–15 at S; a 1,024 px projector Full neck at S. Confirm, or name a change.
+9. Device pass: TC runs `docs/DEVICE_CHECKLIST.md` on the Deploy Preview (iPhone, iPad, Android, projector) before merge (recommended) or after.
 
 ## 5. Next
-The device pass and phone-fit round (BACKLOG §1 item 1).
+TC: the device pass on this PR's Deploy Preview, then merge. Then BACKLOG §1 item 2, the left-handed neck (with item 7 a if chosen).

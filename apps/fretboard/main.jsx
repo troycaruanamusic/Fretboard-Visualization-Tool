@@ -12,10 +12,13 @@ import { IdentifyPage } from "./atlasidentify.jsx";
 import { ModesPage } from "./modes.jsx";
 import { ThemeMenu } from "./head.jsx";
 import { STANDARD } from "./tunings.js";
-import { rangeOf, storedNeckSize, saveNeckSize } from "./guitar.js";
+import { rangeOf, storedNeckSize, saveNeckSize, screenView } from "./guitar.js";
 import { stateToQuery, queryToState, URL_INIT, qualPatch } from "./url.js";
 import { chTon } from "./chordshapes.js";
 import { CH_FILTER_DEFAULT } from "./atlaschords.jsx";
+
+// The screen at load (v0.51): the first-run Frets and Neck size.
+const SCREEN = screenView(STANDARD);
 
 // The four tabs (Build A, E9 model, TC 25 Nov): one neck per working page with a list under it; Modes is the chart.
 const TABS = [["scale", "Scale"], ["chord", "Chord"], ["identify", "Identify"], ["modes", "Modes"]];
@@ -33,8 +36,9 @@ function FretboardTrainer() {
   const [dotColour, setDotColour] = useState(URL_INIT.top.dotColour);
   const [more, setMore] = useState(URL_INIT.top.more);
   // Frets (Build C): the part of the neck shown on Scale and Chord, in the link. Neck size: per browser, as Theme.
-  const [rangeKey, setRange] = useState(URL_INIT.top.range);
-  const [neckSize, setNeckSizeRaw] = useState(storedNeckSize);
+  // Phone fit (v0.51): a bare address opens Frets for the screen, and Neck size follows the screen until one is picked.
+  const [rangeKey, setRange] = useState(() => (location.search ? URL_INIT.top.range : SCREEN.range));
+  const [neckSize, setNeckSizeRaw] = useState(() => storedNeckSize() || SCREEN.size);
   const setNeckSize = (v) => { saveNeckSize(v); setNeckSizeRaw(v); };
   const range = rangeOf(tuning, rangeKey);
   const [help, setHelp] = useState(false);

@@ -22,14 +22,31 @@ export const NECK = {
 export const neckOf = (size) => NECK[size] || NECK.M;
 // Kept per browser, not in the link (as Theme, Round 15).
 const SIZE_KEY = "ft:necksize";
+// null until a size is picked in the bar (v0.51): until then the size follows the screen at load (firstView).
 export function storedNeckSize() {
-  try { const v = window.localStorage.getItem(SIZE_KEY); return NECK[v] ? v : "M"; } catch (e) { return "M"; }
+  try { const v = window.localStorage.getItem(SIZE_KEY); return NECK[v] ? v : null; } catch (e) { return null; }
 }
 export function saveNeckSize(v) { try { window.localStorage.setItem(SIZE_KEY, v); } catch (e) { /* storage unavailable */ } }
-// The grid columns for frets lo to hi: the string-label column, then each fret's column scaled for the size.
-export function neckCols(tuning, g, lo = 0, hi = tuning.frets) {
-  return `${g.labW}px ${colPx(tuning.frets).slice(lo, hi + 1).map((n) => { const w = g.k === 1 ? n : Math.round(n * g.k); return `minmax(${w}px, ${w}fr)`; }).join(" ")}`;
+// Each fret column for frets lo to hi: its width at the size (the share it takes of spare room) and its least width. Phone fit
+// (v0.51): a range of 7 frets or fewer (the windows) lets a column shrink to the note tile plus 8 px, so the 7-fret window
+// fits a 360 px phone at M (it needed 396 px of neck at M, 452 px with the page and neck padding); with room to spare the
+// columns still taper as on the full neck.
+export const FIT_FRETS = 7;
+function colMins(tuning, g, lo, hi) {
+  const fit = hi - lo + 1 <= FIT_FRETS;
+  return colPx(tuning.frets).slice(lo, hi + 1).map((n) => {
+    const w = g.k === 1 ? n : Math.round(n * g.k);
+    return { w, min: fit ? Math.min(w, g.tile + 8) : w };
+  });
 }
+// The grid columns for frets lo to hi: the string-label column, then each fret's column.
+export function neckCols(tuning, g, lo = 0, hi = tuning.frets) {
+  return `${g.labW}px ${colMins(tuning, g, lo, hi).map((c) => `minmax(${c.min}px, ${c.w}fr)`).join(" ")}`;
+}
+// The least width of a neck for frets lo to hi, the string-label column included; the page adds 32 px (p-4) and the neck
+// 24 px (p-3).
+export const NECK_PAD = 32 + 24;
+export const neckMinWidth = (tuning, g, lo = 0, hi = tuning.frets) => g.labW + colMins(tuning, g, lo, hi).reduce((a, c) => a + c.min, 0);
 // Frets (Build C, E9 model; mock-up of 25 Nov): the part of the neck shown. The necks draw only these frets and the lists under
 // them keep only what fits inside (TC, 25 Nov). One setting for the Scale and Chord tabs, in the link.
 // v0.50 (TC 29 Nov): Full neck, 0–15, or a window of 5 or 7 frets that slides a fret at a time (key w5-3 = frets 3–7). The
@@ -55,6 +72,30 @@ export function rangeOf(tuning, key) {
   }
   const hi = key === "0-15" ? Math.min(15, tuning.frets) : tuning.frets;
   return { key: hi === tuning.frets ? FULL_RANGE : key, n: 0, lo: 0, hi, top: tuning.frets, full: hi === tuning.frets, label: `0–${hi}` };
+}
+// First run (v0.51, review §6.3): Frets and Neck size from the screen. Frets applies to a bare address only (a link keeps
+// its own, with no range read as Full neck); Neck size until one is picked in the bar. vw: the page width without a desktop
+// scroll bar; vh: the window height.
+//   Upright phone (under 700 px wide, taller than wide): the 7-fret window 0–6 at S.
+//   Phone on its side (under 500 px tall): Full neck, else 0–15, at XS; the six strings and fret numbers then fit the height.
+//   Anything else (tablet, laptop, projector): the first that fits the width of Full neck at M, Full neck at S, 0–15 at M,
+//   0–15 at S; else the 7-fret window at S.
+export const SHORT_H = 500;
+export function firstView(tuning, vw, vh) {
+  const w7 = windowKey(7, 0);
+  if (vw < 700 && vh >= vw) return { range: w7, size: "S", kind: "upright phone" };
+  const fits = ([key, size]) => { const r = rangeOf(tuning, key); return NECK_PAD + neckMinWidth(tuning, NECK[size], r.lo, r.hi) <= vw; };
+  const short = vh < SHORT_H;
+  const order = short ? [[FULL_RANGE, "XS"], ["0-15", "XS"], [w7, "XS"]] : [[FULL_RANGE, "M"], [FULL_RANGE, "S"], ["0-15", "M"], ["0-15", "S"], [w7, "S"]];
+  const [range, size] = order.find(fits) || order[order.length - 1];
+  return { range, size, kind: short ? "phone on its side" : "wide screen" };
+}
+// The screen at load: a desktop scroll bar (up to 17 px) is kept free where the pointer is a mouse.
+export function screenView(tuning) {
+  try {
+    const fine = window.matchMedia("(pointer: fine)").matches;
+    return firstView(tuning, document.documentElement.clientWidth - (fine ? 17 : 0), window.innerHeight);
+  } catch (e) { return { range: FULL_RANGE, size: "M", kind: "unknown" }; }
 }
 // Cells inside the range.
 export const inRange = (r, cells) => cells.every((c) => c.f >= r.lo && c.f <= r.hi);
