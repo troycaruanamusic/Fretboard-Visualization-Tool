@@ -1,5 +1,6 @@
 // Fretboard Trainer · the Scale tab (Build A and B, E9 model): Key, Scale and Mode in the bar, the neck, the panel under it
 // (what is on the neck, ▲ ▼, ‹ ›) and the list of paths and positions (Build B; it replaced the scale cards).
+import React from "../../core/react.js";
 import { MODE_MENU, OTHER_SCALES, MODE_Q } from "../../core/scales.js";
 import { Grp, Sel } from "../../core/ui.jsx";
 import { Board, KeyGroup } from "./neck.jsx";

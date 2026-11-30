@@ -1,5 +1,5 @@
 // Fretboard Trainer · Chord → In key (v0.41's Chords page, moved unchanged in Build A): triad and seventh ladders on string sets.
-import { useMemo, useEffect } from "../../core/react.js";
+import React, { useMemo, useEffect } from "../../core/react.js";
 import { THEME } from "../../core/theme.js";
 import { KEY_NAME } from "../../core/notes.js";
 import { DEG_LABEL, DEG_OVERRIDE, KEY_DEG, MODE_IV, KEY_DEG_HM } from "../../core/scales.js";

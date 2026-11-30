@@ -2,7 +2,7 @@
 // columns, the Runs filters (Strings, Set, Octaves, Starts on, Span), Rows | Cards, Octave up (v0.49), and the panel under the neck with ▲ ▼ (the
 // row before or after) and ‹ › (the chosen path's notes, low to high). Position left the bar for this list (call 1):
 // a window row sets the board's Position as the bar did (all copies, gap fill; TC 25 Nov), All keeps the five together.
-import { useMemo, useEffect, useState } from "../../core/react.js";
+import React, { useMemo, useEffect, useState } from "../../core/react.js";
 import { THEME } from "../../core/theme.js";
 import { modeTitle, scopeIntervals } from "../../core/scales.js";
 import { atScale } from "../../core/atlas.jsx";

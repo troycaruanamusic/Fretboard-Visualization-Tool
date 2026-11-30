@@ -1,8 +1,20 @@
-# Fretboard Trainer site. Netlify builds the single file from core/ and apps/fretboard/ (npm run build) and publishes
-# dist/fretboard. Deploy Previews build the same way. Production publishes from the `production` branch (site settings).
+# Fretboard Trainer site. Netlify builds the app from core/ and apps/fretboard/ (npm run build) and publishes dist/fretboard:
+# the page, the web app manifest, the icons and the service worker. Deploy Previews build the same way. Production publishes
+# from the `production` branch (site settings).
 [build]
   command = "npm run build -- fretboard"
   publish = "dist/fretboard"
 
 [build.environment]
   NODE_VERSION = "22"
+
+# The service worker and the page are checked on every open, so a new build reaches the next open (v0.53).
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"

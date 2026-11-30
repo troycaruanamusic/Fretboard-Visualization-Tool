@@ -1,5 +1,6 @@
 // Fretboard Trainer · the app: state, head and tabs.
-import { useState, useEffect } from "../../core/react.js";
+import React, { useState, useEffect } from "../../core/react.js";
+import { createRoot } from "react-dom/client";
 import { THEME, storedTheme, applyTheme } from "../../core/theme.js";
 import { MODE_Q } from "../../core/scales.js";
 import { normSpell } from "../../core/spelling.js";
@@ -12,6 +13,7 @@ import { IdentifyPage } from "./atlasidentify.jsx";
 import { ModesPage } from "./modes.jsx";
 import { ThemeMenu } from "./head.jsx";
 import { storedHand, applyHand } from "../../core/hand.js";
+import { registerOffline } from "../../core/offline.js";
 import { STANDARD } from "./tunings.js";
 import { rangeOf, storedNeckSize, saveNeckSize, screenView } from "./guitar.js";
 import { stateToQuery, queryToState, URL_INIT, qualPatch } from "./url.js";
@@ -196,4 +198,6 @@ function FretboardTrainer() {
   );
 }
 
-ReactDOM.createRoot(document.getElementById("root")).render(<FretboardTrainer />);
+createRoot(document.getElementById("root")).render(<FretboardTrainer />);
+// Installable and offline (v0.53): the service worker caches the page, manifest and icons on the first visit.
+registerOffline();

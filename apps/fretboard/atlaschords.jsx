@@ -3,7 +3,7 @@
 // by default, TC 25 Nov), sortable columns, the filters Type, Strings and Inversion. The bar's Frets range keeps the voicings
 // that fit inside it, every copy (TC 25 Nov); Lay out by, Open strings, Max span, Card size and the type definitions went
 // (TC 25 Nov: as mocked). Shapes come from chordshapes.js; the tuning is an input.
-import { useState, useMemo, useEffect } from "../../core/react.js";
+import React, { useState, useMemo, useEffect } from "../../core/react.js";
 import { THEME } from "../../core/theme.js";
 import { Seg, Track, Btn, Bar, Grp, LabelsGrp, ClearAll, useMedia, PHONE_Q, CHORD_LABELS } from "../../core/ui.jsx";
 import { MARKERS, inlayAt, neckOf, neckCols, inRange, FULL_RANGE } from "./guitar.js";

@@ -1,4 +1,5 @@
 // Fretboard Trainer · the Modes tab.
+import React from "../../core/react.js";
 import { MODES, MODE_REF, MODE_REF_OFF, MODE_ORD } from "../../core/scales.js";
 import { Btn, Bar, Grp, Sel, LabelsGrp } from "../../core/ui.jsx";
 

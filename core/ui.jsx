@@ -1,5 +1,5 @@
 // Shared core · design-system controls: Seg, Track, Row, Card, Btn, Dialog, media query.
-import { useState, useEffect } from "./react.js";
+import React, { useState, useEffect } from "./react.js";
 import { THEME } from "./theme.js";
 
 // A choice on a recessed track (BR-03, decision 4 = a). Chosen: grey thumb with a 1.5 px text ring; gold for the key and

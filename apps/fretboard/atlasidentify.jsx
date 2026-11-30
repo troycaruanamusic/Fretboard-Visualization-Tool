@@ -1,7 +1,7 @@
 // Fretboard Trainer · the Identify tab (build plan step 7, Identify mock-up of 19 Nov; TC's answers of 19 and 20 Nov; its own
 // tab since Build A): tap a shape on a 21-fret board, read its names, and see its shapes as voicing cards. The matcher is
 // identify.js.
-import { useMemo, useEffect } from "../../core/react.js";
+import React, { useMemo, useEffect } from "../../core/react.js";
 import { THEME } from "../../core/theme.js";
 import { Btn, Bar, LabelsGrp, useMedia, PHONE_Q } from "../../core/ui.jsx";
 import { CardGrid, AtlasCard } from "../../core/atlas.jsx";
