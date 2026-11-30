@@ -1,15 +1,27 @@
 // Fretboard Trainer · Help.
+import React from "../../core/react.js";
 import { THEME } from "../../core/theme.js";
 import { VERSION } from "./version.js";
 import { EXAMPLES } from "./examples.js";
+import { FEEDBACK, CHANGES, showDate, feedbackHref } from "./about.js";
 
 // Help, opened from the head (IA-02, decision 2 = b). Examples set trainer state only (UX-06, UX-15, decision 13 = a).
 // v0.49 (TC 29 Nov): rewritten shorter; matter of fact, thing first, no second person.
+// v0.56 (BACKLOG §1 item 6): Feedback, Privacy and Changes at the end, with a line of jump links at the top. Feedback is left
+// out while about.js has no address. The mail carries the version and the link of the view behind Help (the address bar
+// still holds it while Help is open).
+const JUMPS = [["help-feedback", "Feedback"], ["help-privacy", "Privacy"], ["help-changes", "Changes"]];
 export function Help({ onExample }) {
-  const H = ({ children }) => <h2 className="text-sm font-bold text-body" style={{ margin: "16px 0 4px" }}>{children}</h2>;
+  const H = ({ children, id }) => <h2 id={id} tabIndex={id ? -1 : undefined} className="text-sm font-bold text-body" style={{ margin: "16px 0 4px", scrollMarginTop: 12 }}>{children}</h2>;
+  const jump = (id) => { const el = document.getElementById(id); if (el) { el.scrollIntoView({ block: "start" }); el.focus({ preventScroll: true }); } };
   const P = ({ children }) => <p className="text-sm text-body" style={{ margin: "0 0 8px", lineHeight: 1.5 }}>{children}</p>;
   return (
     <div className="p-3 rounded-lg" style={{ background: THEME.panel, maxWidth: 760 }}>
+      <nav aria-label="Help sections" className="text-sm text-muted" style={{ margin: "0 0 8px" }}>
+        {JUMPS.filter(([id]) => FEEDBACK || id !== "help-feedback").map(([id, l], i) => (
+          <React.Fragment key={id}>{i > 0 && <span aria-hidden="true"> · </span>}<button onClick={() => jump(id)} className="btn text-sm text-link underline" style={{ padding: "0 4px" }} data-jump={id}>{l}</button></React.Fragment>
+        ))}
+      </nav>
       <P>Scales, chords and the five CAGED positions on a standard-tuned neck, frets 0–21. Four tabs: Scale, Chord, Identify and Modes; the Chord tab has three views of its own: Voicing, All positions and In key. Each view has a bar of controls in the same order (what to show, then Frets, Neck size and Labels, then More), the neck, and a list under the neck.</P>
       <P><b>Shared settings.</b> Key and Major / Minor are shared by Scale and Chord. Frets is the part of the neck shown: Full neck, 0–15, or a 5- or 7-fret window that ‹ › slide a fret at a time; the lists keep only what fits inside it. Neck size (XS, S, M, L), Theme and Hand stay in this browser. Hand is in the Theme menu: Left-handed mirrors every neck, nut on the right, and the window's ‹ › follow the screen. A bare address opens Frets to fit the screen, and Neck size fits it until a size is picked: on an upright phone, the 7-fret window at S. Labels is one setting for every neck: Degrees (Intervals on the Chord tab), Notes or None; In key adds NNS. Strings are numbered 1 (high e) to 6 (low E) everywhere: 2–4 is strings 2, 3 and 4.</P>
       <P><b>Copy link.</b> The address holds the tab, key and settings, so a copied link opens the same view. Links from earlier versions open the tab that now holds their page.</P>
@@ -52,6 +64,20 @@ export function Help({ onExample }) {
       <ul style={{ margin: 0, paddingLeft: 18 }}>
         {EXAMPLES.map(([k,l]) => (
           <li key={k} className="text-sm text-body"><button onClick={() => onExample(k)} className="btn text-sm text-link underline" style={{ padding: "0 4px" }}>{l}</button></li>
+        ))}
+      </ul>
+      {FEEDBACK && <>
+        <H id="help-feedback">Feedback</H>
+        <P>Mistakes (a wrong note, fret, spelling or chord name), problems and ideas: <a href={feedbackHref(VERSION, location.href)} className="text-link underline" data-feedback>{FEEDBACK}</a>. The mail opens with the version and the link to the view open before Help, so the view can be checked as it was seen.</P>
+      </>}
+
+      <H id="help-privacy">Privacy</H>
+      <P>Nothing is collected: no account, no sign-in, no analytics, no ads, no cookies, and nothing is sent to another site. Theme, Hand, Neck size, the Colour-blind choice and Saved views are kept in this browser's local storage, on this device only; they leave it only in a link made with Copy link or a file made with Export, and clearing the site's data removes them. A link holds musical settings only: tab, key, filters and the chosen run, voicing or shape. For offline use the browser also keeps a copy of the app's own files. The site's host receives the request any web page receives when the app loads or updates.{FEEDBACK ? " Feedback opens the device's mail app; nothing is sent until the mail is sent from there." : ""}</P>
+
+      <H id="help-changes">Changes</H>
+      <ul style={{ margin: 0, paddingLeft: 0, listStyle: "none" }}>
+        {CHANGES.map(([d, v, t]) => (
+          <li key={v} className="text-sm text-body" style={{ margin: "0 0 4px", lineHeight: 1.5 }}><span className="text-muted">{showDate(d)} · {v}</span> {t}</li>
         ))}
       </ul>
       <p className="text-xs text-muted" style={{ margin: "16px 0 0" }}>Fretboard Trainer {VERSION}</p>

@@ -6,7 +6,8 @@
 //   npm run build -- fretboard one app
 // Output: dist/<app>/ (index.html, manifest.webmanifest, sw.js, icons/). The build fails if a core module imports app code, if
 // the page would load anything from another site, or if an app's data check reports a problem (Fretboard Trainer: the
-// open-position list, apps/fretboard/data/open-voicings.csv, and TC's scale patterns, apps/fretboard/data/scale-patterns.csv).
+// open-position list, apps/fretboard/data/open-voicings.csv, TC's scale patterns, apps/fretboard/data/scale-patterns.csv, and
+// Help's change list, apps/fretboard/about.js).
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -23,7 +24,8 @@ const APPS = {
     icons: "apps/fretboard/icons",
     version: "apps/fretboard/version.js",
     // Its default export: a list of problems, empty when the data is good.
-    check: `import { openProblems } from "./apps/fretboard/identify.js"; import { patternProblems } from "./apps/fretboard/paths.js"; import { STANDARD } from "./apps/fretboard/tunings.js"; export default [...openProblems(STANDARD), ...patternProblems(STANDARD)];`,
+    // Since v0.56 also Help's change list and feedback address (about.js); its named export warnings prints without failing.
+    check: (version) => `import { openProblems } from "./apps/fretboard/identify.js"; import { patternProblems } from "./apps/fretboard/paths.js"; import { STANDARD } from "./apps/fretboard/tunings.js"; import { aboutProblems, aboutWarnings } from "./apps/fretboard/about.js"; export default [...openProblems(STANDARD), ...patternProblems(STANDARD), ...aboutProblems(${JSON.stringify(version)})]; export const warnings = aboutWarnings();`,
   },
 };
 
@@ -39,14 +41,18 @@ async function check(name, code) {
     absWorkingDir: ROOT, stdin: { contents: code, resolveDir: ROOT, loader: "js" }, bundle: true, format: "esm", platform: "node",
     loader: LOADER, charset: "utf8", write: false, logLevel: "warning",
   });
-  const problems = (await import("data:text/javascript;base64," + Buffer.from(res.outputFiles[0].text).toString("base64"))).default;
+  const mod = await import("data:text/javascript;base64," + Buffer.from(res.outputFiles[0].text).toString("base64"));
+  const problems = mod.default;
+  for (const w of mod.warnings || []) console.warn(`build: ${name}: warning: ${w}`);
   if (problems.length) fail(`${name}: the data check found ${problems.length} problem${problems.length === 1 ? "" : "s"}:\n  ${problems.join("\n  ")}`);
 }
 
 async function build(name) {
   const app = APPS[name];
   if (!app) fail(`no app "${name}" (apps: ${Object.keys(APPS).join(", ")})`);
-  if (app.check) await check(name, app.check);
+  const version = (fs.readFileSync(path.join(ROOT, app.version), "utf8").match(/VERSION\s*=\s*"([^"]+)"/) || [])[1];
+  if (!version) fail(`no VERSION in ${app.version}`);
+  if (app.check) await check(name, app.check(version));
   const res = await esbuild.build({
     absWorkingDir: ROOT,
     entryPoints: [app.entry],
@@ -101,8 +107,6 @@ async function build(name) {
   }
 
   // The service worker: core/sw.js with the cache name for this build and the files it caches ("./" is the page).
-  const version = (fs.readFileSync(path.join(ROOT, app.version), "utf8").match(/VERSION\s*=\s*"([^"]+)"/) || [])[1];
-  if (!version) fail(`no VERSION in ${app.version}`);
   const hash = crypto.createHash("sha256");
   for (const f of Object.keys(files).sort()) hash.update(f).update(files[f]);
   const cache = `ft-${name}-${version}-${hash.digest("hex").slice(0, 10)}`;
