@@ -5,7 +5,7 @@ State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; 
 ## 1. State (29 Nov 2026)
 - `main` = v0.52: PR #32 (v0.51, phone fit) and PR #33 (v0.52, left-handed neck) merged.
 - v0.53 (no CDN, installable, offline; PR #34) is **not on `main`**: #34 was merged into `left-handed-2026-11-29` after #33 had merged, so it landed on that branch only.
-- PR for v0.54, branch `saved-views-2026-11-29`, based on `left-handed-2026-11-29` (= `main` + v0.53), into `main`: Saved views v1 (BACKLOG §1 item 4, §2). It carries v0.53 to `main` too, so its Deploy Preview has v0.51–v0.54. Not merged.
+- PR #35, v0.54, branch `saved-views-2026-11-29`, based on `left-handed-2026-11-29` (= `main` + v0.53), into `main`: Saved views v1 (BACKLOG §1 item 4, §2). It carries v0.53 to `main` too, so its Deploy Preview has v0.51–v0.54. Not merged.
   - ☆ by the line under each neck saves the view (its link, named from that line); Saved in the head lists them (open, rename with a note, delete with Undo, reorder); this browser only; Export / Import as a file (import adds, never replaces); the four Help Examples as starter views.
   - Phone head: the title reads Fretboard under 460 px so Saved fits the row (§4 item 16).
 - Device pass: not run yet (none of v0.51–v0.54 on a real device or WebKit). `docs/DEVICE_CHECKLIST.md` covers v0.51–v0.54 (Saved: iPhone 19–26, Android 10, projector 9).
@@ -45,7 +45,7 @@ State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; 
 6. Runs-list cut (54 → 17 for C Ionian): kept for later (Round G); no answer needed now.
 7. Landscape phone: a built in v0.52. Still open: b) a compact bar under 500 px tall (captions hidden, fewer rows; mock-up first), only if the device pass says so. No answer needed now.
 8. First-run sizes (v0.51): upright phone 7-fret window at S (as asked; M now fits too); iPad portrait 0–15 at S; a 1,024 px projector Full neck at S. Confirm, or name a change.
-9. Device pass: TC runs `docs/DEVICE_CHECKLIST.md` (iPhone, iPad, Android, projector; it covers v0.51–v0.54) on the v0.54 PR's Deploy Preview, before merging it (recommended) or after.
+9. Device pass: TC runs `docs/DEVICE_CHECKLIST.md` (iPhone, iPad, Android, projector; it covers v0.51–v0.54) on PR #35's Deploy Preview, before merging it (recommended) or after.
 10. Left-handed, what stays as it is (Claude's calls, v0.52): a) run step ‹ › and its chips keep note order (previous / next), not screen direction · b) In key ← → and the chord strip keep I to vii left to right · c) Frets columns stay low E to high e (x 3 2 0 1 0), the usual chord-chart order for either hand. Confirm, or name the ones to mirror.
 11. Where Hand lives: a) in the Theme menu, captioned Theme and Hand (built; the phone head keeps one row) · b) a head button of its own (the head wraps to two rows on 375–429 px phones, 36 px taller) · c) in More on each neck. Recommended: a.
 12. New version after a deploy (v0.53): a) downloads in the background and runs from the next open, with no notice (built) · b) a "New version · Reload" line when one is ready. The state is in the link either way, so a reload loses nothing. Recommended: a until the hands-on test says otherwise.
@@ -55,4 +55,4 @@ State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; 
 17. ★ on a view already saved (v0.54): a) opens Saved at that row; un-saving is Delete in the list, with Undo (built) · b) ★ un-saves, as a favourites toggle (a renamed view and its note go with one tap). Also: a saved link holds the other tabs' settings too, as Copy link does (a Scale run stays in a Chord view's link), so two views that look alike can both be saved. Keep, or save only the tab's own settings (later round). Recommended: a, and keep.
 
 ## 5. Next
-TC: run the device pass on the v0.54 PR's Deploy Preview (§4 item 9), answer §4 items 15–17 and the still-open 10–13, then merge the v0.54 PR into `main` (it brings v0.53 with it). Then BACKLOG §1 item 5: color-vision-safe CAGED option, mock-up round first.
+TC: run the device pass on PR #35's Deploy Preview (§4 item 9), answer §4 items 15–17 and the still-open 10–13, then merge PR #35 into `main` (it brings v0.53 with it). Then BACKLOG §1 item 5: color-vision-safe CAGED option, mock-up round first.
