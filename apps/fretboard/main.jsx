@@ -17,6 +17,7 @@ import { IdentifyPage } from "./atlasidentify.jsx";
 import { ModesPage } from "./modes.jsx";
 import { ThemeMenu } from "./head.jsx";
 import { storedHand, applyHand } from "../../core/hand.js";
+import { storedPalette, applyPalette } from "../../core/dots.js";
 import { registerOffline } from "../../core/offline.js";
 import { STANDARD } from "./tunings.js";
 import { rangeOf, storedNeckSize, saveNeckSize, screenView } from "./guitar.js";
@@ -75,6 +76,11 @@ function FretboardTrainer() {
   // Hand (v0.52): stored per browser like Theme, applied to <html data-hand> (the template sets it before first paint).
   const [hand, setHandRaw] = useState(() => applyHand(storedHand(), false));
   const setHand = (h) => setHandRaw(applyHand(h));
+  // Dot palette (v0.55): CAGED or Colour-blind, per browser like Theme and Hand, on <html data-dots> (set before first paint).
+  // Dot colour's three cells (CAGED · Colour-blind · Neutral) set the link's dotColour and, for the first two, the palette;
+  // Neutral leaves the palette as it is, so the ruler, lists and cards keep the reader's colours.
+  const [palette, setPaletteRaw] = useState(() => applyPalette(storedPalette(), false));
+  const setPalette = (p) => setPaletteRaw(applyPalette(p));
   const [cfg, setCfgRaw] = useState(URL_INIT.cfg);
   // Every cfg change passes through normSpell, so a carried root letter is dropped when it no longer applies (Round 9).
   const setCfg = (f) => setCfgRaw((c) => normSpell(typeof f === "function" ? f(c) : f));
@@ -134,7 +140,7 @@ function FretboardTrainer() {
   // NNS labels (TC, 26 Nov) exist on Chord → In key only; every other neck reads a stored NNS as Degrees / Intervals, and the
   // setting comes back when In key is opened again.
   const lm = labelMode === "nns" && !(page === "chord" && cshow === "inkey") ? "degree" : labelMode;
-  const globals = { labelMode: lm, isolate, ghost, dotColour, more, setLabelMode, setIsolate, setGhost, setDotColour, setMore, range, setRange, neckSize, setNeckSize, hand };
+  const globals = { labelMode: lm, isolate, ghost, dotColour, more, setLabelMode, setIsolate, setGhost, setDotColour, setMore, range, setRange, neckSize, setNeckSize, hand, palette, setPalette };
   // Key and Major / Minor (state.js keyPatch): a carried root letter goes with another key (Round 9); the Chord tab's chord
   // follows the key only when it is picked from the key (In key degrees).
   // Build B: a chosen path belongs to its key and scale, and takes Position's place, so a Key, Major / Minor, Scale or Mode

@@ -1,8 +1,8 @@
-# Fretboard Trainer · device checklist (v0.54)
+# Fretboard Trainer · device checklist (v0.55)
 
 BACKLOG §1 item 1. Expected values come from headless Chrome at the sizes named (29 Nov 2026), not from real devices or WebKit. Mark each line ✓ / ✗ with a note; a ✗ goes into the next round.
 
-Before each device: open the Deploy Preview of the PR in a private tab (no stored Theme, Hand, Neck size or saved views), with a bare address (no `?…`). The install and offline items (v0.53) and the Saved-view items that close the tab (v0.54) need a normal tab, not a private one: run them last on each device, then remove the installed preview (it is a separate app from the live site).
+Before each device: open the Deploy Preview of the PR in a private tab (no stored Theme, Hand, Dot colour palette, Neck size or saved views), with a bare address (no `?…`). The install and offline items (v0.53) and the Saved-view items that close the tab (v0.54) need a normal tab, not a private one: run them last on each device, then remove the installed preview (it is a separate app from the live site).
 
 ## iPhone (Safari)
 1. First run, upright: Frets = 7-fret window 0–6, Neck size = S, address gains `?range=w7-0`; no sideways scroll on the neck.
@@ -34,12 +34,16 @@ Before each device: open the Deploy Preview of the PR in a private tab (no store
 25. Installed app (with item 15): the app's Saved starts from the four starter views, not Safari's list. Export in Safari, Import in the app: the views arrive; nothing is replaced.
 26. Left-handed and each theme: ☆ / ★ and the Saved list read clearly (the star is greyscale, never gold); with Left-handed only the necks mirror, not the list.
 
+27. v0.55, Colour-blind: Scale → All, More → Dot colour shows CAGED · Colour-blind · Neutral on one row (upright phone). Colour-blind: the five windows turn rose (1 C), peach (2 A), olive-gold (3 G), blue (4 E), turquoise (5 D), on the dots, the ruler and the list; Chord → Voicing cards, All positions, In key and Identify follow. Close and reopen the tab: still Colour-blind.
+28. Colour-blind in Light and High contrast, daylight and dim room: the peach (A) and turquoise (D) dots are pale on the white neck; note whether their thin dark edge still makes each dot easy to find. Labels on every colour readable.
+29. Copy link with Colour-blind on, open it on a second device with the default palette: it opens in CAGED colours (the link does not carry the palette). Neutral then CAGED puts the default palette back.
+
 ## iPad (Safari)
 1. First run, portrait (about 820 px wide): Frets = 0–15, Neck size = S, no sideways scroll.
 2. First run, landscape (about 1,180 px): Frets = Full neck, Neck size = M, no sideways scroll.
 3. Rotate without reloading: nothing jumps or overflows; reload in the new orientation and note the size chosen.
 4. Split View / Slide Over at a third of the screen: the app behaves as an upright phone (7-fret window at S on a bare address).
-5. Steps 7–26 of the iPhone list (on iPad the head shows Fretboard Trainer in full).
+5. Steps 7–29 of the iPhone list (on iPad the head shows Fretboard Trainer in full).
 6. With a keyboard or trackpad, if one is to hand: Tab reaches the tab bar, bar controls and list rows in order.
 
 ## Android phone (Chrome)
@@ -48,7 +52,7 @@ Before each device: open the Deploy Preview of the PR in a private tab (no store
 3. Landscape reload: Full neck at XS where the phone is about 844 px wide or more; 0–15 at XS on narrower ones (about 800 px).
 4. Copy link opens Android's share sheet.
 5. The system Back button: goes back through tab changes, not out of the app on the first press after a tab change.
-6. Steps 3, 4, 8–13 and 19–24 of the iPhone list. Export: Chrome offers the share sheet with the file, or saves it to Downloads.
+6. Steps 3, 4, 8–13, 19–24 and 27–29 of the iPhone list. Export: Chrome offers the share sheet with the file, or saves it to Downloads.
 7. Install (normal Chrome tab): Chrome offers Install app (a bar or the ⋮ menu → Install app / Add to Home screen). The icon on the home screen and in the app drawer is the placeholder, cropped to the phone's icon shape with nothing important cut off. It opens in its own window, the status bar in the theme's background colour (Light: pale blue-grey, Dark: navy).
 8. Offline: open the installed app once online, then Airplane Mode, close it from Recents and reopen: it opens and every tab works. Also a Chrome tab with the Deploy Preview address.
 9. With the app installed, tap a copied link to the site: note whether it opens in the app or in Chrome (either is fine; Chrome decides).
@@ -64,6 +68,7 @@ Before each device: open the Deploy Preview of the PR in a private tab (no store
 7. Offline, as in a room with no Wi-Fi: open the app once, turn Wi-Fi off, quit the browser and the app, reopen the installed app: it opens and every tab works.
 8. After a new Deploy Preview build of the same PR: open the app once (it downloads the new version in the background), close and reopen: Help's last line shows the new version.
 9. Saved views with keyboard and mouse (v0.54): Tab reaches ☆; Enter saves. On Saved, Tab goes row, ▲, ▼, Rename, Delete; after ▲ or ▼ focus stays on the moved row's button, so it can be pressed again. Escape cancels a rename. Export downloads the file; Import opens the file dialog. From the back of the room: the ★ under a saved view is clear at each theme.
+10. Colour-blind (v0.55) from the back of the room, each theme: the five windows stay apart in All; in Light and High contrast, peach A and turquoise D are still findable. If anyone in the room is red-green colour-blind, ask which palette reads better.
 
 ## Record
 Device, OS and browser version, pass / fail per line, screenshots of any ✗. Add the results to HANDOFF §1 (one line) and the details to the next round's record.

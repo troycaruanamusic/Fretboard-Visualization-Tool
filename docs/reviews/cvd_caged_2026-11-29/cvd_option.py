@@ -6,7 +6,9 @@ check (it is rare; it is reported, not optimised for). The functions are copied,
 its report on import.
 
   python3 cvd_option.py            # search (seeded, repeatable), then print every figure and write figures.json
-  python3 cvd_option.py --report   # figures only, for the sets in CANDIDATE below
+  python3 cvd_option.py --report   # figures only, for the values shipped in core/design.css (v0.55 build round: the
+                                   # current palettes, the Colour-blind block, ink and board read from the CSS; writes
+                                   # figures_shipped.json; the mock-up's own run is figures.txt / figures.json)
 
 A ΔE2000 under about 10 is read as hard to tell apart at marker size: a judgment, as in the review. No color-blind
 person has looked at either set.
@@ -164,8 +166,35 @@ def search(seed=7, iters=50000, minL=0.62, maxL=0.90):
             if sc > bestsc: best, bestsc, cur[k] = trial, sc, [nL, nC, nH]
     return best, bestsc
 
+# ---- the shipped values (v0.55) -----------------------------------------------------------------------------------
+# --report reads core/design.css, so the figures are of what the app draws, not of a copy kept here: each theme's CAGED
+# set (Stage inherits Dark's), its ink and the neck's ground (--panel2), and the :root[data-dots="cb"] block.
+CSS = __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', '..', 'core', 'design.css')
+def shipped():
+    import re
+    css = open(CSS, encoding='utf-8').read()
+    def block(sel):
+        m = re.search(re.escape(sel) + r'\{([^}]*)\}', css)
+        if not m: sys.exit(f'design.css: no block {sel}')
+        return dict(re.findall(r'--([a-zA-Z0-9-]+):([^;]+)', m.group(1)))
+    blocks = {'dark': block(':root,:root[data-theme="dark"]'), 'stage': block(':root[data-theme="stage"]'),
+              'light': block(':root[data-theme="light"]'), 'contrast': block(':root[data-theme="contrast"]')}
+    cb = block(':root[data-dots="cb"]')
+    cur, themes = {}, {}
+    for t, b in blocks.items():
+        src = b if 'c-C' in b else blocks['dark']
+        cur[t] = {k: src['c-' + k].strip().upper() for k in L5}
+        themes[t] = {'ink': b['ink'].strip(), 'board': b['panel2'].strip(), 'edge': THEMES[t]['edge']}
+    return cur, {k: cb['c-' + k].strip().upper() for k in L5}, themes
+
 def main():
     report = {}
+    out = 'figures.json'
+    if '--report' in sys.argv:
+        cur, cbset, themes = shipped()
+        CURRENT.update(cur); THEMES.update(themes); CANDIDATE['safe'] = cbset
+        print('shipped values from core/design.css: Colour-blind', cbset)
+        out = 'figures_shipped.json'
     if '--report' not in sys.argv:
         pal, sc = search()
         print(f'search: worst any pair ΔE {sc[0]:.1f} (tritan weighted), worst adjacent {sc[1]:.1f} ->', pal)
@@ -178,7 +207,7 @@ def main():
                 r = f[v]
                 print(f'  {v:7s} adj', r['adjacent'], f"low {r['lowest_adjacent']} | any {r['lowest_any']}")
                 print(f'          ink', r['ink_on_fill'], '| board', r['fill_on_board'])
-    json.dump({'candidate': CANDIDATE, 'figures': report}, open('figures.json', 'w'), ensure_ascii=False, indent=1)
+    json.dump({'candidate': CANDIDATE, 'figures': report}, open(out, 'w'), ensure_ascii=False, indent=1)
 
 if __name__ == '__main__':
     main()

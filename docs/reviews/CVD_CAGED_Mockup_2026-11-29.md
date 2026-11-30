@@ -39,6 +39,9 @@ Lowest ΔE2000 between any two windows, current → proposed (the adjacent pairs
 3. The set as above, one for all themes (item 20).
 4. Scope: every place CAGED colours appear (item 21). Today Dot colour changes only the dots on the neck; the CAGED colours also colour the ruler, the path list, the voicing cards, Identify and In key (`neck.jsx`, `pathlist.jsx`, `atlaschords.jsx`, `atlasidentify.jsx`, `chords.jsx`, all through the `--c-*` variables).
 
+## Built (v0.55, 29 Nov)
+TC answered items 18–21 b, a, a, a; built as the notes below, `data-dots="cb"` per browser. `cvd_option.py --report` now reads `core/design.css`; `figures_shipped.txt` matches `figures.txt`. Build screenshots: `capture_build.py`. Record: `docs/CHANGELOG.md` v0.55.
+
 ## Build notes (for the build round)
 - `core/design.css`: one block that sets `--c-C` … `--c-D` to the set and the hatch `--h-*` as the Light themes do (55 % mix with white), on whatever carries the choice (item 18: `<html data-dots="cb">` for a per-browser choice; the neck and the views it colours for a link choice).
 - `url.js`: `dots` accepts a third value if the link carries it (item 18 a); old links read as now.
