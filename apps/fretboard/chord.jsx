@@ -41,7 +41,7 @@ function ChordView({ tuning, cfg, update, globals, cshow, ch, setCh, at, setAt, 
   const { keyRoot, keyMode, arpMode, diaLabel, root } = cfg;
   const show = null;
   // In key: Neck size applies; Frets does not (the ladders walk the whole neck; Build C).
-  if (cshow === "inkey") return <ChordsPage tuning={tuning} cfg={cfg} update={update} ch={ch} setCh={setCh} labelMode={globals.labelMode} setLabelMode={globals.setLabelMode} size={globals.neckSize} lead={<React.Fragment>{show}<KeyGroup cfg={cfg} update={update} names={KEY_NAME[keyMode].map((n, i) => [i, uniAcc(n)])} /></React.Fragment>} tail={<React.Fragment><SizeGrp globals={globals} /><LabelsGrp value={globals.labelMode} set={globals.setLabelMode} opts={INKEY_LABELS} /></React.Fragment>} />;
+  if (cshow === "inkey") return <ChordsPage tuning={tuning} cfg={cfg} update={update} ch={ch} setCh={setCh} labelMode={globals.labelMode} setLabelMode={globals.setLabelMode} size={globals.neckSize} hand={globals.hand} lead={<React.Fragment>{show}<KeyGroup cfg={cfg} update={update} names={KEY_NAME[keyMode].map((n, i) => [i, uniAcc(n)])} /></React.Fragment>} tail={<React.Fragment><SizeGrp globals={globals} /><LabelsGrp value={globals.labelMode} set={globals.setLabelMode} opts={INKEY_LABELS} /></React.Fragment>} />;
   const clearLit = () => setAt((a) => ({ ...a, clit: null }));
   if (cshow === "voicing") return <VoicingView tuning={tuning} cfg={cfg} at={at} setAt={setAt} globals={globals} onAll={onAll} lead={<React.Fragment>{show}<ChordGroups cfg={cfg} update={update} onChange={clearLit} /></React.Fragment>} />;
 

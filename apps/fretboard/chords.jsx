@@ -110,7 +110,7 @@ const formUnderline = (fs) => (fs.length > 1 ? `linear-gradient(90deg, ${POS_COL
 
 // lead: the Chord tab's Show and the Key (Build A). Scale behind is cut (streamline cut 16, TC 25 Nov). tail: the bar's last
 // group (Neck size, Build C); size: the neck size.
-export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabelMode, lead = null, tail = null, size = "M" }) {
+export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabelMode, lead = null, tail = null, size = "M", hand = "right" }) {
   const { keyRoot, keyMode } = cfg;
   const { deg, strSet, inv, sev, strSet7, inv7, drop3, strSet3, inv3, harm } = ch;
   // Triads, drop-2 and drop-3 sevenths each keep their own string set and inversion (Rounds 8 and 10).
@@ -159,8 +159,8 @@ export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabel
     if (!lo || !hi) return;
     const box = el.getBoundingClientRect(), l = lo.getBoundingClientRect().left - box.left + el.scrollLeft, r = hi.getBoundingClientRect().right - box.left + el.scrollLeft;
     const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollTo({ left: Math.max(0, (l + r) / 2 - el.clientWidth / 2), behavior: smooth ? "smooth" : "auto" });
-  }, [tuning, deg, sev, g, iv, d3, hm, keyRoot, keyMode, size]);
+    el.scrollTo({ left: (l + r) / 2 - el.clientWidth / 2, behavior: smooth ? "smooth" : "auto" });
+  }, [tuning, deg, sev, g, iv, d3, hm, keyRoot, keyMode, size, hand]);
 
   // ← and → step the chord from anywhere on the page except inside a control group, which keeps its own arrow keys.
   useEffect(() => {
@@ -208,7 +208,7 @@ export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabel
         }
       }
       cells.push(
-        <div key={f} data-fret={s === 0 ? f : undefined} className="relative flex items-center justify-center" style={{ gridRow: s + 2, gridColumn: f + 2, height: cellH, borderRight: f === 0 ? `5px solid ${THEME.nut}` : `2px solid ${THEME.fret}`, background: f === 0 ? THEME.track : undefined }}>
+        <div key={f} data-fret={s === 0 ? f : undefined} className="fc relative flex items-center justify-center" style={{ gridRow: s + 2, gridColumn: f + 2, height: cellH, borderInlineEnd: f === 0 ? `5px solid ${THEME.nut}` : `2px solid ${THEME.fret}`, background: f === 0 ? THEME.track : undefined }}>
           {inlayAt(tuning.strings, s, f) && <span className="inlay" style={{ width: G.inlay, height: G.inlay }} />}
           <div className="absolute left-0 right-0" style={{ top: "50%", transform: "translateY(-50%)", height: tuning.gauges[s], background: THEME.edge }} />
           {dot}
@@ -254,11 +254,11 @@ export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabel
         <div className="sumrow">
           <span data-summary aria-live="polite" className="text-sm font-semibold text-body">{summary}</span>
         </div>
-        <div ref={scrollRef} className="overflow-x-auto pb-2 rounded-xl" style={{ background: THEME.panel2 }}>
+        <div ref={scrollRef} className="neck overflow-x-auto pb-2 rounded-xl" style={{ background: THEME.panel2 }}>
           <div className="grid p-3" style={{ gridTemplateColumns: COLS, width: "100%", minWidth: "min-content" }}>
             {/* Roman numerals above the neck, each centred over its shape's frets; the chosen one in text colour. */}
             {ladder.map((c, k) => (
-              <div key={"rn" + c.rn} data-numeral={k} className="flex items-end justify-center" style={{ gridRow: 1, gridColumn: `${Math.min(...c.frets) + 2} / ${Math.max(...c.frets) + 3}`, height: 22, paddingBottom: 2, fontSize: 12.5, fontWeight: 700, whiteSpace: "nowrap", color: k === deg ? THEME.text : THEME.muted }}>{c.rn}</div>
+              <div key={"rn" + c.rn} data-numeral={k} className="ltr flex items-end justify-center" style={{ gridRow: 1, gridColumn: `${Math.min(...c.frets) + 2} / ${Math.max(...c.frets) + 3}`, height: 22, paddingBottom: 2, fontSize: 12.5, fontWeight: 700, whiteSpace: "nowrap", color: k === deg ? THEME.text : THEME.muted }}>{c.rn}</div>
             ))}
             <div style={{ gridRow: 1, gridColumn: 1, height: 22 }} />
             {Array.from({ length: tuning.strings }, (_, s) => renderRow(s))}

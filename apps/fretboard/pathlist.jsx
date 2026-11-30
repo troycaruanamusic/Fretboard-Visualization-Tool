@@ -46,7 +46,7 @@ const PAGE = { rows: 120, cards: 24 };
 const COUNT = ["", "One string", "Two strings", "Three strings"];
 
 // A cell's fill: its window colour, split half and half where two windows hold it (mock-up call 3).
-export const winFill = (ws) => (ws.length > 1 ? `linear-gradient(135deg, ${POS_COLOR[ws[0].letter]} 0 50%, ${POS_COLOR[ws[1].letter]} 50% 100%)` : ws.length ? POS_COLOR[ws[0].letter] : THEME.ctl);
+export const winFill = (ws) => (ws.length > 1 ? `linear-gradient(var(--d135), ${POS_COLOR[ws[0].letter]} 0 50%, ${POS_COLOR[ws[1].letter]} 50% 100%)` : ws.length ? POS_COLOR[ws[0].letter] : THEME.ctl);
 
 // The scale the list and the panel read: names and degrees as the neck spells them.
 export function listScale(cfg) {
@@ -233,7 +233,7 @@ function PathNeck({ tuning, row, names, posList, labelMode }) {
         dot = <span data-c={`${s}-${f}`} data-gap={c.gap ? "1" : undefined} data-root={isRoot ? "1" : undefined} className={"mn-d fdot " + (isRoot ? ROOT : TILE)} style={{ width: 20, height: 20, background: bg, color: THEME.ink, fontSize: 11, fontWeight: isRoot ? 800 : 600, zIndex: isRoot ? 5 : 2 }}>{lab}</span>;
       }
       out.push(
-        <span key={s + "-" + f} className="mn-c" style={{ height: 26, borderRight: f === 0 ? `4px solid ${THEME.nut}` : `2px solid ${THEME.fret}`, background: f === 0 ? THEME.track : undefined }}>
+        <span key={s + "-" + f} className="mn-c" style={{ height: 26, borderInlineEnd: f === 0 ? `4px solid ${THEME.nut}` : `2px solid ${THEME.fret}`, background: f === 0 ? THEME.track : undefined }}>
           {inlayAt(tuning.strings, s, f) && <span className="inlay" style={{ width: 8, height: 8 }} />}
           <span className="mn-s" style={{ height: tuning.gauges[s], marginTop: -tuning.gauges[s] / 2 }} />
           {dot}
@@ -243,7 +243,7 @@ function PathNeck({ tuning, row, names, posList, labelMode }) {
   }
   out.push(<span key="n" />);
   for (let f = start; f < start + cols; f++) out.push(<span key={"n" + f} className="mn-c" style={{ height: 16, fontSize: 11, color: MARKERS[f] ? THEME.text : THEME.muted, fontWeight: MARKERS[f] ? 700 : 400 }}>{f}</span>);
-  return <span className="mneck" aria-hidden="true"><span className="mn-g" style={{ gridTemplateColumns: `16px repeat(${cols}, minmax(0, 1fr))` }}>{out}</span></span>;
+  return <span className="neck mneck" aria-hidden="true"><span className="mn-g" style={{ gridTemplateColumns: `16px repeat(${cols}, minmax(0, 1fr))` }}>{out}</span></span>;
 }
 
 const WinTags = ({ wins }) => wins.map((w) => <span key={w.num} className="atag ptag" style={{ boxShadow: `inset 0 -3px 0 ${POS_COLOR[w.letter]}` }}>{w.num} {w.letter}</span>);

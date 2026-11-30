@@ -48,7 +48,7 @@ export function cagedForms(root, ton, cells) {
 }
 // One form: its colour; two: a diagonal split; none: neutral.
 export const formFill = (forms, neutral = NEUTRAL_CT) => forms.length > 1
-  ? `linear-gradient(135deg, ${POS_COLOR[forms[0]]} 0 50%, ${POS_COLOR[forms[1]]} 50% 100%)`
+  ? `linear-gradient(var(--d135), ${POS_COLOR[forms[0]]} 0 50%, ${POS_COLOR[forms[1]]} 50% 100%)`
   : forms.length ? POS_COLOR[forms[0]] : neutral;
 export const formName = (forms) => forms.length ? forms.join("/") + " form" : "";
 // The windows a voicing sits in, for the Voicing neck's ruler (Round E, TC 26 Nov): every window of the chord's own Major /

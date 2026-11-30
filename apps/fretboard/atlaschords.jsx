@@ -50,7 +50,7 @@ export function ChordNeck({ tuning, card, labelMode, lg, mutes = false }) {
           : <span {...data} className="mn-d fdot" style={{ width: d1, height: d1, background: col, color: THEME.ink, fontSize: fs, fontWeight: 800, zIndex: 3 }}>{lab}</span>;
       }
       out.push(
-        <span key={s + "-" + f} className="mn-c" style={{ height: rowH, borderRight: f === 0 ? `4px solid ${THEME.nut}` : `2px solid ${THEME.fret}`, background: f === 0 ? THEME.track : undefined }}>
+        <span key={s + "-" + f} className="mn-c" style={{ height: rowH, borderInlineEnd: f === 0 ? `4px solid ${THEME.nut}` : `2px solid ${THEME.fret}`, background: f === 0 ? THEME.track : undefined }}>
           {inlayAt(tuning.strings, s, f) && <span className="inlay" style={{ width: lg ? 9 : 8, height: lg ? 9 : 8 }} />}
           <span className="mn-s" style={{ height: tuning.gauges[s], marginTop: -tuning.gauges[s] / 2 }} />
           {dot}
@@ -60,7 +60,7 @@ export function ChordNeck({ tuning, card, labelMode, lg, mutes = false }) {
   }
   out.push(<span key="n" />);
   for (let f = start; f < start + cols; f++) out.push(<span key={"n" + f} className="mn-c" style={{ height: 16, fontSize: 11, color: MARKERS[f] ? THEME.text : THEME.muted, fontWeight: MARKERS[f] ? 700 : 400 }}>{f}</span>);
-  return <span className="mneck" aria-hidden="true"><span className="mn-g" style={{ gridTemplateColumns: `16px repeat(${cols}, minmax(0, 1fr))` }}>{out}</span></span>;
+  return <span className="neck mneck" aria-hidden="true"><span className="mn-g" style={{ gridTemplateColumns: `16px repeat(${cols}, minmax(0, 1fr))` }}>{out}</span></span>;
 }
 // A card's head line (Round 15): the shape's tones, low string to high, as degrees or (Labels: Notes) note names.
 export function tonesOf(card, labelMode) {
@@ -112,7 +112,7 @@ export const sortVoicings = (rows, key, desc) => { const k = SORTS[key] || SORTS
 // than the screen. Frets and Neck size (Build C) as on the other necks. The window ruler (Round E, the E9-model mock-up; TC
 // 26 Nov) runs under the fret numbers as on Scale and All positions, the chord's windows by its Major / Minor, with the
 // window(s) the voicing sits in lit on every copy (voicingWins).
-function VoicingNeck({ tuning, card, labelMode, range, size }) {
+function VoicingNeck({ tuning, card, labelMode, range, size, hand }) {
   const G = neckOf(size), { lo, hi } = range;
   const ton = chTon(card.q), posList = ton === "minor" ? POS_MINOR : POS_MAJOR;
   const ruler = useMemo(() => rulerSpans(posList, card.root, lo, hi), [posList, card.root, lo, hi]);
@@ -131,8 +131,8 @@ function VoicingNeck({ tuning, card, labelMode, range, size }) {
     if (!a0 || !z0) return;
     const box = el.getBoundingClientRect(), l = a0.getBoundingClientRect().left - box.left + el.scrollLeft, r = z0.getBoundingClientRect().right - box.left + el.scrollLeft;
     const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollTo({ left: Math.max(0, (l + r) / 2 - el.clientWidth / 2), behavior: smooth ? "smooth" : "auto" });
-  }, [tuning, card.id, card.root, card.q, lo, hi, size]);
+    el.scrollTo({ left: (l + r) / 2 - el.clientWidth / 2, behavior: smooth ? "smooth" : "auto" });
+  }, [tuning, card.id, card.root, card.q, lo, hi, size, hand]);
   const rows = [];
   for (let s = 0; s < tuning.strings; s++) {
     const muted = card.frets[s] === null;
@@ -149,7 +149,7 @@ function VoicingNeck({ tuning, card, labelMode, range, size }) {
         dot = <div data-o={`${s}-${f}`} title={`${card.name(pc)} · ${card.deg(iv)}`} className={TILE + " relative flex items-center justify-center"} style={{ width: G.small, height: G.small, border: `${iv === 0 ? 3 : 1.5}px solid ${THEME.edge}`, color: THEME.muted, fontSize: fontPx, fontWeight: 500, zIndex: 2 }}>{lab(pc, iv)}</div>;
       }
       rows.push(
-        <div key={s + "-" + f} data-fret={s === 0 ? f : undefined} className="relative flex items-center justify-center" style={{ height: cellH, borderRight: f === 0 ? `5px solid ${THEME.nut}` : `2px solid ${THEME.fret}`, borderLeft: f === lo && lo > 0 ? `2px solid ${THEME.fret}` : undefined, background: f === 0 ? THEME.track : undefined }}>
+        <div key={s + "-" + f} data-fret={s === 0 ? f : undefined} className="fc relative flex items-center justify-center" style={{ height: cellH, borderInlineEnd: f === 0 ? `5px solid ${THEME.nut}` : `2px solid ${THEME.fret}`, borderInlineStart: f === lo && lo > 0 ? `2px solid ${THEME.fret}` : undefined, background: f === 0 ? THEME.track : undefined }}>
           {inlayAt(tuning.strings, s, f) && <span className="inlay" style={{ width: G.inlay, height: G.inlay }} />}
           <div className="absolute left-0 right-0" style={{ top: "50%", transform: "translateY(-50%)", height: tuning.gauges[s], background: THEME.edge }} />
           {dot}
@@ -158,7 +158,7 @@ function VoicingNeck({ tuning, card, labelMode, range, size }) {
     }
   }
   return (
-    <div ref={scrollRef} data-voicing={card.id} className="overflow-x-auto pb-2 rounded-xl" style={{ background: THEME.panel2 }}>
+    <div ref={scrollRef} data-voicing={card.id} className="neck overflow-x-auto pb-2 rounded-xl" style={{ background: THEME.panel2 }}>
       <div className="grid p-3" style={{ gridTemplateColumns: COLS, width: "100%", minWidth: "min-content" }}>
         {rows}
         <div />
@@ -211,7 +211,7 @@ function VoicingPanel({ card, rows, onPick, onAll }) {
 // lead: the Chord tab's Show, Root and Quality (Build A). The chord is the Chord tab's one chord (TC, 25 Nov).
 export function VoicingView({ tuning, cfg, at, setAt, globals, onAll, lead }) {
   const croot = cfg.root, cq = chordQ(cfg);
-  const { labelMode, setLabelMode, range, neckSize } = globals;
+  const { labelMode, setLabelMode, range, neckSize, hand } = globals;
   const { cset, clit, cview: view, csort, cdesc } = at;
   const phone = useMedia(PHONE_Q);
   const set = (p) => setAt((a) => ({ ...a, ...p }));
@@ -289,7 +289,7 @@ export function VoicingView({ tuning, cfg, at, setAt, globals, onAll, lead }) {
         <div className="sumrow">
           <span data-summary className="text-sm font-semibold text-body">{onNeck ? nm : `${nm} · no voicing matches`}</span>
         </div>
-        {onNeck && <VoicingNeck tuning={tuning} card={onNeck} labelMode={labelMode} range={range} size={neckSize} />}
+        {onNeck && <VoicingNeck tuning={tuning} card={onNeck} labelMode={labelMode} range={range} size={neckSize} hand={hand} />}
         {onNeck && <VoicingPanel card={onNeck} rows={rows} onPick={(c) => pick(c)} onAll={onAll} />}
       </div>
 
