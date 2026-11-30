@@ -1,6 +1,7 @@
 // Fretboard Trainer · Help.
 import { THEME } from "../../core/theme.js";
 import { VERSION } from "./version.js";
+import { EXAMPLES } from "./examples.js";
 
 // Help, opened from the head (IA-02, decision 2 = b). Examples set trainer state only (UX-06, UX-15, decision 13 = a).
 // v0.49 (TC 29 Nov): rewritten shorter; matter of fact, thing first, no second person.
@@ -12,6 +13,8 @@ export function Help({ onExample }) {
       <P>Scales, chords and the five CAGED positions on a standard-tuned neck, frets 0–21. Four tabs: Scale, Chord, Identify and Modes; the Chord tab has three views of its own: Voicing, All positions and In key. Each view has a bar of controls in the same order (what to show, then Frets, Neck size and Labels, then More), the neck, and a list under the neck.</P>
       <P><b>Shared settings.</b> Key and Major / Minor are shared by Scale and Chord. Frets is the part of the neck shown: Full neck, 0–15, or a 5- or 7-fret window that ‹ › slide a fret at a time; the lists keep only what fits inside it. Neck size (XS, S, M, L), Theme and Hand stay in this browser. Hand is in the Theme menu: Left-handed mirrors every neck, nut on the right, and the window's ‹ › follow the screen. A bare address opens Frets to fit the screen, and Neck size fits it until a size is picked: on an upright phone, the 7-fret window at S. Labels is one setting for every neck: Degrees (Intervals on the Chord tab), Notes or None; In key adds NNS. Strings are numbered 1 (high e) to 6 (low E) everywhere: 2–4 is strings 2, 3 and 4.</P>
       <P><b>Copy link.</b> The address holds the tab, key and settings, so a copied link opens the same view. Links from earlier versions open the tab that now holds their page.</P>
+      <P><b>Saved views.</b> ☆ by the line under a neck saves the view on it: the same settings a copied link holds, named from that line; ★ marks a view already saved. Saved, beside Copy link, lists them, newest first: a tap opens one on its tab; Rename (with an optional note), Delete and ▲ ▼ to reorder. The four Examples below start the list. Saved views are kept in this browser only: clearing the site's data or a private window loses them, and an app installed on iPhone or iPad keeps its own list. Export writes them all to a file; Import adds a file's views and never replaces one.</P>
+      <P><b>Install and offline.</b> The app installs from the browser: Share → Add to Home Screen on iPhone and iPad, Install app in Chrome or Edge. After one visit it opens and runs with no connection, installed or not. A new version downloads in the background and runs from the next open.</P>
       <P><b>Markers.</b> Each note is a rounded square; the root has a dark ring inside its edge. Open squares with muted labels are notes outside the current filter, path or voicing. Inlays sit at frets 3, 5, 7, 9, 12 (double), 15, 17, 19 and 21.</P>
 
       <H>Scale tab</H>
@@ -47,7 +50,7 @@ export function Help({ onExample }) {
 
       <H>Examples</H>
       <ul style={{ margin: 0, paddingLeft: 18 }}>
-        {[["interlock","All five positions"],["chordtones","Chord tones in the scale"],["dom7","♭7 of a dominant 7th"],["walk","Chords in the key"]].map(([k,l]) => (
+        {EXAMPLES.map(([k,l]) => (
           <li key={k} className="text-sm text-body"><button onClick={() => onExample(k)} className="btn text-sm text-link underline" style={{ padding: "0 4px" }}>{l}</button></li>
         ))}
       </ul>

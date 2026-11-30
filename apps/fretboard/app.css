@@ -165,3 +165,31 @@
   .vfrets{letter-spacing:.5px}
   .vno5{margin-left:6px;height:20px}
   .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  /* Saved views (v0.54): ☆ by the line under a neck; on the summary row (All positions, In key) it sits at the row's right
+     end. The Saved page: its head (count, Export, Import), the status line, the list of views (the runs list's row style),
+     each with ▲ ▼, Rename and Delete; a row being renamed is a form. Inputs are 16 px so iOS does not zoom on focus. */
+  .btn.star{min-width:40px;justify-content:center}
+  .sumstar{margin-left:auto;flex:none}
+  @media (max-width:699px){.sumrow>.sumstar{order:1}}
+  .svhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+  .svhead .svbtns{margin-left:auto}
+  .svbtns{display:flex;flex-wrap:wrap;gap:6px;flex:none}
+  .svbtns .btn{min-width:40px;justify-content:center}
+  .svstatus{margin:0 0 8px;min-height:20px;line-height:1.45}
+  .svstatus:empty{min-height:0;margin:0}
+  .svlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .svrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 8px 6px 4px;border-radius:8px;background:var(--panel2);border:1px solid var(--line)}
+  .svrow.on{border-color:transparent;box-shadow:0 0 0 1.5px var(--text)}
+  .svopen{flex:1;min-width:min(240px,100%);display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:44px;padding:4px 8px;border-radius:6px;text-align:left;color:var(--text);font:inherit}
+  @media (hover:hover){.svopen:hover{background:var(--ctl)}}
+  .svname{font-size:14px;font-weight:700;overflow-wrap:anywhere}
+  .svmeta{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+  .svnote{overflow-wrap:anywhere}
+  .svnow{height:20px}
+  .svedit{flex:1;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 12px;padding:4px}
+  .svfield{display:flex;flex-direction:column;gap:3px;flex:1;min-width:min(220px,100%)}
+  .svin{height:40px;padding:0 10px;border-radius:8px;background:var(--ctl);border:1px solid var(--edge);color:var(--text);font:inherit;font-size:16px;min-width:0}
+  @media (pointer:coarse){.svin{height:44px}}
+  @media (max-width:699px){.svrow .svbtns{width:100%;justify-content:flex-end}.svbtns .btn{padding:0 10px!important}}
+  /* The phone head keeps one row with Saved in it (v0.54): under 460 px "Trainer" is read by screen readers, not shown. */
+  @media (max-width:459px){.ttl2{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}}

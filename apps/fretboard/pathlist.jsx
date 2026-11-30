@@ -2,7 +2,7 @@
 // columns, the Runs filters (Strings, Set, Octaves, Starts on, Span), Rows | Cards, Octave up (v0.49), and the panel under the neck with ▲ ▼ (the
 // row before or after) and ‹ › (the chosen path's notes, low to high). Position left the bar for this list (call 1):
 // a window row sets the board's Position as the bar did (all copies, gap fill; TC 25 Nov), All keeps the five together.
-import { useMemo, useEffect, useState } from "../../core/react.js";
+import React, { useMemo, useEffect, useState } from "../../core/react.js";
 import { THEME } from "../../core/theme.js";
 import { modeTitle, scopeIntervals } from "../../core/scales.js";
 import { atScale } from "../../core/atlas.jsx";
@@ -12,6 +12,7 @@ import { MARKERS, inlayAt, inRange } from "./guitar.js";
 import { POS_COLOR, POS_MAJOR, POS_MINOR, CAGED_ANCHOR, winsAt, coverWins } from "./caged.js";
 import { FILL_LAYERS, windowCopies } from "./neck.jsx";
 import { pathScale, scalePaths, scale3nps } from "./paths.js";
+import { SaveStar } from "./savestar.jsx";
 
 // v0.49 (TC 29 Nov): pspan is an exact span in frets ("any" or a number; was "≤ 5"); pcopy Octave up: "low" hides a copy 12
 // frets above another that is shown, "all" shows every copy.
@@ -168,7 +169,8 @@ export function usePathRows(tuning, cfg, at, range) {
 export const stepsOf = (item) => (item && !item.all ? item.cells : []);
 
 // The panel under the neck (mock-up call 4): what is on the neck, ▲ ▼ through the list, Whole neck, and ‹ › through its notes.
-export function PathPanel({ tuning, data, at, setAt, onPick, onWhole, labelMode }) {
+// saveName (v0.54, from the board): the summary line and its chips, as a saved view's name.
+export function PathPanel({ tuning, data, at, setAt, onPick, onWhole, labelMode, saveName = "" }) {
   const { current, rows, names, posList, title } = data;
   const steps = stepsOf(current);
   const step = Math.min(at.pstep, Math.max(0, steps.length - 1));
@@ -190,6 +192,7 @@ export function PathPanel({ tuning, data, at, setAt, onPick, onWhole, labelMode 
           <Btn onClick={() => go(-1)} aria-label="Previous row" disabled={!rows.length}>▲</Btn>
           <Btn onClick={() => go(1)} aria-label="Next row" disabled={!rows.length}>▼</Btn>
           {current && <Btn onClick={onWhole}>Whole neck</Btn>}
+          <SaveStar name={saveName} />
         </div>
       </div>
       {steps.length > 0 && (

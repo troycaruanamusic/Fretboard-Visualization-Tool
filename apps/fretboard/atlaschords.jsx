@@ -3,7 +3,7 @@
 // by default, TC 25 Nov), sortable columns, the filters Type, Strings and Inversion. The bar's Frets range keeps the voicings
 // that fit inside it, every copy (TC 25 Nov); Lay out by, Open strings, Max span, Card size and the type definitions went
 // (TC 25 Nov: as mocked). Shapes come from chordshapes.js; the tuning is an input.
-import { useState, useMemo, useEffect } from "../../core/react.js";
+import React, { useState, useMemo, useEffect } from "../../core/react.js";
 import { THEME } from "../../core/theme.js";
 import { Seg, Track, Btn, Bar, Grp, LabelsGrp, ClearAll, useMedia, PHONE_Q, CHORD_LABELS } from "../../core/ui.jsx";
 import { MARKERS, inlayAt, neckOf, neckCols, inRange, FULL_RANGE } from "./guitar.js";
@@ -12,6 +12,7 @@ import { TILE, ROOT } from "../../core/marker.js";
 import { chordQ } from "./url.js";
 import { FretsGrp, SizeGrp, rulerSpans, rulerCells } from "./neck.jsx";
 import { CH_TYPES, CH_TYPE_KEYS, INV_LABEL, chAvail, chIvs, chName, chTon, chordCards, strLabel, openRows } from "./chordshapes.js";
+import { SaveStar } from "./savestar.jsx";
 
 // The list's filters and their defaults, so Clear all and Identify's link agree. Type: All or one voicing type.
 export const CH_FILTER_DEFAULT = { ctype: "all", cinv: null, cset: null };
@@ -192,6 +193,7 @@ function VoicingPanel({ card, rows, onPick, onAll }) {
           <Btn onClick={() => go(-1)} aria-label="Previous voicing" disabled={!rows.length}>▲</Btn>
           <Btn onClick={() => go(1)} aria-label="Next voicing" disabled={!rows.length}>▼</Btn>
           <Btn data-open={card.id} onClick={() => onAll(card)}>All positions</Btn>
+          <SaveStar name={[card.nameTxt + (card.no5 ? " no 5th" : ""), card.typeName, `strings ${card.strTxt}`].filter(Boolean).join(" · ")} />
         </div>
       </div>
       <div className="vtones" role="list" aria-label="Chord tones">

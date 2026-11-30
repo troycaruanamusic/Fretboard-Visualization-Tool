@@ -1,7 +1,7 @@
 // Fretboard Trainer · the Identify tab (build plan step 7, Identify mock-up of 19 Nov; TC's answers of 19 and 20 Nov; its own
 // tab since Build A): tap a shape on a 21-fret board, read its names, and see its shapes as voicing cards. The matcher is
 // identify.js.
-import { useMemo, useEffect } from "../../core/react.js";
+import React, { useMemo, useEffect } from "../../core/react.js";
 import { THEME } from "../../core/theme.js";
 import { Btn, Bar, LabelsGrp, useMedia, PHONE_Q } from "../../core/ui.jsx";
 import { CardGrid, AtlasCard } from "../../core/atlas.jsx";
@@ -11,6 +11,7 @@ import { POS_COLOR, NEUTRAL_CT, formName } from "./caged.js";
 import { CH_TYPES, CH_TYPE_KEYS, chAvail, chName, chordCards, chSort, shapeCard } from "./chordshapes.js";
 import { ChordNeck, tonesOf, formLine, frame, voicingRows } from "./atlaschords.jsx";
 import { PLAIN, shapeInfo, readings, oneOver } from "./identify.js";
+import { SaveStar } from "./savestar.jsx";
 
 // Undo (mock-up frames): the shapes before each tap, for this visit to the app; not in the link.
 const HIST = [];
@@ -164,7 +165,7 @@ export function IdentifyPage({ tuning, at, setAt, labelMode, setLabelMode, onOpe
             <span>Frets <b data-ifrets style={{ letterSpacing: ".5px" }}>{fretsStr}</b></span>
             <span>Notes <b data-inotes>{low.map((c) => spell((tuning.open[c.s] + c.f) % 12)).join(" ")}</b></span>
             <span>Bass <b>{spell(info.bassPc)}</b></span>
-            <span style={{ marginLeft: "auto" }}>{shapeBtns("Undo", "Clear shape")}</span>
+            <span className="flex" style={{ marginLeft: "auto", gap: 8 }}>{shapeBtns("Undo", "Clear shape")}<SaveStar name={(chosen ? chName(chosen.root, chosen.q) + " · " : "Shape · ") + fretsStr} /></span>
           </div>
         )}
         {few && <p data-ihint className="text-sm text-muted" style={{ margin: 0 }}>{empty || phone ? TAP_HINT + " " : ""}Names appear from 3 different notes.</p>}

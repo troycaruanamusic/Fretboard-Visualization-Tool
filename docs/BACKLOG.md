@@ -5,21 +5,22 @@ Planned and proposed work, in order. Source for §1–§3: `docs/reviews/Competi
 ## 1. Before a stable version
 1. **Device pass and phone fit** (U5, U15; review §6.3). Code half built in v0.51 (first-run Frets and Neck size from the screen; 7-fret window fits 360 px at M); landscape phone scrolls the neck to the top on a bare address (v0.52). Left: TC runs `docs/DEVICE_CHECKLIST.md` on iPhone, iPad, Android and a projector (now covers v0.52 too). Effort S.
 2. **Left-handed neck** (U3; §6.2). **Built in v0.52** (Hand in the Theme menu; every neck, card and ruler mirrored; per browser). Open: HANDOFF §4 items 10–11. Effort M.
-3. **No CDN at launch; installable; works offline** (U14; §6.5, §6.7). Bundle React, precompile JSX (already on the Round G "what comes next" list), manifest and service worker. Effort M.
-4. **Saved paths → Saved views v1** (U11, with U6 and U8; §5). **Planned by TC (29 Nov); not built.** See §2 below.
+3. **No CDN at launch; installable; works offline** (U14; §6.5, §6.7). **Built in v0.53** (React bundled from npm, JSX compiled at build time, manifest, placeholder icons, service worker). Left: the install and offline lines of `docs/DEVICE_CHECKLIST.md` on real devices; final icon with the naming round (item 7). Open: HANDOFF §4 items 12–13. Effort M.
+4. **Saved paths → Saved views v1** (U11, with U6 and U8; §5). **Built in v0.54** as scoped in §2. Left: the Saved lines of `docs/DEVICE_CHECKLIST.md` (iPhone 19–26) on real devices. Open: HANDOFF §4 items 15–17.
 5. **Color-vision-safe CAGED option** (U13; §6.1). Mock-up with contrast figures first; added Dot colour choice; default palette unchanged. Effort S–M. Mock-up round first.
 6. **Feedback address, dated change list, privacy paragraph** (U12, U16; §6.7). Effort S.
-7. **Naming and clearance round** (§6.6), docs only. Price model (U1) still open (HANDOFF §4).
+7. **Naming and clearance round** (§6.6), docs only. Price model (U1) still open (HANDOFF §4). The app icon is a placeholder until then (v0.53); the manifest name is Fretboard Trainer, short name Fretboard.
 8. **Hands-on test**, seven users, five tasks (§7), after items 1–4 unless TC says otherwise.
 9. **Competitor screenshot check** (§6.8), docs only; who does it is open (HANDOFF §4 item 5).
 
-## 2. Saved paths (planned feature; findings of 29 Nov)
+## 2. Saved paths (findings of 29 Nov; v1 built in v0.54)
 - **Why:** TC wants quick recall of the scale positions and chords being learned. In the comments: saving is praised where it exists, a cap on saved items is resented, users want to save from where they are and to resume where they left off (U11: 6 mentions, 4 apps; thin sample).
 - **Competitors:** own scales / chords / patterns and favorites (Guitar Fretboard: Scales); export and one-tap import of setups (Guitar Vista); chord collections (ChordBank); favorites behind a paid tier (Reverse Chord Finder Pro); tutor-made exercises shared with students (CAGEDify). No listing read claims sync.
 - **Scope proposed for v1:** a saved view = the link the app already writes (tab, key, filters, chosen run or voicing, Identify shape) plus a name, optional note and date. ☆ on the line under the neck saves the view; a Saved button in the head beside Copy link opens the list (rename, delete, reorder, open). Stored in this browser only; export / import as a file (import adds, never overwrites). The four Help Examples as starter views. No accounts, no sync.
 - **Later:** lists (per student, lesson or song); one link that carries a whole list.
 - **Decided (TC 29 Nov):** v1 as above; a bare address keeps opening the default view; the four Help Examples appear as starter views and stay in Help.
 - **Effort:** M (one round).
+- **Built (v0.54):** as above, with two placements by Claude (HANDOFF §4 items 15–16): ☆ ends the summary line on All positions and In key, which have no line under the neck; Modes has no ☆. The phone title reads Fretboard under 460 px so Saved fits the head's row.
 
 ## 3. After stable
 - **Sound** (U9): tap a marker to hear it; ‹ › plays the run; iOS rules in review §6.4. After stable (TC 29 Nov).

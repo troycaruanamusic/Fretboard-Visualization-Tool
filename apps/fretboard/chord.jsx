@@ -4,6 +4,7 @@
 //   All positions: the chord's tones across the neck (v0.41's Neck, Show: Chord).
 //   In key: the seven chords of the key in one voicing (v0.41's Chords page).
 // Voicing and All positions share one Root and Quality (TC, 25 Nov); All positions keeps the In key degree row.
+import React from "../../core/react.js";
 import { KEY_NAME } from "../../core/notes.js";
 import { uniAcc } from "../../core/spelling.js";
 import { QUAL_COMMON, QUAL_MORE, DIATONIC } from "../../core/chords.js";
@@ -75,5 +76,5 @@ function ChordView({ tuning, cfg, update, globals, cshow, ch, setCh, at, setAt, 
       )}
     </React.Fragment>
   );
-  return <Board tuning={tuning} cfg={{ ...cfg, scope: "arpeggio" }} update={update} globals={globals} lead={lead} labelOpts={CHORD_LABELS} />;
+  return <Board tuning={tuning} cfg={{ ...cfg, scope: "arpeggio" }} update={update} globals={globals} lead={lead} labelOpts={CHORD_LABELS} star="summary" />;
 }

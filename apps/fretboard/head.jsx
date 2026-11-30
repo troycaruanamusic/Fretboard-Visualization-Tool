@@ -1,6 +1,6 @@
 // Fretboard Trainer · the head's Theme menu, which also holds Hand (v0.52). (Tuning left the head in Build A: Standard is the
 // app's only tuning, TC 25 Nov.)
-import { useState, useEffect } from "../../core/react.js";
+import React, { useState, useEffect } from "../../core/react.js";
 import { Btn } from "../../core/ui.jsx";
 import { THEMES } from "../../core/theme.js";
 import { HANDS } from "../../core/hand.js";

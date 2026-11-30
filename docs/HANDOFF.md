@@ -3,13 +3,13 @@
 State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; round records up to Round G live in the claude.ai Project "Guitar Fretboard Trainer App" as `claude/fretboard-trainer-*.md`). Keep this file short; detail goes in the round record or the review it names.
 
 ## 1. State (29 Nov 2026)
-- `main` = v0.51 (PR #32, phone fit: first-run Frets and Neck size from the screen; 7-fret window fits 360 px).
-- This branch: `left-handed-2026-11-29`, v0.52, left-handed round (BACKLOG §1 item 2, with §4 item 7 a). Not merged.
-  - Hand in the Theme menu, per browser: Left-handed mirrors every neck, card and ruler (`core/hand.js`; CSS `[data-hand="left"] .neck`).
-  - Fret-window ‹ › follow the screen when mirrored. Run step ‹ ›, In key ← → and Frets columns unchanged (§4 item 10).
-  - Landscape phone: a bare address scrolls the neck's block to the top once.
-- Device pass: not run yet (TC 29 Nov: build left-handed first). `docs/DEVICE_CHECKLIST.md` now covers v0.51 and v0.52 (iPhone items 11–12 added). No real-device or WebKit check done yet.
-- Production publishes from the `production` branch; PRs get Deploy Previews.
+- `main` = v0.52: PR #32 (v0.51, phone fit) and PR #33 (v0.52, left-handed neck) merged.
+- v0.53 (no CDN, installable, offline; PR #34) is **not on `main`**: #34 was merged into `left-handed-2026-11-29` after #33 had merged, so it landed on that branch only.
+- PR #35, v0.54, branch `saved-views-2026-11-29`, based on `left-handed-2026-11-29` (= `main` + v0.53), into `main`: Saved views v1 (BACKLOG §1 item 4, §2). It carries v0.53 to `main` too, so its Deploy Preview has v0.51–v0.54. Not merged.
+  - ☆ by the line under each neck saves the view (its link, named from that line); Saved in the head lists them (open, rename with a note, delete with Undo, reorder); this browser only; Export / Import as a file (import adds, never replaces); the four Help Examples as starter views.
+  - Phone head: the title reads Fretboard under 460 px so Saved fits the row (§4 item 16).
+- Device pass: not run yet (none of v0.51–v0.54 on a real device or WebKit). `docs/DEVICE_CHECKLIST.md` covers v0.51–v0.54 (Saved: iPhone 19–26, Android 10, projector 9).
+- Production publishes from the `production` branch; PRs into `main` get Deploy Previews.
 
 ## 2. Where things are
 - App: `apps/fretboard/`, shared core `core/`, build `build.mjs` (README has the file map).
@@ -45,9 +45,14 @@ State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; 
 6. Runs-list cut (54 → 17 for C Ionian): kept for later (Round G); no answer needed now.
 7. Landscape phone: a built in v0.52. Still open: b) a compact bar under 500 px tall (captions hidden, fewer rows; mock-up first), only if the device pass says so. No answer needed now.
 8. First-run sizes (v0.51): upright phone 7-fret window at S (as asked; M now fits too); iPad portrait 0–15 at S; a 1,024 px projector Full neck at S. Confirm, or name a change.
-9. Device pass: TC runs `docs/DEVICE_CHECKLIST.md` on this PR's Deploy Preview (iPhone, iPad, Android, projector; it now covers v0.51 and v0.52) before merge (recommended) or after.
+9. Device pass: TC runs `docs/DEVICE_CHECKLIST.md` (iPhone, iPad, Android, projector; it covers v0.51–v0.54) on PR #35's Deploy Preview, before merging it (recommended) or after.
 10. Left-handed, what stays as it is (Claude's calls, v0.52): a) run step ‹ › and its chips keep note order (previous / next), not screen direction · b) In key ← → and the chord strip keep I to vii left to right · c) Frets columns stay low E to high e (x 3 2 0 1 0), the usual chord-chart order for either hand. Confirm, or name the ones to mirror.
 11. Where Hand lives: a) in the Theme menu, captioned Theme and Hand (built; the phone head keeps one row) · b) a head button of its own (the head wraps to two rows on 375–429 px phones, 36 px taller) · c) in More on each neck. Recommended: a.
+12. New version after a deploy (v0.53): a) downloads in the background and runs from the next open, with no notice (built) · b) a "New version · Reload" line when one is ready. The state is in the link either way, so a reload loses nothing. Recommended: a until the hands-on test says otherwise.
+13. App icon (v0.53): a) keep the placeholder (a neck with five CAGED-coloured squares) until the naming round, then design the final one (recommended) · b) design it now · c) change the placeholder (say what).
+15. Where ☆ sits on views with no line under the neck (v0.54, Claude's call): a) All positions and In key: at the right end of the summary line, just above the neck (built); Modes: no ☆ (no neck) · b) a slim line under the neck on those two, holding ☆ only (+44 px on a phone) · c) ☆ on the summary line on every view, Scale and Voicing included, for one place everywhere. Recommended: a.
+16. Phone head with Saved in it (v0.54): a) under 460 px the title reads Fretboard (the installed app's short name), so the head stays one row from 390 px (built) · b) full title, Saved and Copy link as icons on a phone · c) full title, two-row head (+36 px). Recommended: a.
+17. ★ on a view already saved (v0.54): a) opens Saved at that row; un-saving is Delete in the list, with Undo (built) · b) ★ un-saves, as a favourites toggle (a renamed view and its note go with one tap). Also: a saved link holds the other tabs' settings too, as Copy link does (a Scale run stays in a Chord view's link), so two views that look alike can both be saved. Keep, or save only the tab's own settings (later round). Recommended: a, and keep.
 
 ## 5. Next
-TC: the device pass on this PR's Deploy Preview (v0.51 + v0.52), answers to §4 items 10–11, then merge. Then BACKLOG §1 item 3: bundle React, precompile JSX, manifest and service worker (no CDN, installable, offline).
+TC: run the device pass on PR #35's Deploy Preview (§4 item 9), answer §4 items 15–17 and the still-open 10–13, then merge PR #35 into `main` (it brings v0.53 with it). Then BACKLOG §1 item 5: color-vision-safe CAGED option, mock-up round first.
