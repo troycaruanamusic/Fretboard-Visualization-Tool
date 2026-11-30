@@ -2,10 +2,10 @@
 
 State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; round records up to Round G live in the claude.ai Project "Guitar Fretboard Trainer App" as `claude/fretboard-trainer-*.md`). Keep this file short; detail goes in the round record or the review it names.
 
-## 1. State (29 Nov 2026, after the Colour-blind build round)
-- `main` = 1a5460e (v0.54 app; PR #36, the colour-blind mock-up docs, merged).
-- v0.55 · Colour-blind dots (BACKLOG §1 item 5): PR #37 into `main`, branch `colour-blind-dots-2026-11-29`. Built as TC answered §4 items 18–21 (b, a, a, a): More → Dot colour = CAGED · Colour-blind · Neutral; per browser, not in links; one set for all themes; every place CAGED colours appear. Shipped figures = the mock-up's (`cvd_caged_2026-11-29/figures_shipped.txt`). Record: `docs/CHANGELOG.md` v0.55.
-- Device pass: not run (TC, 29 Nov). None of v0.51–v0.55 has been on a real device or WebKit. Run it on this PR's Deploy Preview (v0.55); the checklist covers v0.51–v0.55.
+## 1. State (30 Nov 2026, after the Feedback / privacy build round)
+- `main` = e99150f (v0.55 app; PR #37, Colour-blind dots, merged).
+- v0.56 · Feedback, change list, privacy (BACKLOG §1 item 6): PR into `main`, branch `feedback-privacy-2026-11-30`. Help ends with Feedback, Privacy and Changes, reached from jump links at its top. **No feedback address yet** (TC gives it later): Feedback is left out of Help and the build warns until `FEEDBACK` in `apps/fretboard/about.js` is set. Record: `docs/CHANGELOG.md` v0.56.
+- Device pass: not run (TC, 30 Nov). None of v0.51–v0.56 has been on a real device or WebKit. The checklist covers v0.51–v0.56; run it on this PR's Deploy Preview.
 - Production publishes from the `production` branch; PRs into `main` get Deploy Previews.
 
 ## 2. Where things are
@@ -42,7 +42,7 @@ State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; 
 6. Runs-list cut (54 → 17 for C Ionian): kept for later (Round G); no answer needed now.
 7. Landscape phone: a built in v0.52. Still open: b) a compact bar under 500 px tall (captions hidden, fewer rows; mock-up first), only if the device pass says so. No answer needed now.
 8. First-run sizes (v0.51): upright phone 7-fret window at S (as asked; M now fits too); iPad portrait 0–15 at S; a 1,024 px projector Full neck at S. Confirm, or name a change.
-9. Device pass: TC runs `docs/DEVICE_CHECKLIST.md` (iPhone, iPad, Android, projector; it covers v0.51–v0.55) and sends the ✗ lines. Not run as of 29 Nov; run it on the v0.55 PR's Deploy Preview. Recommended: before BACKLOG §1 item 6.
+9. Device pass: TC runs `docs/DEVICE_CHECKLIST.md` (iPhone, iPad, Android, projector; it covers v0.51–v0.56) and sends the ✗ lines. Not run as of 30 Nov; run it on the v0.56 PR's Deploy Preview. Recommended: before the hands-on test (BACKLOG §1 item 8).
 10. Left-handed, what stays as it is (Claude's calls, v0.52): a) run step ‹ › and its chips keep note order (previous / next), not screen direction · b) In key ← → and the chord strip keep I to vii left to right · c) Frets columns stay low E to high e (x 3 2 0 1 0), the usual chord-chart order for either hand. Confirm, or name the ones to mirror.
 11. Where Hand lives: a) in the Theme menu, captioned Theme and Hand (built; the phone head keeps one row) · b) a head button of its own (the head wraps to two rows on 375–429 px phones, 36 px taller) · c) in More on each neck. Recommended: a.
 12. New version after a deploy (v0.53): a) downloads in the background and runs from the next open, with no notice (built) · b) a "New version · Reload" line when one is ready. The state is in the link either way, so a reload loses nothing. Recommended: a until the hands-on test says otherwise.
@@ -53,6 +53,10 @@ State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; 
 22. Neutral and the palette (v0.55, Claude's call): a) Neutral keeps the reader's palette, so with Colour-blind chosen the ruler, lists and cards stay in it while the dots go grey (built) · b) Neutral resets to the CAGED palette. Recommended: a.
 23. Dot colour cells (v0.55): a) each at its own width (built; More stays one row at 1,280 px) · b) equal cells as elsewhere (Dot colour wraps to a second row of More at 1,280 px). Recommended: a.
 24. Where Colour-blind can be chosen: a) More → Dot colour only, on Scale and Chord → All positions (built; it then applies on every tab) · b) also in the Theme menu beside Hand, so a reader on Voicing, In key or Identify finds it. Recommended: a until the hands-on test (one tester colour-blind, review §7) says otherwise.
+25. Feedback address: TC to give it (one line, `FEEDBACK` in `apps/fretboard/about.js`). The link is a mail link only: a web form would be another site, which the no-third-party position (review §6.7) and the build rule exclude. Confirm mail only, and say whether the address should be one made for the app (recommended, so it can be handed on or filtered) or an existing one.
+26. With no address set (v0.56): a) Feedback is left out of Help and the build warns (built) · b) the production build fails until it is set, so a stable release cannot ship without it. Recommended: a now, b in the release round.
+27. Change list (v0.56): a) one line per version from v0.42 plus one line for v0.21–v0.41 (built) · b) at the first stable release, start the list there and drop the development lines. Recommended: a now, b at release.
+28. Privacy paragraph (v0.56): confirm the wording, or name changes. Claude's calls in it: the browser's offline copy of the app files is named (it is Cache Storage, not local storage), and "the site's host receives the request any web page receives" (Netlify's own request logging was not checked this session; Deploy Previews can carry Netlify's preview toolbar, production does not by default, UNVERIFIED). Not legal advice; a school may ask for more.
 
 ## 5. Next
-TC: run the device pass on this PR's Deploy Preview (§4 item 9; v0.55 lines: iPhone 27–29, projector 10) and send the ✗ lines; answer §4 items 22–24 (and the still-open 10–13, 15–17); merge the v0.55 PR. Then BACKLOG §1 item 6 (feedback address, dated change list, privacy paragraph).
+TC: give the feedback address (§4 item 25); run the device pass on this PR's Deploy Preview (§4 item 9; v0.56 lines: iPhone 30–31, projector 11) and send the ✗ lines; answer §4 items 22–28 (and the still-open 10–13, 15–17); merge the v0.56 PR. Then BACKLOG §1 item 7 (naming and clearance round, docs only).

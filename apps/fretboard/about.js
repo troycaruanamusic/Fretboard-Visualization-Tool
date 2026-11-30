@@ -1,0 +1,51 @@
+// Fretboard Trainer · Help's Feedback, Privacy and Changes (v0.56, BACKLOG §1 item 6; review U12, U16, §6.7).
+// FEEDBACK: the address Help's Feedback link writes to. Empty until TC gives it: the Feedback paragraph and its jump link are
+// then left out of Help (nothing unbuilt is shown, TC 19 Nov), and the build prints a warning. Set it here only.
+export const FEEDBACK = "";
+
+// The dated change list, newest first: [date (YYYY-MM-DD), version, what changed]. One line per version a reader would notice;
+// detail lives in docs/CHANGELOG.md and the round records. The build checks the order and that the first entry is VERSION.
+export const CHANGES = [
+  ["2026-11-30", "v0.56", "Help: Feedback, Privacy and this list of changes."],
+  ["2026-11-29", "v0.55", "Dot colour: Colour-blind, a CAGED set that stays apart with red-green or blue-yellow colour-vision loss."],
+  ["2026-11-29", "v0.54", "Saved views: ☆ saves the view on the neck; Saved lists them; Export and Import."],
+  ["2026-11-29", "v0.53", "Installs from the browser and runs offline after one visit; nothing is loaded from another site."],
+  ["2026-11-29", "v0.52", "Left-handed neck (Theme menu → Hand)."],
+  ["2026-11-29", "v0.51", "A bare address fits Frets and Neck size to the screen."],
+  ["2026-11-29", "v0.50", "Tab bar, with Chord's three views as sub-tabs; one bar order on every view; 5- and 7-fret windows; Neck size XS; strings by number."],
+  ["2026-11-29", "v0.49", "Shorter Help; exact Span stepper and string-set filter for runs; Octave up; Labels as a menu on phones."],
+  ["2026-11-26", "v0.48", "Window ruler under the Voicing neck; added notes read 9 and 11 (Cadd9)."],
+  ["2026-11-26", "v0.47", "Scales: Lydian dominant, Altered, Phrygian dominant, both diminished scales and Whole tone."],
+  ["2026-11-26", "v0.46", "NNS labels on Chord → In key."],
+  ["2026-11-26", "v0.45", "Labels on off-path notes; Intervals on the Chord tab."],
+  ["2026-11-25", "v0.44", "Chord: a sortable list of voicings; Frets range and Neck size."],
+  ["2026-11-25", "v0.43", "Scale: runs and positions in a sortable list under the neck."],
+  ["2026-11-25", "v0.42", "Four tabs: Scale, Chord, Identify and Modes; rounded-square markers."],
+  ["2026-11-23", "v0.21–v0.41", "Development versions (Neck, Chords, Modes and Atlas pages). Their links open the tab that now holds the page."],
+];
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+// "2026-11-30" → "30 Nov 2026".
+export const showDate = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
+
+// The Feedback link: a mail to FEEDBACK with the version in the subject and the view's link in the body, so a reported
+// mistake can be opened as it was seen. Nothing else about the device goes in it.
+export function feedbackHref(version, link) {
+  const subject = `Fretboard Trainer ${version}`;
+  const body = `\n\n---\nFretboard Trainer ${version}\nView: ${link}\n`;
+  return `mailto:${FEEDBACK}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+// The build's check: one line per problem, empty when good. Warnings print and do not stop the build.
+export function aboutProblems(version) {
+  const p = [];
+  if (FEEDBACK && !/^[^\s@<>"]+@[^\s@<>"]+\.[A-Za-z]{2,}$/.test(FEEDBACK)) p.push(`about.js: FEEDBACK "${FEEDBACK}" is not an e-mail address`);
+  if (!CHANGES.length || CHANGES[0][1] !== version) p.push(`about.js: the first change is ${CHANGES[0] && CHANGES[0][1]}, the app is ${version}; add a line for ${version}`);
+  CHANGES.forEach(([d, v, t], i) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || Number.isNaN(Date.parse(d))) p.push(`about.js: change ${i + 1} (${v}) has the date "${d}"`);
+    if (!t) p.push(`about.js: change ${i + 1} (${v}) says nothing`);
+    if (i && d > CHANGES[i - 1][0]) p.push(`about.js: change ${i + 1} (${v}) is newer than the one above it`);
+  });
+  return p;
+}
+export const aboutWarnings = () => (FEEDBACK ? [] : ["about.js: FEEDBACK is empty, so Help has no Feedback link (set it before a stable release)"]);
