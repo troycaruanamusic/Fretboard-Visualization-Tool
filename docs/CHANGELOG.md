@@ -2,7 +2,7 @@
 
 One entry per round, newest first. Rounds before this file was created (v0.21 to v0.50) are recorded in the claude.ai Project "Guitar Fretboard Trainer App" (`claude/fretboard-trainer-*.md`) and in the pull requests.
 
-## v0.55 · Colour-blind dots (2026-11-29) — PR (this round), branch `colour-blind-dots-2026-11-29`, on `main` 1a5460e (#36 merged)
+## v0.55 · Colour-blind dots (2026-11-29) — PR #37, branch `colour-blind-dots-2026-11-29`, on `main` 1a5460e (#36 merged)
 - BACKLOG §1 item 5 (review U13, §6.1), as answered by TC (29 Nov, HANDOFF §4 items 18–21: b, a, a, a). More → Dot colour has three cells: CAGED · Colour-blind · Neutral. Colour-blind is CAGED colouring in the set C `#E57697` rose · A `#FFC08B` peach · G `#9E9001` olive-gold · E `#6B9CF9` blue · D `#6FDDDC` turquoise, one set for all four themes. The default palette is unchanged.
 - Kept per browser like Theme and Hand (`localStorage` key `ft:dots`), not in the link: the link still says CAGED or Neutral, so a teacher's link opens in Colour-blind for a reader who chose it. The template applies it before first paint (`<html data-dots="cb">`). Old links read as before; saved views are unaffected.
 - Scope (item 21 a): every place the CAGED colours appear follows: neck dots and split dots, the hatch, All's window tint, the ruler, the Scale list, voicing cards and the Voicing neck, All positions, In key, Identify, and the window segments in the bar. One CSS block (`core/design.css`, after the theme blocks) swaps `--c-*` and `--h-*`; no renderer changed. Hatch: the set mixed 55 % with white, as Light does.

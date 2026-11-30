@@ -4,7 +4,7 @@ State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; 
 
 ## 1. State (29 Nov 2026, after the Colour-blind build round)
 - `main` = 1a5460e (v0.54 app; PR #36, the colour-blind mock-up docs, merged).
-- v0.55 · Colour-blind dots (BACKLOG §1 item 5): PR into `main`, branch `colour-blind-dots-2026-11-29`. Built as TC answered §4 items 18–21 (b, a, a, a): More → Dot colour = CAGED · Colour-blind · Neutral; per browser, not in links; one set for all themes; every place CAGED colours appear. Shipped figures = the mock-up's (`cvd_caged_2026-11-29/figures_shipped.txt`). Record: `docs/CHANGELOG.md` v0.55.
+- v0.55 · Colour-blind dots (BACKLOG §1 item 5): PR #37 into `main`, branch `colour-blind-dots-2026-11-29`. Built as TC answered §4 items 18–21 (b, a, a, a): More → Dot colour = CAGED · Colour-blind · Neutral; per browser, not in links; one set for all themes; every place CAGED colours appear. Shipped figures = the mock-up's (`cvd_caged_2026-11-29/figures_shipped.txt`). Record: `docs/CHANGELOG.md` v0.55.
 - Device pass: not run (TC, 29 Nov). None of v0.51–v0.55 has been on a real device or WebKit. Run it on this PR's Deploy Preview (v0.55); the checklist covers v0.51–v0.55.
 - Production publishes from the `production` branch; PRs into `main` get Deploy Previews.
 
