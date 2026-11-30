@@ -2,7 +2,7 @@
 
 One entry per round, newest first. Rounds before this file was created (v0.21 to v0.50) are recorded in the claude.ai Project "Guitar Fretboard Trainer App" (`claude/fretboard-trainer-*.md`) and in the pull requests.
 
-## v0.56 · Feedback, change list, privacy (2026-11-30) — PR into `main`, branch `feedback-privacy-2026-11-30`, on `main` e99150f (#37 merged)
+## v0.56 · Feedback, change list, privacy (2026-11-30) — PR #38, branch `feedback-privacy-2026-11-30`, on `main` e99150f (#37 merged)
 - BACKLOG §1 item 6 (review U12, U16, §6.7). Help ends with three sections, reached from a line of jump links at its top (Feedback · Privacy · Changes; a jump scrolls to the heading and moves focus to it).
 - Feedback: a mail link to the address in `apps/fretboard/about.js` (`FEEDBACK`), subject "Fretboard Trainer v0.56", body the version and the link of the view open before Help (the address bar still holds it while Help is open), so a reported mistake opens as it was seen. Nothing else about the device goes in it. **The address is empty in this build** (TC gives it later): the Feedback section, its jump link and the Privacy sentence about it are left out, and the build prints a warning. Setting `FEEDBACK` is the only change needed; a value that is not an e-mail address fails the build.
 - Privacy: one paragraph a school can file. Nothing collected (no account, sign-in, analytics, ads or cookies; nothing sent to another site); Theme, Hand, Neck size, the Colour-blind choice and Saved views in this browser's local storage, leaving the device only in a copied link or an exported file; a link holds musical settings only; the browser's offline copy of the app's own files (Cache Storage, v0.53) named; the host receives the ordinary page request.
