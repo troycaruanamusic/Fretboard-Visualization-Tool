@@ -76,5 +76,5 @@ function ChordView({ tuning, cfg, update, globals, cshow, ch, setCh, at, setAt, 
       )}
     </React.Fragment>
   );
-  return <Board tuning={tuning} cfg={{ ...cfg, scope: "arpeggio" }} update={update} globals={globals} lead={lead} labelOpts={CHORD_LABELS} />;
+  return <Board tuning={tuning} cfg={{ ...cfg, scope: "arpeggio" }} update={update} globals={globals} lead={lead} labelOpts={CHORD_LABELS} star="summary" />;
 }

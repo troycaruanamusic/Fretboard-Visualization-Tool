@@ -11,6 +11,7 @@ import { POS_COLOR, NEUTRAL_CT, formName } from "./caged.js";
 import { CH_TYPES, CH_TYPE_KEYS, chAvail, chName, chordCards, chSort, shapeCard } from "./chordshapes.js";
 import { ChordNeck, tonesOf, formLine, frame, voicingRows } from "./atlaschords.jsx";
 import { PLAIN, shapeInfo, readings, oneOver } from "./identify.js";
+import { SaveStar } from "./savestar.jsx";
 
 // Undo (mock-up frames): the shapes before each tap, for this visit to the app; not in the link.
 const HIST = [];
@@ -164,7 +165,7 @@ export function IdentifyPage({ tuning, at, setAt, labelMode, setLabelMode, onOpe
             <span>Frets <b data-ifrets style={{ letterSpacing: ".5px" }}>{fretsStr}</b></span>
             <span>Notes <b data-inotes>{low.map((c) => spell((tuning.open[c.s] + c.f) % 12)).join(" ")}</b></span>
             <span>Bass <b>{spell(info.bassPc)}</b></span>
-            <span style={{ marginLeft: "auto" }}>{shapeBtns("Undo", "Clear shape")}</span>
+            <span className="flex" style={{ marginLeft: "auto", gap: 8 }}>{shapeBtns("Undo", "Clear shape")}<SaveStar name={(chosen ? chName(chosen.root, chosen.q) + " · " : "Shape · ") + fretsStr} /></span>
           </div>
         )}
         {few && <p data-ihint className="text-sm text-muted" style={{ margin: 0 }}>{empty || phone ? TAP_HINT + " " : ""}Names appear from 3 different notes.</p>}

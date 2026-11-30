@@ -10,6 +10,7 @@ import { MARKERS, SET_NAME, inlayAt, neckOf, neckCols } from "./guitar.js";
 import { POS_COLOR, formFill, formName } from "./caged.js";
 import { chordForms } from "./chordshapes.js";
 import { TILE, ROOT, outlineMask } from "../../core/marker.js";
+import { SaveStar } from "./savestar.jsx";
 
 const SET_NAME7 = ["1–4", "2–5", "3–6"];
 const SET_NAME3 = ["5 3 2 1", "6 4 3 2"];
@@ -253,6 +254,7 @@ export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabel
       <div className="boardwrap">
         <div className="sumrow">
           <span data-summary aria-live="polite" className="text-sm font-semibold text-body">{summary}</span>
+          <span className="sumstar"><SaveStar name={summary} /></span>
         </div>
         <div ref={scrollRef} className="neck overflow-x-auto pb-2 rounded-xl" style={{ background: THEME.panel2 }}>
           <div className="grid p-3" style={{ gridTemplateColumns: COLS, width: "100%", minWidth: "min-content" }}>

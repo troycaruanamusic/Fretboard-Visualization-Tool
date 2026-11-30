@@ -7,6 +7,10 @@ import { normSpell } from "../../core/spelling.js";
 import { Btn, Tabs, useMedia, PHONE_Q } from "../../core/ui.jsx";
 import { keyPatch } from "./state.js";
 import { Help } from "./help.jsx";
+import { useSavedViews, SavedPage } from "./saved.jsx";
+import { SavedCtx } from "./savestar.jsx";
+import { EXAMPLES, exampleState } from "./examples.js";
+import { newId, today } from "../../core/saved.js";
 import { ScalePage } from "./scale.jsx";
 import { ChordPage } from "./chord.jsx";
 import { IdentifyPage } from "./atlasidentify.jsx";
@@ -24,6 +28,15 @@ import { CH_FILTER_DEFAULT } from "./atlaschords.jsx";
 const SCREEN = screenView(STANDARD);
 // A bare address (no link state), read before the app writes its state to the URL.
 const BARE = !location.search;
+
+// Saved views (v0.54): a view's link in the form the app writes it, "" when nothing in it is read. The starter views (TC
+// 29 Nov): the four Help Examples from the default view, with this screen's first-run Frets.
+const canon = (q) => stateToQuery(queryToState(q));
+const starters = () => {
+  const base = queryToState("");
+  base.top.range = SCREEN.range;
+  return EXAMPLES.map(([k, name]) => ({ id: newId(), name, note: "", q: canon(stateToQuery(exampleState(base, k))), date: today() }));
+};
 
 // The four tabs (Build A, E9 model, TC 25 Nov): one neck per working page with a list under it; Modes is the chart.
 const TABS = [["scale", "Scale"], ["chord", "Chord"], ["identify", "Identify"], ["modes", "Modes"]];
@@ -46,7 +59,9 @@ function FretboardTrainer() {
   const [neckSize, setNeckSizeRaw] = useState(() => storedNeckSize() || SCREEN.size);
   const setNeckSize = (v) => { saveNeckSize(v); setNeckSizeRaw(v); };
   const range = rangeOf(tuning, rangeKey);
-  const [help, setHelp] = useState(false);
+  // Help or Saved (v0.54), shown in place of the tab; null: the tab.
+  const [pane, setPane] = useState(null);
+  const help = pane === "help";
   // Phone on its side (v0.52, HANDOFF §4 item 7 a): the head and bar take most of a screen under 500 px tall, so a bare address
   // scrolls the neck's block (summary line and neck) to the top once. A link, and every later visit to the tab, stay put.
   useEffect(() => {
@@ -82,12 +97,18 @@ function FretboardTrainer() {
     if (url === location.pathname + location.search + location.hash && !push) return;
     try { history[push ? "pushState" : "replaceState"](null, "", url); } catch (e) { /* a sandboxed frame: the URL stays */ }
   }, [page, cshow, labelMode, isolate, ghost, dotColour, more, rangeKey, cfg, ch, md, at]);
+  // The whole state at once, as a link reads it (Back and Forward, an Example, a saved view). The pane closes.
+  const viewOf = (st) => st.top.page + (st.top.page === "chord" ? ":" + st.top.cshow : "");
+  const applyState = (st) => {
+    setPage(st.top.page); setCshow(st.top.cshow); setLabelMode(st.top.labelMode); setIsolate(st.top.isolate); setGhost(st.top.ghost); setDotColour(st.top.dotColour); setMore(st.top.more); setRange(st.top.range);
+    setCfgRaw(st.cfg); setCh(st.ch); setMd(st.md); setAt(st.at); setPane(null);
+  };
+  const liveState = () => ({ top: { page, cshow, labelMode, isolate, ghost, dotColour, more, range: rangeKey }, cfg, ch, md, at });
   useEffect(() => {
     const onPop = () => {
       const st = queryToState(location.search);
-      lastView.current = st.top.page + (st.top.page === "chord" ? ":" + st.top.cshow : "");
-      setPage(st.top.page); setCshow(st.top.cshow); setLabelMode(st.top.labelMode); setIsolate(st.top.isolate); setGhost(st.top.ghost); setDotColour(st.top.dotColour); setMore(st.top.more); setRange(st.top.range);
-      setCfgRaw(st.cfg); setCh(st.ch); setMd(st.md); setAt(st.at); setHelp(false);
+      lastView.current = viewOf(st);
+      applyState(st);
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
@@ -123,25 +144,10 @@ function FretboardTrainer() {
     if ((p.pos !== undefined && p.pos !== null) || ["keyRoot", "keyMode", "scope", "mode"].some((k) => p[k] !== undefined && p[k] !== cfg[k])) dropPath();
     setCfg((c) => ({ ...c, ...p, ...(p.keyRoot !== undefined && p.keyRoot !== c.keyRoot && p.keySpell === undefined ? { keySpell: null } : {}) }));
   };
-  const go = (pg, cv) => { setHelp(false); setPage(pg); if (cv) setCshow(cv); };
+  const go = (pg, cv) => { setPane(null); setPage(pg); if (cv) setCshow(cv); };
 
-  // Examples (Help): trainer state only, Strings included; Labels, View and Other notes stay (UX-15, decision 13 = a).
-  const applyPreset = (p) => {
-    dropPath();
-    if (p === "interlock") {
-      setCfg((c) => ({ ...c, scope: "pentatonic", pos: "all", strGroup: null, focus: [] }));
-      setIsolate(false); go("scale");
-    } else if (p === "chordtones") {
-      setCfg((c) => ({ ...c, scope: "scale", pos: null, strGroup: null, focus: [] }));
-      setIsolate(true); go("scale");
-    } else if (p === "dom7") {
-      setCfg((c) => ({ ...c, arpMode: "quality", arp: "dom7", tonality: "major", keyMode: "major", root: c.keyRoot, pos: null, strGroup: null, focus: [10] }));
-      setIsolate(false); go("chord", "all");
-    } else if (p === "walk") {
-      setCfg((c) => ({ ...c, arpMode: "diatonic", diaLabel: "key", arp: "triad", tonality: c.keyMode, root: c.keyRoot, pos: null, strGroup: null, focus: [] }));
-      setIsolate(false); go("chord", "all");
-    }
-  };
+  // Examples (Help): trainer state only, Strings included; Labels, View and Other notes stay (examples.js).
+  const applyPreset = (p) => applyState(exampleState(liveState(), p));
   // A Modes row link lands on the Scale tab in the state that Key (the mode root), then Scale, then Mode would give there
   // (Round 6). Filters, Labels and Other notes stay, as they do for those choices.
   const showMode = (r, mk, letter) => {
@@ -172,29 +178,52 @@ function FretboardTrainer() {
     go("chord", "voicing");
   };
 
+  // Saved views (v0.54). The view on screen, in link form, is what ☆ saves and what ★ marks.
+  const sv = useSavedViews({ canon, starters });
+  const cur = canon(stateToQuery(liveState()));
+  const [focusId, setFocusId] = useState(null);
+  const showSaved = (id) => { setFocusId(id); setPane("saved"); window.scrollTo(0, 0); };
+  const saved = { cur, idOf: sv.idOf, save: (name) => { if (!sv.save(cur, name)) showSaved(null); }, show: showSaved };
+  // A saved view opens as a link does, with a history step, so Back returns to the view before it.
+  const openSaved = (q) => {
+    const st = queryToState(q);
+    const url = location.pathname + stateToQuery(st) + location.hash;
+    if (url !== location.pathname + location.search + location.hash) try { history.pushState(null, "", url); } catch (e) { /* a sandboxed frame */ }
+    lastView.current = viewOf(st);
+    applyState(st);
+    window.scrollTo(0, 0);
+  };
+
   return (
+    <SavedCtx.Provider value={saved}>
     <div className="w-full" style={{ background: THEME.bg, color: THEME.text }}>
       <div className="p-4">
-      {/* The head (Build A, streamline items 2 and 10, mock-up call 7): title, the four tabs, Theme (with Hand, v0.52), Copy link
-          and Help. Tuning and Clear are out. On a phone: title, Theme, Copy link and Help on one row, the tabs on the next. */}
+      {/* The head (Build A, streamline items 2 and 10, mock-up call 7): title, Theme (with Hand, v0.52), Saved (v0.54), Copy link
+          and Help; the tabs under it. Tuning and Clear are out. Under 460 px the title reads Fretboard (the installed app's short
+          name; screen readers still hear Fretboard Trainer), so Saved fits on the phone head's one row (v0.54). */}
       <header className="head">
-        <h1 className="text-xl font-bold text-body" style={{ margin: 0, whiteSpace: "nowrap" }}>Fretboard Trainer</h1>
+        <h1 className="text-xl font-bold text-body" style={{ margin: 0, whiteSpace: "nowrap" }}>Fretboard<span className="ttl2"> Trainer</span></h1>
         <div className="hbtns">
           <ThemeMenu theme={theme} setTheme={setTheme} hand={hand} setHand={setHand} phone={phone} />
+          <Btn onClick={() => (pane === "saved" ? setPane(null) : showSaved(null))} aria-pressed={pane === "saved"} className="btn text-sm transition-colors" data-savedbtn>Saved</Btn>
           <Btn onClick={copyLink} aria-live="polite" className="btn copyl text-sm transition-colors">{copied || "Copy link"}</Btn>
-          <Btn onClick={() => setHelp((h) => !h)} aria-pressed={help} className="btn text-sm transition-colors">Help</Btn>
+          <Btn onClick={() => setPane((p) => (p === "help" ? null : "help"))} aria-pressed={help} className="btn text-sm transition-colors">Help</Btn>
         </div>
       </header>
       {/* The tabs (v0.50, TC 29 Nov): a tab bar of their own under the head, so they read as places, not as settings. */}
-      <nav aria-label="Tabs"><Tabs label="Tabs" items={TABS} value={help ? null : page} onChange={(k) => go(k)} /></nav>
+      <nav aria-label="Tabs"><Tabs label="Tabs" items={TABS} value={pane ? null : page} onChange={(k) => go(k)} /></nav>
 
+      {/* Saving from a neck is announced here; the Saved page has its own status line. */}
+      <p className="sr-only" aria-live="polite">{pane !== "saved" && sv.status ? sv.status.text : ""}</p>
       {help ? <Help onExample={applyPreset} />
+        : pane === "saved" ? <SavedPage sv={sv} cur={cur} focusId={focusId} onOpen={openSaved} />
         : page === "scale" ? <ScalePage tuning={tuning} cfg={cfg} update={up} globals={globals} at={at} setAt={setAt} />
         : page === "chord" ? <ChordPage tuning={tuning} cfg={cfg} update={up} globals={globals} cshow={cshow} setCshow={setCshow} ch={ch} setCh={setCh} at={at} setAt={setAt} onAll={openChord} />
         : page === "identify" ? <IdentifyPage tuning={tuning} at={at} setAt={setAt} labelMode={lm} setLabelMode={setLabelMode} onOpen={openChord} toVoicings={toVoicings} range={range} hand={hand} />
         : <ModesPage md={md} setMd={setMd} onNeck={showMode} />}
       </div>
     </div>
+    </SavedCtx.Provider>
   );
 }
 

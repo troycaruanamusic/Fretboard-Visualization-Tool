@@ -1,8 +1,8 @@
-# Fretboard Trainer · device checklist (v0.53)
+# Fretboard Trainer · device checklist (v0.54)
 
 BACKLOG §1 item 1. Expected values come from headless Chrome at the sizes named (29 Nov 2026), not from real devices or WebKit. Mark each line ✓ / ✗ with a note; a ✗ goes into the next round.
 
-Before each device: open the Deploy Preview of the PR in a private tab (no stored Theme, Hand or Neck size), with a bare address (no `?…`). The install and offline items (v0.53) need a normal tab, not a private one: run them last on each device, then remove the installed preview (it is a separate app from the live site).
+Before each device: open the Deploy Preview of the PR in a private tab (no stored Theme, Hand, Neck size or saved views), with a bare address (no `?…`). The install and offline items (v0.53) and the Saved-view items that close the tab (v0.54) need a normal tab, not a private one: run them last on each device, then remove the installed preview (it is a separate app from the live site).
 
 ## iPhone (Safari)
 1. First run, upright: Frets = 7-fret window 0–6, Neck size = S, address gains `?range=w7-0`; no sideways scroll on the neck.
@@ -25,24 +25,34 @@ Before each device: open the Deploy Preview of the PR in a private tab (no store
 17. Offline link: in Airplane Mode, open a copied link (Notes or Messages, tap it): Safari opens it and shows the linked view, as the page is cached for that address too. (Links open in Safari, not in the installed app; iOS has no link capture for Home Screen apps.)
 18. Copy link inside the installed app: the share sheet opens; the link is the site address with `?…`, not an app-only address.
 
+19. v0.54, Saved: the head reads Fretboard (not Fretboard Trainer) on a phone under 460 px wide, with Theme, Saved, Copy link and Help on one row from 390 px (a 375 px phone wraps to two rows, as in v0.53). Saved opens the list in place of the tab (no tab underlined): four starter views, the Help Examples, in Help's order, each with its place (Scale; Chord · All positions) and today's date.
+20. ☆ (an outline star, no word on a phone) sits: Scale, at the right of ▲ ▼ and Whole neck under the neck; Chord → Voicing, after All positions under the neck; All positions and In key, at the right end of the summary line above the neck; Identify, beside Undo and Clear shape once a shape is placed. Tap it on each: it turns solid (★), and the view appears at the top of Saved, named from the line (e.g. "C major pentatonic · Position 2 A").
+21. ★ on a view already saved opens Saved with that row outlined. A tap on a row opens the view on its tab, with the same key, filters, run, voicing or shape; Back returns to the view before it.
+22. Rename: the keyboard opens on Name; the page does not zoom (16 px fields). Type a name and a note, Return saves; Cancel leaves it as it was. The note shows under the row.
+23. ▲ ▼ move a row (the top ▲ and bottom ▼ are dimmed); Delete removes it and shows Undo, which puts it back in its place. Close the tab, reopen the Deploy Preview: the list, its order, names and notes are kept. In a private tab, the list is gone once the tab is closed (expected; Help says so).
+24. Export: the share sheet offers the file `fretboard-trainer-saved-views-<date>.json`; Save to Files works, and the status reads "Exported n views to …". Import on a second device (Files picker): "Added n views · m already in the list"; the starter views are not doubled; importing the same file again adds nothing. A photo or other file: "Nothing imported: the file is not a Fretboard Trainer saved-views file."
+25. Installed app (with item 15): the app's Saved starts from the four starter views, not Safari's list. Export in Safari, Import in the app: the views arrive; nothing is replaced.
+26. Left-handed and each theme: ☆ / ★ and the Saved list read clearly (the star is greyscale, never gold); with Left-handed only the necks mirror, not the list.
+
 ## iPad (Safari)
 1. First run, portrait (about 820 px wide): Frets = 0–15, Neck size = S, no sideways scroll.
 2. First run, landscape (about 1,180 px): Frets = Full neck, Neck size = M, no sideways scroll.
 3. Rotate without reloading: nothing jumps or overflows; reload in the new orientation and note the size chosen.
 4. Split View / Slide Over at a third of the screen: the app behaves as an upright phone (7-fret window at S on a bare address).
-5. Steps 7–18 of the iPhone list.
+5. Steps 7–26 of the iPhone list (on iPad the head shows Fretboard Trainer in full).
 6. With a keyboard or trackpad, if one is to hand: Tab reaches the tab bar, bar controls and list rows in order.
 
 ## Android phone (Chrome)
 1. First run, upright (360–412 px wide): 7-fret window 0–6 at S; no sideways scroll at XS, S or M; L scrolls a little at 360 px.
-2. At 360 px the head wraps (title on one row, buttons on the next); note whether that reads well.
+2. At 360 px the head wraps (title, Fretboard, on one row, buttons on the next); at 412 px it is one row. Note whether that reads well.
 3. Landscape reload: Full neck at XS where the phone is about 844 px wide or more; 0–15 at XS on narrower ones (about 800 px).
 4. Copy link opens Android's share sheet.
 5. The system Back button: goes back through tab changes, not out of the app on the first press after a tab change.
-6. Steps 3, 4, 8–13 of the iPhone list.
+6. Steps 3, 4, 8–13 and 19–24 of the iPhone list. Export: Chrome offers the share sheet with the file, or saves it to Downloads.
 7. Install (normal Chrome tab): Chrome offers Install app (a bar or the ⋮ menu → Install app / Add to Home screen). The icon on the home screen and in the app drawer is the placeholder, cropped to the phone's icon shape with nothing important cut off. It opens in its own window, the status bar in the theme's background colour (Light: pale blue-grey, Dark: navy).
 8. Offline: open the installed app once online, then Airplane Mode, close it from Recents and reopen: it opens and every tab works. Also a Chrome tab with the Deploy Preview address.
 9. With the app installed, tap a copied link to the site: note whether it opens in the app or in Chrome (either is fine; Chrome decides).
+10. Saved views in the installed app and in a Chrome tab of the same address: note whether they show the same list (Android usually shares Chrome's storage; iOS does not).
 
 ## Projector (laptop on HDMI, as in a lesson)
 1. Mirror the laptop at the projector's resolution (often 1,024 × 768 or 1,280 × 800) with a bare address in a private window: at 1,024 wide expect Full neck at S, at 1,280 Full neck at M; no sideways scroll.
@@ -53,6 +63,7 @@ Before each device: open the Deploy Preview of the PR in a private tab (no store
 6. Install on the laptop (Chrome or Edge): the install icon at the right of the address bar, or ⋮ → Cast, save and share → Install page as app. It opens in its own window with the icon in the dock or taskbar; the window's title bar follows the theme.
 7. Offline, as in a room with no Wi-Fi: open the app once, turn Wi-Fi off, quit the browser and the app, reopen the installed app: it opens and every tab works.
 8. After a new Deploy Preview build of the same PR: open the app once (it downloads the new version in the background), close and reopen: Help's last line shows the new version.
+9. Saved views with keyboard and mouse (v0.54): Tab reaches ☆; Enter saves. On Saved, Tab goes row, ▲, ▼, Rename, Delete; after ▲ or ▼ focus stays on the moved row's button, so it can be pressed again. Escape cancels a rename. Export downloads the file; Import opens the file dialog. From the back of the room: the ★ under a saved view is clear at each theme.
 
 ## Record
 Device, OS and browser version, pass / fail per line, screenshots of any ✗. Add the results to HANDOFF §1 (one line) and the details to the next round's record.

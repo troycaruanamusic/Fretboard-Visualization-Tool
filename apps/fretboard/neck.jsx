@@ -13,6 +13,7 @@ import { NEUTRAL_CT, NEUTRAL_OTHER, POS_COLOR, POS_TINT, HATCH, POS_MAJOR, POS_M
 import { TILE, ROOT } from "../../core/marker.js";
 import { isMirrored } from "../../core/hand.js";
 import { keyPatch } from "./state.js";
+import { SaveStar } from "./savestar.jsx";
 
 // The Key menu's 12 roots, each spelled as the neck would spell that root in the layer shown, so G♭ in Lydian (Round 9).
 export const keyOptions = (cfg) => { const li = neckLetter(cfg); return NOTES_SHARP.map((n, i) => [i, accs(spellAt(cfg.keyRoot === i ? li : autoLetter(i, cfg), i))]); };
@@ -239,10 +240,12 @@ export function rulerCells(tuning, ruler, lo, hi, on) {
 // Labels) and the neck. Build B (Scale tab): path, a chosen path on the neck ({ set of s * 100 + fret, wins, lo, hi, chip });
 // stepCell, the note ‹ › stands on (ringed); onClearPath, its chip's ✕; foot, the panel under the neck, inside the board's
 // block so it stays with the neck on a phone.
+// star (v0.54): where ☆ goes: "foot" (the panel under the neck, given saveName) or "summary" (the end of the summary row, on a
+// view with nothing under its neck). The new view's name is the summary line and its chips.
 // labelOpts: the Labels control's options (the Chord tab names Degrees Intervals).
 // lowCopies (v0.49, Scale tab, Octave up: Hidden): a Position, All and the ruler show each window's lowest copy inside the
 // fret range (and the part copy at the nut below it), not the copy 12 frets up. The whole neck with no position is unchanged.
-export function Board({ tuning, cfg, update, globals, lead = null, boardRef = null, children = null, posInBar = true, path = null, stepCell = null, onClearPath = null, foot = null, labelOpts, lowCopies = false }) {
+export function Board({ tuning, cfg, update, globals, lead = null, boardRef = null, children = null, posInBar = true, path = null, stepCell = null, onClearPath = null, foot = null, labelOpts, lowCopies = false, star = null }) {
   const { scope, arp, pos, focus, keyRoot, keyMode, arpMode, diaLabel, strGroup, mode } = cfg;
   const { labelMode, isolate, ghost, dotColour, more, setLabelMode, setIsolate, setGhost, setDotColour, setMore, range, neckSize } = globals;
   // Frets and Neck size (Build C): the neck draws frets lo to hi at the chosen size.
@@ -451,6 +454,7 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
     anyFocus && [`Focus ${activeFocus.slice().sort((a,b) => degrees.indexOf(a) - degrees.indexOf(b)).map((iv) => degLabel((root + iv) % 12, iv)).join(" ")}`, () => update({ focus: [] })],
   ].filter(Boolean);
   const clearAll = () => { update({ pos: null, strGroup: null, focus: [] }); setIsolate(false); if (path && onClearPath) onClearPath(); };
+  const saveName = [summary, ...chips.map(([t]) => t)].join(" · ");
   const drop = <span aria-hidden="true" className="text-muted" style={{ marginLeft: 6, display: "inline-block", transform: more ? "rotate(180deg)" : "none" }}>▾</span>;
 
   return (
@@ -527,6 +531,7 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
           <span data-summary className="text-sm font-semibold text-body">{summary}</span>
           {chips.map(([t, clear]) => <Chip key={t} text={t} onClear={clear} />)}
           {chips.length > 0 && <ClearAll onClick={clearAll} />}
+          {star === "summary" && <span className="sumstar"><SaveStar name={saveName} /></span>}
         </div>
         <div ref={scrollRef} className="neck overflow-x-auto pb-2 rounded-xl" style={{ background: THEME.panel2 }}>
           <div className="grid p-3" style={{ gridTemplateColumns: COLS, width: "100%", minWidth: "min-content" }}>
@@ -541,7 +546,7 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
             {rulerCells(tuning, ruler, lo, hi, (sp) => interlock || (activePos !== null && sp.p.num === activePos.num) || (path !== null && path.wins.includes(sp.p.num)))}
           </div>
         </div>
-        {foot}
+        {star === "foot" && foot ? React.cloneElement(foot, { saveName }) : foot}
       </div>
       {/* The list under the neck (the scale cards on the Scale tab); inside the board's block so the sticky board stays over it. */}
       {children}

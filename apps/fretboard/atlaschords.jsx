@@ -12,6 +12,7 @@ import { TILE, ROOT } from "../../core/marker.js";
 import { chordQ } from "./url.js";
 import { FretsGrp, SizeGrp, rulerSpans, rulerCells } from "./neck.jsx";
 import { CH_TYPES, CH_TYPE_KEYS, INV_LABEL, chAvail, chIvs, chName, chTon, chordCards, strLabel, openRows } from "./chordshapes.js";
+import { SaveStar } from "./savestar.jsx";
 
 // The list's filters and their defaults, so Clear all and Identify's link agree. Type: All or one voicing type.
 export const CH_FILTER_DEFAULT = { ctype: "all", cinv: null, cset: null };
@@ -192,6 +193,7 @@ function VoicingPanel({ card, rows, onPick, onAll }) {
           <Btn onClick={() => go(-1)} aria-label="Previous voicing" disabled={!rows.length}>▲</Btn>
           <Btn onClick={() => go(1)} aria-label="Next voicing" disabled={!rows.length}>▼</Btn>
           <Btn data-open={card.id} onClick={() => onAll(card)}>All positions</Btn>
+          <SaveStar name={[card.nameTxt + (card.no5 ? " no 5th" : ""), card.typeName, `strings ${card.strTxt}`].filter(Boolean).join(" · ")} />
         </div>
       </div>
       <div className="vtones" role="list" aria-label="Chord tones">
