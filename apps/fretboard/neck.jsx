@@ -1,6 +1,6 @@
 // Fretboard Trainer · the board: gap fill, nut substitutes, the neck with its summary row, and the bar's filter groups. The
 // Scale tab draws it with the scale layers, the Chord tab's All positions with the chord (Build A).
-import { useMemo, useEffect } from "../../core/react.js";
+import React, { useMemo, useEffect } from "../../core/react.js";
 import { THEME } from "../../core/theme.js";
 import { toggle } from "../../core/util.js";
 import { NOTES_SHARP, NOTES_FLAT, LETTERS } from "../../core/notes.js";

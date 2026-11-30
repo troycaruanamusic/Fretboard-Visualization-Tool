@@ -1,8 +1,8 @@
-# Fretboard Trainer · device checklist (v0.52)
+# Fretboard Trainer · device checklist (v0.53)
 
 BACKLOG §1 item 1. Expected values come from headless Chrome at the sizes named (29 Nov 2026), not from real devices or WebKit. Mark each line ✓ / ✗ with a note; a ✗ goes into the next round.
 
-Before each device: open the Deploy Preview of the PR in a private tab (no stored Theme, Hand or Neck size), with a bare address (no `?…`).
+Before each device: open the Deploy Preview of the PR in a private tab (no stored Theme, Hand or Neck size), with a bare address (no `?…`). The install and offline items (v0.53) need a normal tab, not a private one: run them last on each device, then remove the installed preview (it is a separate app from the live site).
 
 ## iPhone (Safari)
 1. First run, upright: Frets = 7-fret window 0–6, Neck size = S, address gains `?range=w7-0`; no sideways scroll on the neck.
@@ -18,12 +18,19 @@ Before each device: open the Deploy Preview of the PR in a private tab (no store
 11. Left-handed (v0.52), from the Theme menu → Hand: every neck mirrors (nut and string names on the right, fret 0 at the right edge, numbers rising to the left) on Scale, Chord (Voicing, All positions, In key), Identify and the list cards; labels read normally (♭3, E♭, 1 C, vii°); Safari keeps it after closing the tab; Right-handed puts it back.
 12. Left-handed, 7-fret window: ‹ moves the window up the neck (new frets appear on the left), › down; a Full neck with a Position chosen scrolls to that position; Identify's string buttons stay at the right edge while the board scrolls.
 
+13. v0.53, look: the views look as in v0.52 (headless Chrome: 49 screenshots pixel-identical). The page draws in well under a second on Wi-Fi (no Babel step any more); note anything slow.
+14. Install (normal Safari tab): Share → Add to Home Screen. The suggested name is "Fretboard"; the icon is the placeholder fretboard (dark, five coloured squares). Open it from the Home Screen: no Safari bars, the status bar sits above the head (nothing hidden under the clock or notch).
+15. Installed app: Theme, Hand and Neck size start from the defaults (iOS keeps an installed app's storage apart from Safari's; expected, to confirm). Pick a theme and close and reopen: it is kept.
+16. Offline: open the app once online, then turn on Airplane Mode, close it fully (swipe it away) and reopen: it opens and every tab works. Repeat in a Safari tab with the Deploy Preview address: it opens too.
+17. Offline link: in Airplane Mode, open a copied link (Notes or Messages, tap it): Safari opens it and shows the linked view, as the page is cached for that address too. (Links open in Safari, not in the installed app; iOS has no link capture for Home Screen apps.)
+18. Copy link inside the installed app: the share sheet opens; the link is the site address with `?…`, not an app-only address.
+
 ## iPad (Safari)
 1. First run, portrait (about 820 px wide): Frets = 0–15, Neck size = S, no sideways scroll.
 2. First run, landscape (about 1,180 px): Frets = Full neck, Neck size = M, no sideways scroll.
 3. Rotate without reloading: nothing jumps or overflows; reload in the new orientation and note the size chosen.
 4. Split View / Slide Over at a third of the screen: the app behaves as an upright phone (7-fret window at S on a bare address).
-5. Steps 7–12 of the iPhone list.
+5. Steps 7–18 of the iPhone list.
 6. With a keyboard or trackpad, if one is to hand: Tab reaches the tab bar, bar controls and list rows in order.
 
 ## Android phone (Chrome)
@@ -32,7 +39,10 @@ Before each device: open the Deploy Preview of the PR in a private tab (no store
 3. Landscape reload: Full neck at XS where the phone is about 844 px wide or more; 0–15 at XS on narrower ones (about 800 px).
 4. Copy link opens Android's share sheet.
 5. The system Back button: goes back through tab changes, not out of the app on the first press after a tab change.
-6. Steps 3, 4, 8–12 of the iPhone list.
+6. Steps 3, 4, 8–13 of the iPhone list.
+7. Install (normal Chrome tab): Chrome offers Install app (a bar or the ⋮ menu → Install app / Add to Home screen). The icon on the home screen and in the app drawer is the placeholder, cropped to the phone's icon shape with nothing important cut off. It opens in its own window, the status bar in the theme's background colour (Light: pale blue-grey, Dark: navy).
+8. Offline: open the installed app once online, then Airplane Mode, close it from Recents and reopen: it opens and every tab works. Also a Chrome tab with the Deploy Preview address.
+9. With the app installed, tap a copied link to the site: note whether it opens in the app or in Chrome (either is fine; Chrome decides).
 
 ## Projector (laptop on HDMI, as in a lesson)
 1. Mirror the laptop at the projector's resolution (often 1,024 × 768 or 1,280 × 800) with a bare address in a private window: at 1,024 wide expect Full neck at S, at 1,280 Full neck at M; no sideways scroll.
@@ -40,6 +50,9 @@ Before each device: open the Deploy Preview of the PR in a private tab (no store
 3. Neck size L at 1,280: the neck scrolls sideways (Full neck needs about 1,270 px at L); pick 0–15 or a window for L.
 4. Browser zoom at 125 % and 150 % (Ctrl/Cmd +): the neck re-fits or scrolls; nothing overlaps.
 5. Full-screen (F11 or the browser's full screen): the neck fits with no sideways scroll.
+6. Install on the laptop (Chrome or Edge): the install icon at the right of the address bar, or ⋮ → Cast, save and share → Install page as app. It opens in its own window with the icon in the dock or taskbar; the window's title bar follows the theme.
+7. Offline, as in a room with no Wi-Fi: open the app once, turn Wi-Fi off, quit the browser and the app, reopen the installed app: it opens and every tab works.
+8. After a new Deploy Preview build of the same PR: open the app once (it downloads the new version in the background), close and reopen: Help's last line shows the new version.
 
 ## Record
 Device, OS and browser version, pass / fail per line, screenshots of any ✗. Add the results to HANDOFF §1 (one line) and the details to the next round's record.

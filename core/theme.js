@@ -15,6 +15,9 @@ export function storedTheme() {
 export function applyTheme(t, save = true) {
   const name = known(t) ? t : THEME_DEFAULT;
   document.documentElement.dataset.theme = name;
+  // The browser bar and an installed app's title bar take the theme's background (v0.53).
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = window.getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || meta.content;
   if (save) try { window.localStorage.setItem(KEY, name); } catch (e) {}
   return name;
 }
