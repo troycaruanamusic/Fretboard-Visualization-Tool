@@ -2,6 +2,9 @@
 
 One entry per round, newest first. Rounds before this file was created (v0.21 to v0.50) are recorded in the claude.ai Project "Guitar Fretboard Trainer App" (`claude/fretboard-trainer-*.md`) and in the pull requests.
 
+## Docs · Overlay (Over) mock-up (2026-12-02) — branch `overlay-mockup-2026-12-02`, on `layout-v057-2026-11-30`
+No app code changed; the version stays v0.57. Record `docs/reviews/Overlay_Mockup_2026-12-02.md`, harness patch, capture script and measures in `docs/reviews/overlay_2026-12-02/`; canvas https://claude.ai/artifact/4XNUewAPLmnwD2m7K3VPSB. HANDOFF §4 gains items 45–76; BACKLOG §4 logs arpeggios and fingering.
+
 ## v0.57 · Layout round on TC's 30 Nov feedback (2026-11-30) — PR #39, branch `layout-v057-2026-11-30`, on `main` 4632423 (#38 merged)
 Spelling in this entry and in new docs is American from here on (TC 30 Nov); older entries are left as written.
 - **Feedback address** (HANDOFF §4 item 25): `FEEDBACK` = troycaruanamusic@gmail.com in `apps/fretboard/about.js`, mail only. Help now shows Feedback, its jump link and the Privacy sentence about it; the build no longer warns.

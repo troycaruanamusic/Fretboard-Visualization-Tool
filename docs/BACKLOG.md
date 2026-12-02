@@ -35,6 +35,8 @@ Planned and proposed work, in order. Source for §1–§3: `docs/reviews/Competi
 - More themes beyond the four, if wanted.
 - Color-safe check by a red-green color-blind player (hands-on test, review §7); the figures are a simulation only.
 - Upside-down left-handed view (strings flipped top to bottom), only if a player asks (HANDOFF §4 item 38).
+- **Arpeggios** (TC 2 Dec, HANDOFF §4 items 70–71): Scale-menu entries under an Arpeggios heading, played as a line through every chord tone in the CAGED window (more than the voicing: C in the C shape adds G on string 1 fret 3; the A shape needs C♯ on string 5 fret 4). First set: major, minor, diminished and augmented triads; 7, maj7, m7, m7♭5, dim7. Major-type qualities use the major windows, minor-type the minor; dim, aug and dim7 windows to check. Risk (layer check 1): whether Chord → All positions already lights every chord tone per window; checked in the Harmony concept round. Round after the overlay build, with the scale list review (item 72: Scale menu, runs list or both; options: grouped headings, a short default list with More scales, fewer default rows). Lessons: Learn units 4–6. Source: Project doc `claude/fretboard-trainer-arpeggios-decisions-2026-12-02.md`.
+- **Fingering** (parked, TC 2 Dec): to specify later for chords, scales and runs: economy of motion, efficient fingering, barre chords. No round planned.
 
 ## 5. Out of scope (recorded)
 - Other tunings (25 and 29 Nov). The review found demand in 5 apps (U4); the decision stands; flagged in review §4.3.

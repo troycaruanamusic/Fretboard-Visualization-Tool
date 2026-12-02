@@ -7,10 +7,11 @@ State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; 
 - v0.57 · Layout round on TC's 30 Nov feedback: PR #39 into `main`, branch `layout-v057-2026-11-30`. Settings menu (gear: Theme, Hand, Neck size XS–XL, CAGED colors Standard · Color-safe); Filter (Strings · Highlight · Other notes); Dot color in the bar; sticky neck at every width (60 % rule); one sentence per view; ★ un-saves with Undo; American spelling; feedback address set; left-handed researched (no rendering change). Record: `docs/CHANGELOG.md` v0.57.
 - Device pass: not run (TC, 30 Nov). None of v0.51–v0.57 has been on a real device or WebKit. The checklist covers v0.51–v0.57; run it on this PR's Deploy Preview.
 - Production publishes from the `production` branch; PRs into `main` get Deploy Previews.
+- 2 Dec 2026, docs only: overlay (Over) mock-up, branch `overlay-mockup-2026-12-02` on `layout-v057-2026-11-30`. Record `docs/reviews/Overlay_Mockup_2026-12-02.md`; canvas https://claude.ai/artifact/4XNUewAPLmnwD2m7K3VPSB. Concept, curriculum, Harmony lab and arpeggio rounds of 2 Dec: Project docs `claude/fretboard-trainer-{overlay-concept,curriculum-concept,layer-rule-harmony,harmony-workbook-check,arpeggios-decisions}-2026-12-02.md`. Decisions 45–76 in §4.
 
 ## 2. Where things are
 - App: `apps/fretboard/`, shared core `core/`, build `build.mjs` (README has the file map).
-- Reviews: `docs/reviews/`. Color-safe (color-vision) CAGED mock-up: `docs/reviews/CVD_CAGED_Mockup_2026-11-29.md` (scripts and figures in `docs/reviews/cvd_caged_2026-11-29/`; shipped figures `figures_shipped.txt`, build screenshots `capture_build.py`). Competitor and user-voice review: `docs/reviews/Competitor_User_Voice_2026-11-29.md`; its coded rows `docs/reviews/competitor_2026-11-29/coded_comments.csv` and the Sheet https://claude.ai/artifact/HYAh5TV2jao7GUvBRzngqJ
+- Reviews: `docs/reviews/`. Overlay mock-up: `docs/reviews/Overlay_Mockup_2026-12-02.md` (harness patch, capture script and measures in `docs/reviews/overlay_2026-12-02/`). Color-safe (color-vision) CAGED mock-up: `docs/reviews/CVD_CAGED_Mockup_2026-11-29.md` (scripts and figures in `docs/reviews/cvd_caged_2026-11-29/`; shipped figures `figures_shipped.txt`, build screenshots `capture_build.py`). Competitor and user-voice review: `docs/reviews/Competitor_User_Voice_2026-11-29.md`; its coded rows `docs/reviews/competitor_2026-11-29/coded_comments.csv` and the Sheet https://claude.ai/artifact/HYAh5TV2jao7GUvBRzngqJ
 - Changes by round: `docs/CHANGELOG.md`. Planned work: `docs/BACKLOG.md`. Device pass: `docs/DEVICE_CHECKLIST.md`.
 
 ## 3. Scope and standing decisions (TC)
@@ -40,7 +41,7 @@ State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; 
   - Reddit pass: not run.
 - Earlier decisions: the Project's round records.
 
-## 4. Decisions needed (cumulative; answered items are removed)
+## 4. Decisions needed (cumulative; answered items are removed, except 45–76, kept with their status at TC's request, 2 Dec)
 Answered 30 Nov and built in v0.57: 5 (a, Claude runs the screenshot check: next round), 10 (research; see below), 17 (b), 25 (address), 29–37. Superseded by the Settings menu: 11, 22–24.
 
 1. Round G calls 1–5, Round F calls 1–5, Round E calls 1–4 (Claude's calls in those round records): confirm, or name the ones to change.
@@ -63,5 +64,44 @@ Answered 30 Nov and built in v0.57: 5 (a, Claude runs the screenshot check: next
 41. Settings panel (v0.57, Claude's call): a) stays open while settings change, so each change shows behind it (built) · b) closes on each pick, as the Theme menu did. Recommended: a.
 42. ★ Undo (v0.57, Claude's call): a) a line at the foot of the window for 8 s (built) · b) no Undo line; the view can be saved again with ☆. Recommended: a.
 
+### Overlay, curriculum, Harmony lab, arpeggios (2 Dec; 43–44 not used)
+Settled = TC answered; Open = needs TC; Parked = TC will decide later. Detail: the Project docs named in §1.
+
+45. Overlay model: the scale plus one reference set (a root and a chord or scale); every note is both · scale only · Over only · neither; Labels from: Scale root · Over root; no hand-picked sets. **Settled** (accepted).
+46. Overlay placement: b) Over in the Scale tab's first row (drawn) · a) Filter → Highlight · c) its own tab. **Open**: confirm b after the mock-up (recommended b).
+47. Overlay display: membership view (drawn; recommended) · CAGED fills kept with a ring (drawn beside it; its ring is the ‹ › step ring). **Open**: confirm.
+48. Overlay scope defaults: Over follows Frets, Position and the chosen run; the relation line; Scale tab only (no Chord tab, no Modes for now); in links and Saved views, old `notes=ct` links open as Over: Scale's chord; picker = root + any Chord-tab quality or Scale-tab scale, quick picks the key's I–vii. **Open**: confirm (recommended as drawn).
+49. Curriculum as a layer in this app. **Settled**.
+50. Learn · Explore, with tap checks inside Learn. **Settled**.
+51. First open lands on Learn. **Settled**.
+52. Link pilot now; Learn build after the overlay. **Settled**.
+53. Unit order as listed; cycle of 5ths taught on the neck with a small graphic. **Settled**.
+54. Authoring: TC bullets, Claude drafts, TC edits. **Settled**.
+55. Audience: beginner and intermediate guitarists who can tune and know a handful of chords; a beginner entry point, not tailored to beginners. **Settled**.
+56. Explorer layout waits for the watch-first session with the student. **Settled**.
+57. The student's feedback was general. **Settled**.
+58. Harmony inside this app, as a Harmony lab. **Settled**.
+59. Harmony replaces the Modes tab and the In key ladder moves in; Explore = Scale · Chord · Chord finder · Harmony. **Settled**.
+60. Harmony Trainer material: the workbook (`Guitar Workbook - Scale References.xlsx`) is all there is (see 69); 3rds, 6ths and 10ths checked as one family, with 4ths as a second (quartal) branch. **Settled**.
+61. Five-check layer rule: one home · replace before adding · invisible when off · one word per job · earns a lesson. **Settled**.
+62. Lesson voice and app audience: teens and adults. **Settled**.
+63. All units open, a natural starting point, a clearly segmented path. **Settled**.
+64. Modes later: grow inside Harmony · Modes and Learn, or a separate advanced Modes tab. **Parked** (TC decides later).
+65. Harmony Intervals view, first build: 3rds · 4ths · 6ths · 10ths. **Settled**.
+66. Learning path: one vertical path, units 1–7 of 3–6 short lessons, Start here and Continue, progress per browser. **Settled** (for now).
+67. Workbook: the correction list is the record; no corrected workbook. **Settled**.
+68. Interval pair labels: lower note for 3rds, 4ths and 10ths; 6ths by the degree of the 3rd they invert. **Settled**.
+69. The workbook is the only Harmony Trainer material; it starts the Harmony lab. **Settled**.
+70. Arpeggios as Scale-menu entries under an Arpeggios heading; first set major, minor, dim, aug triads, 7, maj7, m7, m7♭5, dim7 (BACKLOG §4). **Settled**.
+71. Arpeggio round after the overlay round (overlay mock-up → overlay build → arpeggios with the scale list review). **Settled**.
+72. Scale list review: a) the Scale menu · b) the runs list under the neck · c) both. **Open**.
+73. Degree in key while Over is on (mock-up finding: with the panel open a 390 px phone cannot step chords with the neck in view): a) the row in the pinned board under the summary line, at every width (drawn; neck at 611 px on 390, still pinned) · b) in the Over panel only · c) panel on wide screens, board on phones. **Open**. Recommended: a.
+74. "Pick" names two jobs (Highlight: degrees; Over: a chord or scale): a) Over loses its three-way control: None and Scale's chord become the first items of the Chord or scale menu · b) keep Pick in both. **Open**. Recommended: a.
+75. "Labels from" (Scale, Over) and "Numbers from" (Chord → All positions, Key · Chord) do the same job: a) Numbers from on both (Scale · Over), as only degree numbers change · b) Labels from on both · c) keep both. **Open**. Recommended: a (TC named it Labels from on 30 Nov).
+76. Claude's calls 1–7 in the mock-up record (panel placement and staying open, "Scale's chord", Dot color grayed out, Over-only notes inside windows, relation-line degrees, full names in the button, no per-control lines): confirm, or name changes. **Open**.
+
+Parked with no number: price model (item 3), the seven hands-on testers (item 4), fingering (BACKLOG §4). Still open from 30 Nov: the cut-off chord-spellings sentence (overlay review, 30 Nov).
+
 ## 5. Next
-TC: review and merge the v0.57 PR; run the device pass on its Deploy Preview (§4 item 9; v0.57 lines: iPhone 32–38, projector 12–13) and send the ✗ lines; answer §4 items 38–42 (and the still-open 1, 3, 4, 8, 12, 13, 15, 16, 26–28). Then the competitor screenshot check (item 5 a, docs only), then BACKLOG §1 item 7 (naming and clearance round, docs only).
+2 Dec: TC answers §4 items 46–48 and 72–76 on the overlay mock-up; then the overlay build (with the Chord finder rename and the Harmony / Modes / In key move in the same structural pass), then the arpeggio round with the scale list review. The curriculum outline, Unit 1 script and link pilot run in parallel (docs only).
+30 Nov: TC: review and merge the v0.57 PR; run the device pass on its Deploy Preview (§4 item 9; v0.57 lines: iPhone 32–38, projector 12–13) and send the ✗ lines; answer §4 items 38–42 (and the still-open 1, 3, 4, 8, 12, 13, 15, 16, 26–28). Then the competitor screenshot check (item 5 a, docs only), then BACKLOG §1 item 7 (naming and clearance round, docs only).
