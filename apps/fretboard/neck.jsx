@@ -1,6 +1,6 @@
 // Fretboard Trainer · the board: gap fill, nut substitutes, the neck with its summary row, and the bar's filter groups. The
 // Scale tab draws it with the scale layers, the Chord tab's All positions with the chord (Build A).
-import React, { useMemo, useEffect } from "../../core/react.js";
+import React, { useMemo, useEffect, useState } from "../../core/react.js";
 import { THEME } from "../../core/theme.js";
 import { toggle } from "../../core/util.js";
 import { NOTES_SHARP, NOTES_FLAT, LETTERS } from "../../core/notes.js";
@@ -8,7 +8,7 @@ import { DEG_LABEL, DEG_OVERRIDE, MODE_NAME, modeTitle, KEY_DEG, MODE_IV, MODE_Q
 import { accs, spellAt, keySpelling, autoLetter, neckLetter } from "../../core/spelling.js";
 import { QUAL_NAME } from "../../core/chords.js";
 import { Seg, Track, Btn, Bar, Grp, Sel, LabelsGrp, Chip, ClearAll } from "../../core/ui.jsx";
-import { MARKERS, inlayAt, neckOf, neckCols, FRET_MENU, fretKind, windowKey, NECK_SIZES } from "./guitar.js";
+import { MARKERS, inlayAt, neckOf, neckCols, FRET_MENU, fretKind, windowKey } from "./guitar.js";
 import { NEUTRAL_CT, NEUTRAL_OTHER, POS_COLOR, POS_TINT, HATCH, POS_MAJOR, POS_MINOR, CAGED_ANCHOR } from "./caged.js";
 import { TILE, ROOT } from "../../core/marker.js";
 import { isMirrored } from "../../core/hand.js";
@@ -53,11 +53,26 @@ export function FretsGrp({ globals }) {
     </Grp>
   );
 }
-export function SizeGrp({ globals }) {
+// Dot color (v0.57, TC 30 Nov, HANDOFF §4 items 31–32): the bar's second row, where Neck size was (Neck size went to
+// Settings). CAGED colors each note by its window, split where two share it; Neutral makes chord tones light and other notes
+// gray. The CAGED colors' palette (Standard or Color-safe) is in Settings; Neutral leaves it as it is (item 22 a). In links.
+export function DotGrp({ globals }) {
   return (
-    <Grp cap="Neck size">
-      <Track label="Neck size" cols={NECK_SIZES.length}>{NECK_SIZES.map(([k, l]) => <Seg key={k} active={globals.neckSize === k} onClick={() => globals.setNeckSize(k)} aria-label={l}>{k}</Seg>)}</Track>
+    <Grp cap="Dot color">
+      <Track label="Dot color" cols={2}>{[["caged", "CAGED"], ["neutral", "Neutral"]].map(([k, l]) => <Seg key={k} active={globals.dotColour === k} onClick={() => globals.setDotColour(k)}>{l}</Seg>)}</Track>
     </Grp>
+  );
+}
+// A Filter group (v0.57): the caption, the control, anything under it (Pick's chips) and one muted line on what it does
+// (TC 30 Nov, item 35 a: in the Filter panel only).
+function FGrp({ cap, id, desc, children, under = null }) {
+  return (
+    <div className="bgrp" role="group" aria-label={cap} aria-describedby={id}>
+      <p className="cap" aria-hidden="true">{cap}</p>
+      <div className="bctl">{children}</div>
+      {under}
+      <p id={id} className="fdesc">{desc}</p>
+    </div>
   );
 }
 // The lowest complete copy of window p with its gap fill as exact cells (the neck's gapCells rule), low to high: the window
@@ -247,7 +262,7 @@ export function rulerCells(tuning, ruler, lo, hi, on) {
 // fret range (and the part copy at the nut below it), not the copy 12 frets up. The whole neck with no position is unchanged.
 export function Board({ tuning, cfg, update, globals, lead = null, boardRef = null, children = null, posInBar = true, path = null, stepCell = null, onClearPath = null, foot = null, labelOpts, lowCopies = false, star = null }) {
   const { scope, arp, pos, focus, keyRoot, keyMode, arpMode, diaLabel, strGroup, mode } = cfg;
-  const { labelMode, isolate, ghost, dotColour, more, setLabelMode, setIsolate, setGhost, setDotColour, setMore, range, neckSize, palette, setPalette } = globals;
+  const { labelMode, isolate, ghost, dotColour, more, setLabelMode, setIsolate, setGhost, setMore, range, neckSize } = globals;
   // Frets and Neck size (Build C): the neck draws frets lo to hi at the chosen size.
   const { lo, hi } = range;
   const G = neckOf(neckSize);
@@ -288,6 +303,19 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
   useEffect(() => { if (activePos && !posFits(activePos)) update({ pos: null }); });
   const focusSet = new Set(activeFocus);
   const anyFocus = activeFocus.length > 0;
+  // Highlight (v0.57, TC 30 Nov, HANDOFF §4 items 32–33): Tones and Focus merged into one choice, All · Chord tones · Pick.
+  // The two link values stay as they were (isolate for Chord tones, focus for the picked degrees), so old links open; Pick with
+  // nothing picked yet is this board's own state. Chord tones is left out on the Chord tab, where every note is a chord tone.
+  // A tap on a dot picks its degree, so it leaves Chord tones for Pick.
+  const [pickOn, setPickOn] = useState(false);
+  const hasCT = scope !== "arpeggio";
+  const hl = interlock ? "all" : isolate && hasCT ? "ct" : anyFocus || pickOn ? "pick" : "all";
+  const setHl = (v) => {
+    setPickOn(v === "pick");
+    setIsolate(v === "ct");
+    if (v !== "pick" && focus.length) update({ focus: [] });
+  };
+  const pickDeg = (iv) => { if (isolate) setIsolate(false); setPickOn(true); update({ focus: toggle(activeFocus, iv) }); };
   // Degree names follow the scale or chord formula (TH-05); note names follow the key signature (TH-01).
   const degKey = scope === "scale" ? mode : scope === "arpeggio" ? arp : scope;
   const fdeg = (iv) => (DEG_OVERRIDE[degKey] && DEG_OVERRIDE[degKey][iv]) || DEG_LABEL[iv];
@@ -316,7 +344,7 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
   const cellH = G.cellH;
   const dotBig = G.tile;
   const dotBase = G.small;
-  const fontPx = G.font; // nothing under 11 px (BR-05)
+  const fontPx = G.font; // nothing under 11 px (BR-05) but at XS, 10 px (v0.57, TC 30 Nov)
   const COLS = neckCols(tuning, G, lo, hi);
 
   // Position ruler (DS-03): each window copy on the neck as a labelled span (rulerSpans).
@@ -410,7 +438,7 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
       const tappable = inScope && !interlock;
       const title = `${noteName(pc)} · ${fdeg(iv)}`;
       cells.push(
-        <div key={f} data-fret={s === 0 ? f : undefined} onClick={tappable ? () => update({ focus: toggle(activeFocus, iv) }) : undefined} className="fc relative flex items-center justify-center" style={{ height: cellH, borderInlineEnd: f === 0 ? `5px solid ${THEME.nut}` : `2px solid ${THEME.fret}`, borderInlineStart: f === lo && lo > 0 ? `2px solid ${THEME.fret}` : undefined, background: cellBg, cursor: tappable ? "pointer" : undefined }}>
+        <div key={f} data-fret={s === 0 ? f : undefined} onClick={tappable ? () => pickDeg(iv) : undefined} className="fc relative flex items-center justify-center" style={{ height: cellH, borderInlineEnd: f === 0 ? `5px solid ${THEME.nut}` : `2px solid ${THEME.fret}`, borderInlineStart: f === lo && lo > 0 ? `2px solid ${THEME.fret}` : undefined, background: cellBg, cursor: tappable ? "pointer" : undefined }}>
           {inlayAt(tuning.strings, s, f) && <span className="inlay" style={{ width: G.inlay, height: G.inlay }} />}
           <div className="absolute left-0 right-0" style={{ top: "50%", transform: "translateY(-50%)", height: tuning.gauges[s], background: THEME.edge }} />
           {inScope && (isRoot && !dim ? (
@@ -420,7 +448,7 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
           ))}
           {/* Chromatic notes are bare labels with no circle, so a circle always means "in the set" (DS-06). */}
           {!inScope && ghost && (
-            <div className="absolute flex items-center justify-center" style={{ color: dim ? THEME.edge : THEME.muted, fontSize: 11, fontWeight: 600, zIndex: 1 }} title={noteName(pc, root)}>{labelOf(pc, iv) || <span style={{ width: 5, height: 5, borderRadius: 3, background: dim ? THEME.edge : THEME.muted }} />}</div>
+            <div className="absolute flex items-center justify-center" style={{ color: dim ? THEME.edge : THEME.muted, fontSize: Math.min(11, fontPx), fontWeight: 600, zIndex: 1 }} title={noteName(pc, root)}>{labelOf(pc, iv) || <span style={{ width: 5, height: 5, borderRadius: 3, background: dim ? THEME.edge : THEME.muted }} />}</div>
           )}
         </div>
       );
@@ -450,21 +478,22 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
     path && [path.chip, onClearPath],
     interlock ? ["All positions", () => update({ pos: null })] : activePos && [`Position ${activePos.num} ${activePos.letter}`, () => update({ pos: null })],
     strGroup !== null && [`Strings ${["1–3","2–4","3–5","4–6"][strGroup]}`, () => update({ strGroup: null })],
-    isolate && !interlock && ["Chord tones", () => setIsolate(false)],
-    anyFocus && [`Focus ${activeFocus.slice().sort((a,b) => degrees.indexOf(a) - degrees.indexOf(b)).map((iv) => degLabel((root + iv) % 12, iv)).join(" ")}`, () => update({ focus: [] })],
+    isolate && hasCT && !interlock && ["Chord tones", () => setIsolate(false)],
+    anyFocus && [`Picked ${activeFocus.slice().sort((a,b) => degrees.indexOf(a) - degrees.indexOf(b)).map((iv) => degLabel((root + iv) % 12, iv)).join(" ")}`, () => update({ focus: [] })],
   ].filter(Boolean);
-  const clearAll = () => { update({ pos: null, strGroup: null, focus: [] }); setIsolate(false); if (path && onClearPath) onClearPath(); };
+  const clearAll = () => { update({ pos: null, strGroup: null, focus: [] }); setIsolate(false); setPickOn(false); if (path && onClearPath) onClearPath(); };
   const saveName = [summary, ...chips.map(([t]) => t)].join(" · ");
   const drop = <span aria-hidden="true" className="text-muted" style={{ marginLeft: 6, display: "inline-block", transform: more ? "rotate(180deg)" : "none" }}>▾</span>;
 
   return (
     <div>
       {/* The bar in two rows on every view (v0.50, TC 29 Nov): what is shown (the tab's groups), then how it is shown
-          (Position on the Chord tab, Frets, Neck size, Labels, More). */}
+          (Position on the Chord tab, Frets, Dot color, Labels, Filter; v0.57: Neck size went to Settings, Dot color took its
+          place, More became Filter). */}
       <Bar label="Choose">{lead}</Bar>
       <Bar label="Display">
         {posInBar && <Grp cap="Position">
-          {/* Seven equal cells: the shape letter as the label, its number small, the colour as the underline (mock-up C).
+          {/* Seven equal cells: the shape letter as the label, its number small, the color as the underline (mock-up C).
               The number is 11 px, the floor (BR-05); the accessible name stays "1 C". */}
           <Track label="Position" cols={7}>
             <Seg active={pos === null} onClick={() => update({ pos: null })}>Off</Seg>
@@ -473,64 +502,58 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
           </Track>
         </Grp>}
         <FretsGrp globals={globals} />
-        <SizeGrp globals={globals} />
+        <DotGrp globals={globals} />
         <LabelsGrp value={labelMode} set={setLabelMode} opts={labelOpts} />
-        <Grp cap="More">
-          <Btn onClick={() => setMore((m) => !m)} aria-expanded={more} aria-controls="bar-more" aria-label="More: strings, tones, focus, other notes, dot colour">Strings · Tones · Focus{drop}</Btn>
+        <Grp cap="Filter">
+          <Btn onClick={() => setMore((m) => !m)} aria-expanded={more} aria-controls="bar-more" aria-label="Filter: strings, highlight, other notes">Strings · Highlight · Other notes{drop}</Btn>
         </Grp>
       </Bar>
       {more && (
         <div id="bar-more" className="bmore">
-          <Bar label="More">
-            <Grp cap="Strings">
+          <Bar label="Filter">
+            <FGrp cap="Strings" id="fd-str" desc="One three-string set; notes on the other strings turn to open squares.">
               <Track label="Strings" cols={5}>
                 <Seg active={strGroup === null} onClick={() => update({ strGroup: null })}>All</Seg>
                 {[[0,"1–3"],[1,"2–4"],[2,"3–5"],[3,"4–6"]].map(([g,l]) => <Seg key={g} active={strGroup === g} onClick={() => update({ strGroup: g })}>{l}</Seg>)}
               </Track>
-            </Grp>
-            {/* Was the Isolate chord tones toggle: same state, unavailable in All (IA-01). */}
-            {/* Tones (v0.50; was Notes, which Labels also uses). */}
-            <Grp cap="Tones">
-              <Track label="Tones" cols={2}>
-                <Seg active={!isolate || interlock} disabled={interlock} onClick={() => setIsolate(false)}>All</Seg>
-                <Seg active={isolate && !interlock} disabled={interlock} onClick={() => setIsolate(true)}>Chord tones</Seg>
+            </FGrp>
+            {/* Pick shows the degree chips (chord tones bold, DS-08); a chip or a dot on the neck picks or releases a degree.
+                In All, Highlight is off, as Tones and Focus were (IA-01). */}
+            <FGrp cap="Highlight" id="fd-hl"
+              desc={interlock ? "Off in All: every window's notes are shown." : hasCT ? "Chord tones: the 1, 3, 5 and 7, or the chord the scale is played over. Pick: degrees chosen below or by tapping dots." : "Pick: chord tones chosen below or by tapping dots; the rest turn to open squares."}
+              under={hl === "pick" && (
+                <div className="bctl" data-pick>
+                  {degrees.map((iv) => {
+                    const focused = focusSet.has(iv);
+                    const ct = ctSet.has(iv);
+                    const off = !litSet.has(iv);
+                    const quiet = anyFocus && !focused;
+                    return (
+                      <button key={iv} disabled={off} aria-disabled={off} aria-pressed={focused} onClick={() => pickDeg(iv)} className="chip flex items-center gap-2 px-2 rounded-lg text-xs" style={{ border: `1px solid ${focused ? "transparent" : THEME.edge}`, background: focused ? THEME.ctlHover : quiet ? "transparent" : THEME.ctl, boxShadow: focused ? `0 0 0 1.5px ${THEME.text}` : "none", opacity: off ? 0.5 : 1, cursor: off ? "default" : "pointer", fontWeight: ct ? 800 : 500 }}>
+                        <span className="text-body">{degLabel((root + iv) % 12, iv)}</span>
+                        <span className="text-muted">{noteName((root + iv) % 12, root)}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}>
+              <Track label="Highlight" cols={hasCT ? 3 : 2}>
+                <Seg active={hl === "all"} disabled={interlock} onClick={() => setHl("all")}>All</Seg>
+                {hasCT && <Seg active={hl === "ct"} disabled={interlock} onClick={() => setHl("ct")}>Chord tones</Seg>}
+                <Seg active={hl === "pick"} disabled={interlock} onClick={() => setHl("pick")}>Pick</Seg>
               </Track>
-            </Grp>
-            {/* Focus chips: degree and note only, chord tones bold (DS-08). In All the chips are unavailable, like Notes. */}
-            <Grp cap="Focus">
-              {degrees.map((iv) => {
-                const focused = focusSet.has(iv);
-                const ct = ctSet.has(iv);
-                const off = interlock || !litSet.has(iv);
-                const quiet = anyFocus && !focused;
-                return (
-                  <button key={iv} disabled={off} aria-disabled={off} aria-pressed={focused} onClick={() => update({ focus: toggle(activeFocus, iv) })} className="chip flex items-center gap-2 px-2 rounded-lg text-xs" style={{ border: `1px solid ${focused ? "transparent" : THEME.edge}`, background: focused ? THEME.ctlHover : quiet ? "transparent" : THEME.ctl, boxShadow: focused ? `0 0 0 1.5px ${THEME.text}` : "none", opacity: off ? 0.5 : 1, cursor: off ? "default" : "pointer", fontWeight: ct ? 800 : 500 }}>
-                    <span className="text-body">{degLabel((root + iv) % 12, iv)}</span>
-                    <span className="text-muted">{noteName((root + iv) % 12, root)}</span>
-                  </button>
-                );
-              })}
-            </Grp>
-            <Grp cap="Other notes">
+            </FGrp>
+            <FGrp cap="Other notes" id="fd-oth" desc={`Notes outside the ${hasCT ? "scale" : "chord"}, as plain labels.`}>
               <Track label="Other notes" cols={2}>
                 <Seg active={!ghost} onClick={() => setGhost(false)}>Hidden</Seg>
                 <Seg active={ghost} onClick={() => setGhost(true)}>Shown</Seg>
               </Track>
-            </Grp>
-            {/* With no position and in All: CAGED colours each note by its window, half and half where two share it (Round 6b).
-                Colour-blind (v0.55) is CAGED in the colour-blind palette; the palette is kept per browser, the link keeps
-                CAGED or Neutral, so a shared link opens in each reader's own palette. Cells at their own widths, not equal (equal
-                cells wrapped Dot colour to a second row of More at 1,280 px). */}
-            <Grp cap="Dot colour">
-              <Track label="Dot colour">{[["caged","CAGED","standard"],["cb","Colour-blind","cb"],["neutral","Neutral",null]].map(([k,l,pal]) => (
-                <Seg key={k} active={k === "neutral" ? dotColour === "neutral" : dotColour === "caged" && palette === pal} onClick={() => { setDotColour(k === "neutral" ? "neutral" : "caged"); if (pal) setPalette(pal); }}>{l}</Seg>
-              ))}</Track>
-            </Grp>
+            </FGrp>
           </Bar>
         </div>
       )}
 
-      {/* Summary row and board; sticky on an upright phone (RS-03). Labels is in the bar (v0.50). */}
+      {/* Summary row and board; sticky when they take 60 % of the window height or less (RS-03; v0.57, main.jsx). */}
       <div ref={boardRef} className="boardwrap">
         <div className="sumrow">
           <span data-summary className="text-sm font-semibold text-body">{summary}</span>

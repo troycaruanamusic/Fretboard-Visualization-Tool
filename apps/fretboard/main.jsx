@@ -15,7 +15,8 @@ import { ScalePage } from "./scale.jsx";
 import { ChordPage } from "./chord.jsx";
 import { IdentifyPage } from "./atlasidentify.jsx";
 import { ModesPage } from "./modes.jsx";
-import { ThemeMenu } from "./head.jsx";
+import { SettingsMenu } from "./head.jsx";
+import { Desc } from "./desc.jsx";
 import { storedHand, applyHand } from "../../core/hand.js";
 import { storedPalette, applyPalette } from "../../core/dots.js";
 import { registerOffline } from "../../core/offline.js";
@@ -54,7 +55,7 @@ function FretboardTrainer() {
   const [ghost, setGhost] = useState(URL_INIT.top.ghost);
   const [dotColour, setDotColour] = useState(URL_INIT.top.dotColour);
   const [more, setMore] = useState(URL_INIT.top.more);
-  // Frets (Build C): the part of the neck shown on Scale and Chord, in the link. Neck size: per browser, as Theme.
+  // Frets (Build C): the part of the neck shown on Scale and Chord, in the link. Neck size: per browser, as Theme (Settings).
   // Phone fit (v0.51): a bare address opens Frets for the screen, and Neck size follows the screen until one is picked.
   const [rangeKey, setRange] = useState(() => (BARE ? SCREEN.range : URL_INIT.top.range));
   const [neckSize, setNeckSizeRaw] = useState(() => storedNeckSize() || SCREEN.size);
@@ -70,15 +71,29 @@ function FretboardTrainer() {
     const id = requestAnimationFrame(() => { const b = document.querySelector(".boardwrap"); if (b) b.scrollIntoView({ block: "start" }); });
     return () => cancelAnimationFrame(id);
   }, []);
+  // Sticky neck (v0.57, TC 30 Nov, HANDOFF §4 item 34): at every width, the block holding the summary line and the neck stays
+  // pinned at the top while the list scrolls, when those two take 60 % of the window height or less (data-stick, app.css);
+  // otherwise it scrolls with the page, as on short phones before. Measured after every render and on resize (a rotation, a
+  // phone's browser bars), since Neck size, Frets and the summary's chips change the height.
+  useEffect(() => {
+    const fit = () => document.querySelectorAll(".boardwrap").forEach((b) => {
+      const sum = b.querySelector(":scope > .sumrow"), neck = b.querySelector(":scope > .neck");
+      const h = (sum ? sum.offsetHeight + 8 : 0) + (neck ? neck.offsetHeight : 0);
+      if (neck && h <= 0.6 * window.innerHeight) b.dataset.stick = ""; else delete b.dataset.stick;
+    });
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  });
   // Theme (Round 15): stored per browser, applied to <html>; the template already set it before first paint.
   const [theme, setThemeRaw] = useState(() => applyTheme(storedTheme(), false));
   const setTheme = (t) => setThemeRaw(applyTheme(t));
   // Hand (v0.52): stored per browser like Theme, applied to <html data-hand> (the template sets it before first paint).
   const [hand, setHandRaw] = useState(() => applyHand(storedHand(), false));
   const setHand = (h) => setHandRaw(applyHand(h));
-  // Dot palette (v0.55): CAGED or Colour-blind, per browser like Theme and Hand, on <html data-dots> (set before first paint).
-  // Dot colour's three cells (CAGED · Colour-blind · Neutral) set the link's dotColour and, for the first two, the palette;
-  // Neutral leaves the palette as it is, so the ruler, lists and cards keep the reader's colours.
+  // CAGED colors (v0.55; in Settings since v0.57 as Standard · Color-safe): per browser like Theme and Hand, on <html data-dots>
+  // (set before first paint). The bar's Dot color (CAGED · Neutral) is the link's dotColour; Neutral leaves the palette as it
+  // is, so the ruler, lists and cards keep the reader's colors.
   const [palette, setPaletteRaw] = useState(() => applyPalette(storedPalette(), false));
   const setPalette = (p) => setPaletteRaw(applyPalette(p));
   const [cfg, setCfgRaw] = useState(URL_INIT.cfg);
@@ -140,7 +155,7 @@ function FretboardTrainer() {
   // NNS labels (TC, 26 Nov) exist on Chord → In key only; every other neck reads a stored NNS as Degrees / Intervals, and the
   // setting comes back when In key is opened again.
   const lm = labelMode === "nns" && !(page === "chord" && cshow === "inkey") ? "degree" : labelMode;
-  const globals = { labelMode: lm, isolate, ghost, dotColour, more, setLabelMode, setIsolate, setGhost, setDotColour, setMore, range, setRange, neckSize, setNeckSize, hand, palette, setPalette };
+  const globals = { labelMode: lm, isolate, ghost, dotColour, more, setLabelMode, setIsolate, setGhost, setDotColour, setMore, range, setRange, neckSize, hand };
   // Key and Major / Minor (state.js keyPatch): a carried root letter goes with another key (Round 9); the Chord tab's chord
   // follows the key only when it is picked from the key (In key degrees).
   // Build B: a chosen path belongs to its key and scale, and takes Position's place, so a Key, Major / Minor, Scale or Mode
@@ -189,7 +204,10 @@ function FretboardTrainer() {
   const cur = canon(stateToQuery(liveState()));
   const [focusId, setFocusId] = useState(null);
   const showSaved = (id) => { setFocusId(id); setPane("saved"); window.scrollTo(0, 0); };
-  const saved = { cur, idOf: sv.idOf, save: (name) => { if (!sv.save(cur, name)) showSaved(null); }, show: showSaved };
+  // ★ un-saves (v0.57, HANDOFF §4 item 17 b); a line at the foot of the window offers Undo for 8 s, or until the next change.
+  const [toast, setToast] = useState(false);
+  useEffect(() => { if (!toast) return undefined; const t = setTimeout(() => setToast(false), 8000); return () => clearTimeout(t); }, [toast, sv.status]);
+  const saved = { cur, idOf: sv.idOf, save: (name) => { setToast(false); if (!sv.save(cur, name)) showSaved(null); }, unsave: (id) => { sv.del(id, true); setToast(true); }, show: showSaved };
   // A saved view opens as a link does, with a history step, so Back returns to the view before it.
   const openSaved = (q) => {
     const st = queryToState(q);
@@ -204,13 +222,13 @@ function FretboardTrainer() {
     <SavedCtx.Provider value={saved}>
     <div className="w-full" style={{ background: THEME.bg, color: THEME.text }}>
       <div className="p-4">
-      {/* The head (Build A, streamline items 2 and 10, mock-up call 7): title, Theme (with Hand, v0.52), Saved (v0.54), Copy link
-          and Help; the tabs under it. Tuning and Clear are out. Under 460 px the title reads Fretboard (the installed app's short
+      {/* The head (Build A, streamline items 2 and 10, mock-up call 7): title, Settings (v0.57: Theme, Hand, Neck size, CAGED
+          colors; was the Theme menu), Saved (v0.54), Copy link and Help; the tabs under it. Tuning and Clear are out. Under 460 px the title reads Fretboard (the installed app's short
           name; screen readers still hear Fretboard Trainer), so Saved fits on the phone head's one row (v0.54). */}
       <header className="head">
         <h1 className="text-xl font-bold text-body" style={{ margin: 0, whiteSpace: "nowrap" }}>Fretboard<span className="ttl2"> Trainer</span></h1>
         <div className="hbtns">
-          <ThemeMenu theme={theme} setTheme={setTheme} hand={hand} setHand={setHand} phone={phone} />
+          <SettingsMenu theme={theme} setTheme={setTheme} hand={hand} setHand={setHand} neckSize={neckSize} setNeckSize={setNeckSize} palette={palette} setPalette={setPalette} phone={phone} />
           <Btn onClick={() => (pane === "saved" ? setPane(null) : showSaved(null))} aria-pressed={pane === "saved"} className="btn text-sm transition-colors" data-savedbtn>Saved</Btn>
           <Btn onClick={copyLink} aria-live="polite" className="btn copyl text-sm transition-colors">{copied || "Copy link"}</Btn>
           <Btn onClick={() => setPane((p) => (p === "help" ? null : "help"))} aria-pressed={help} className="btn text-sm transition-colors">Help</Btn>
@@ -218,9 +236,14 @@ function FretboardTrainer() {
       </header>
       {/* The tabs (v0.50, TC 29 Nov): a tab bar of their own under the head, so they read as places, not as settings. */}
       <nav aria-label="Tabs"><Tabs label="Tabs" items={TABS} value={pane ? null : page} onChange={(k) => go(k)} /></nav>
+      {/* One sentence on the view (v0.57); the Chord tab's views have theirs under the view tabs. */}
+      {!pane && page !== "chord" && <Desc view={page} />}
 
       {/* Saving from a neck is announced here; the Saved page has its own status line. */}
       <p className="sr-only" aria-live="polite">{pane !== "saved" && sv.status ? sv.status.text : ""}</p>
+      {toast && pane !== "saved" && sv.status && sv.status.undo && (
+        <div className="toast" data-toast><span>{sv.status.text}</span><Btn onClick={() => { sv.status.undo(); setToast(false); }}>Undo</Btn></div>
+      )}
       {help ? <Help onExample={applyPreset} />
         : pane === "saved" ? <SavedPage sv={sv} cur={cur} focusId={focusId} onOpen={openSaved} />
         : page === "scale" ? <ScalePage tuning={tuning} cfg={cfg} update={up} globals={globals} at={at} setAt={setAt} />

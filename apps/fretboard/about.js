@@ -1,18 +1,19 @@
 // Fretboard Trainer · Help's Feedback, Privacy and Changes (v0.56, BACKLOG §1 item 6; review U12, U16, §6.7).
-// FEEDBACK: the address Help's Feedback link writes to. Empty until TC gives it: the Feedback paragraph and its jump link are
-// then left out of Help (nothing unbuilt is shown, TC 19 Nov), and the build prints a warning. Set it here only.
-export const FEEDBACK = "";
+// FEEDBACK: the address Help's Feedback link writes to (TC 30 Nov, "for now"; mail only). Emptied, the Feedback paragraph and
+// its jump link are left out of Help (nothing unbuilt is shown, TC 19 Nov) and the build prints a warning. Set it here only.
+export const FEEDBACK = "troycaruanamusic@gmail.com";
 
 // The dated change list, newest first: [date (YYYY-MM-DD), version, what changed]. One line per version a reader would notice;
 // detail lives in docs/CHANGELOG.md and the round records. The build checks the order and that the first entry is VERSION.
 export const CHANGES = [
+  ["2026-11-30", "v0.57", "Settings menu (gear): Theme, Hand, Neck size and CAGED colors. Neck sizes XS to XL. Filter replaces More; ★ un-saves a view; the neck stays in view while the list scrolls; a line describing each view."],
   ["2026-11-30", "v0.56", "Help: Feedback, Privacy and this list of changes."],
-  ["2026-11-29", "v0.55", "Dot colour: Colour-blind, a CAGED set that stays apart with red-green or blue-yellow colour-vision loss."],
+  ["2026-11-29", "v0.55", "A color-safe CAGED set that stays apart with red-green or blue-yellow color-vision loss (now Settings → CAGED colors)."],
   ["2026-11-29", "v0.54", "Saved views: ☆ saves the view on the neck; Saved lists them; Export and Import."],
   ["2026-11-29", "v0.53", "Installs from the browser and runs offline after one visit; nothing is loaded from another site."],
-  ["2026-11-29", "v0.52", "Left-handed neck (Theme menu → Hand)."],
+  ["2026-11-29", "v0.52", "Left-handed neck (now Settings → Hand)."],
   ["2026-11-29", "v0.51", "A bare address fits Frets and Neck size to the screen."],
-  ["2026-11-29", "v0.50", "Tab bar, with Chord's three views as sub-tabs; one bar order on every view; 5- and 7-fret windows; Neck size XS; strings by number."],
+  ["2026-11-29", "v0.50", "Tab bar, with Chord's three views as sub-tabs; one bar order on every view; 5- and 7-fret windows; a smaller neck size; strings by number."],
   ["2026-11-29", "v0.49", "Shorter Help; exact Span stepper and string-set filter for runs; Octave up; Labels as a menu on phones."],
   ["2026-11-26", "v0.48", "Window ruler under the Voicing neck; added notes read 9 and 11 (Cadd9)."],
   ["2026-11-26", "v0.47", "Scales: Lydian dominant, Altered, Phrygian dominant, both diminished scales and Whole tone."],

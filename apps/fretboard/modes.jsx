@@ -84,7 +84,7 @@ export function ModesPage({ md, setMd, onNeck }) {
                   <tr role="row" className="mdet"><td role="cell" colSpan={7} id={`mdet-${i}`}>
                     {/* The rest of the ChordCharts row, in its wording. */}
                     <dl className="mdl" data-detail={m.name}>
-                      {[["Solo over", supText(m.solo)], ["Vamp", m.vamp], ["Colour note", m.color], ["Avoid / resolve", m.avoid], ["Feel", m.feel]].map(([l, v]) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}
+                      {[["Solo over", supText(m.solo)], ["Vamp", m.vamp], ["Color note", m.color], ["Avoid / resolve", m.avoid], ["Feel", m.feel]].map(([l, v]) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}
                     </dl>
                   </td></tr>
                 )}

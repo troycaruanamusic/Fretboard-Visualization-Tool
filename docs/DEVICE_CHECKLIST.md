@@ -1,25 +1,25 @@
-# Fretboard Trainer · device checklist (v0.56)
+# Fretboard Trainer · device checklist (v0.57)
 
 BACKLOG §1 item 1. Expected values come from headless Chrome at the sizes named (29 Nov 2026), not from real devices or WebKit. Mark each line ✓ / ✗ with a note; a ✗ goes into the next round.
 
-Before each device: open the Deploy Preview of the PR in a private tab (no stored Theme, Hand, Dot colour palette, Neck size or saved views), with a bare address (no `?…`). The install and offline items (v0.53) and the Saved-view items that close the tab (v0.54) need a normal tab, not a private one: run them last on each device, then remove the installed preview (it is a separate app from the live site).
+Before each device: open the Deploy Preview of the PR in a private tab (no stored Theme, Hand, CAGED colors, Neck size or saved views), with a bare address (no `?…`). The install and offline items (v0.53) and the Saved-view items that close the tab (v0.54) need a normal tab, not a private one: run them last on each device, then remove the installed preview (it is a separate app from the live site).
 
 ## iPhone (Safari)
-1. First run, upright: Frets = 7-fret window 0–6, Neck size = S, address gains `?range=w7-0`; no sideways scroll on the neck.
-2. Neck size M, then L, still upright: M fits with no sideways scroll; L scrolls a little on a 375 px-wide phone (SE, 13 mini) and fits on 390 px and wider.
+1. First run, upright: Frets = 7-fret window 0–6, Neck size = M (Settings shows M), address gains `?range=w7-0`; no sideways scroll on the neck.
+2. Settings → Neck size L, then XL, still upright: L fits with no sideways scroll; XL scrolls a little on a 375 px-wide phone (SE, 13 mini) and fits on 390 px and wider. (Before v0.57 these were M and L.)
 3. ‹ › slide the window to 15–21 and back; the labels stay readable; nothing past the window shows.
-4. Scroll the list under the neck: the neck stays pinned at the top (sticky) on a tall phone; on an SE-size phone it scrolls away (by design, under 600 px of height).
-5. Rotate to landscape and reload with a bare address: Neck size follows the screen (XS) unless one was picked in step 2. v0.52: the page scrolls once so the summary line and neck sit at the top of the screen; a link (with `?…`) opens at the top of the page instead.
-6. In landscape at XS the six strings, fret numbers and ruler fit one screen; note whether M does with Safari's bars shown.
+4. Scroll the list under the neck: the summary line, neck and the panel under it stay pinned at the top (v0.57: whenever the summary line and neck take 60 % of the window height or less, so an SE-size phone now pins too at M; note whether enough of the list shows under it).
+5. Rotate to landscape and reload with a bare address: Neck size follows the screen (S) unless one was picked in step 2. v0.52: the page scrolls once so the summary line and neck sit at the top of the screen; a link (with `?…`) opens at the top of the page instead.
+6. In landscape at S the six strings, fret numbers and ruler fit one screen; note whether L does with Safari's bars shown. The neck is not pinned in landscape (it takes more than 60 % of the height).
 7. Copy link opens the share sheet; the shared link opens the same view on a second device.
 8. Selects (Key, Scale, Frets, Labels) open the iOS picker; nothing zooms the page on tap; pinch-zoom works and the page returns to width.
 9. Themes: Light, Dark, Stage, High contrast all readable in daylight and in a dim room.
 10. Tap targets: every button and segment hit first time with a thumb (44 px on touch).
-11. Left-handed (v0.52), from the Theme menu → Hand: every neck mirrors (nut and string names on the right, fret 0 at the right edge, numbers rising to the left) on Scale, Chord (Voicing, All positions, In key), Identify and the list cards; labels read normally (♭3, E♭, 1 C, vii°); Safari keeps it after closing the tab; Right-handed puts it back.
+11. Left-handed (v0.52), from Settings → Hand (v0.57; was the Theme menu): every neck mirrors (nut and string names on the right, fret 0 at the right edge, numbers rising to the left) on Scale, Chord (Voicing, All positions, In key), Identify and the list cards; labels read normally (♭3, E♭, 1 C, vii°); Safari keeps it after closing the tab; Right-handed puts it back.
 12. Left-handed, 7-fret window: ‹ moves the window up the neck (new frets appear on the left), › down; a Full neck with a Position chosen scrolls to that position; Identify's string buttons stay at the right edge while the board scrolls.
 
 13. v0.53, look: the views look as in v0.52 (headless Chrome: 49 screenshots pixel-identical). The page draws in well under a second on Wi-Fi (no Babel step any more); note anything slow.
-14. Install (normal Safari tab): Share → Add to Home Screen. The suggested name is "Fretboard"; the icon is the placeholder fretboard (dark, five coloured squares). Open it from the Home Screen: no Safari bars, the status bar sits above the head (nothing hidden under the clock or notch).
+14. Install (normal Safari tab): Share → Add to Home Screen. The suggested name is "Fretboard"; the icon is the placeholder fretboard (dark, five colored squares). Open it from the Home Screen: no Safari bars, the status bar sits above the head (nothing hidden under the clock or notch).
 15. Installed app: Theme, Hand and Neck size start from the defaults (iOS keeps an installed app's storage apart from Safari's; expected, to confirm). Pick a theme and close and reopen: it is kept.
 16. Offline: open the app once online, then turn on Airplane Mode, close it fully (swipe it away) and reopen: it opens and every tab works. Repeat in a Safari tab with the Deploy Preview address: it opens too.
 17. Offline link: in Airplane Mode, open a copied link (Notes or Messages, tap it): Safari opens it and shows the linked view, as the page is cached for that address too. (Links open in Safari, not in the installed app; iOS has no link capture for Home Screen apps.)
@@ -34,45 +34,56 @@ Before each device: open the Deploy Preview of the PR in a private tab (no store
 25. Installed app (with item 15): the app's Saved starts from the four starter views, not Safari's list. Export in Safari, Import in the app: the views arrive; nothing is replaced.
 26. Left-handed and each theme: ☆ / ★ and the Saved list read clearly (the star is greyscale, never gold); with Left-handed only the necks mirror, not the list.
 
-27. v0.55, Colour-blind: Scale → All, More → Dot colour shows CAGED · Colour-blind · Neutral on one row (upright phone). Colour-blind: the five windows turn rose (1 C), peach (2 A), olive-gold (3 G), blue (4 E), turquoise (5 D), on the dots, the ruler and the list; Chord → Voicing cards, All positions, In key and Identify follow. Close and reopen the tab: still Colour-blind.
-28. Colour-blind in Light and High contrast, daylight and dim room: the peach (A) and turquoise (D) dots are pale on the white neck; note whether their thin dark edge still makes each dot easy to find. Labels on every colour readable.
-29. Copy link with Colour-blind on, open it on a second device with the default palette: it opens in CAGED colours (the link does not carry the palette). Neutral then CAGED puts the default palette back.
+27. v0.55, color-safe palette (since v0.57: Settings → CAGED colors: Color-safe; the bar's Dot color is CAGED · Neutral): Scale → All, Color-safe: the five windows turn rose (1 C), peach (2 A), olive-gold (3 G), blue (4 E), turquoise (5 D), on the dots, the ruler and the list; Chord → Voicing cards, All positions, In key and Identify follow. Close and reopen the tab: still Color-safe.
+28. Color-safe in Light and High contrast, daylight and dim room: the peach (A) and turquoise (D) dots are pale on the white neck; note whether their thin dark edge still makes each dot easy to find. Labels on every color readable.
+29. Copy link with Color-safe on, open it on a second device with the default palette: it opens in the Standard CAGED colors (the link does not carry the palette). Settings → CAGED colors: Standard puts the default palette back; the bar's Neutral and CAGED do not change the palette.
 
-30. v0.56, Help: the line at the top reads Privacy · Changes (Feedback · Privacy · Changes once the address is set); a tap scrolls to that heading. Changes: 16 dated lines, v0.56 first; the last line of Help reads Fretboard Trainer v0.56. Privacy reads as one paragraph, no sideways scroll.
-31. Once the feedback address is set (a later build): from Scale with a run chosen, Help → Feedback → the address. Mail (or the default mail app) opens with the subject "Fretboard Trainer v0.56…" and a body ending with the version and a link; tap that link in the draft: it opens the same view. Repeat in the installed app (item 14): note whether Mail opens over it and whether the app keeps its place when Mail is closed.
+30. v0.56, Help: the line at the top reads Feedback · Privacy · Changes (v0.57); a tap scrolls to that heading. Changes: 17 dated lines, v0.57 first; the last line of Help reads Fretboard Trainer v0.57. Privacy reads as one paragraph, no sideways scroll.
+31. Feedback (address set in v0.57): from Scale with a run chosen, Help → Feedback → the address. Mail (or the default mail app) opens with the subject "Fretboard Trainer v0.57…" and a body ending with the version and a link; tap that link in the draft: it opens the same view. Repeat in the installed app (item 14): note whether Mail opens over it and whether the app keeps its place when Mail is closed.
+
+32. v0.57, Settings: the gear (no word on a phone) opens a panel under the head: Theme (2 × 2), Hand, Neck size (XS S M L XL), CAGED colors (Standard · Color-safe) and a line on where they are kept. It stays open while choices change (each shows behind it); a tap outside closes it. In landscape it scrolls inside itself if it does not fit. Tap targets hit first time.
+33. Settings → Neck size XS: labels are smaller (10 px) but readable at arm's length on the phone; note whether ♯ and ♭ labels (Scale → Lydian, Labels: Degrees) stay inside their squares.
+34. A phone that had a size picked before v0.57 (if one is to hand): after the update the neck looks the same size as before; Settings shows it one step up (old S shows as M).
+35. Filter (was More): Strings · Highlight · Other notes, each with one gray line under it. Highlight → Pick shows the degree chips; tap a chip, then a dot on the neck: both pick; the summary shows "Picked …". Chord tones clears the picks; a dot tap from Chord tones switches to Pick. On Chord → All positions Highlight has All and Pick only.
+36. The bar's second row: Frets, Dot color (CAGED · Neutral), Labels, Filter (and Position first on All positions); no Neck size in any bar, including Voicing and In key.
+37. A gray sentence under the tab bar on every view (under Voicing · All positions · In key on the Chord tab), one or two lines on a phone.
+38. ★: save a view with ☆, tap ★: it turns back to ☆ and a line at the bottom reads "Removed “…” from Saved." with Undo; Undo puts it back (★, and in Saved at its old place). Without Undo the line goes after about 8 s. The line sits above the home bar, not under it.
 
 ## iPad (Safari)
-1. First run, portrait (about 820 px wide): Frets = 0–15, Neck size = S, no sideways scroll.
-2. First run, landscape (about 1,180 px): Frets = Full neck, Neck size = M, no sideways scroll.
+1. First run, portrait (about 820 px wide): Frets = 0–15, Neck size = M (S before v0.57), no sideways scroll.
+2. First run, landscape (about 1,180 px): Frets = Full neck, Neck size = L (M before v0.57), no sideways scroll; the neck stays pinned while the list scrolls.
 3. Rotate without reloading: nothing jumps or overflows; reload in the new orientation and note the size chosen.
-4. Split View / Slide Over at a third of the screen: the app behaves as an upright phone (7-fret window at S on a bare address).
-5. Steps 7–31 of the iPhone list (on iPad the head shows Fretboard Trainer in full).
+4. Split View / Slide Over at a third of the screen: the app behaves as an upright phone (7-fret window at M on a bare address).
+5. Steps 7–38 of the iPhone list (on iPad the head shows Fretboard Trainer in full).
 6. With a keyboard or trackpad, if one is to hand: Tab reaches the tab bar, bar controls and list rows in order.
 
 ## Android phone (Chrome)
-1. First run, upright (360–412 px wide): 7-fret window 0–6 at S; no sideways scroll at XS, S or M; L scrolls a little at 360 px.
+1. First run, upright (360–412 px wide): 7-fret window 0–6 at M; no sideways scroll at XS to L; XL scrolls a little at 360 px.
 2. At 360 px the head wraps (title, Fretboard, on one row, buttons on the next); at 412 px it is one row. Note whether that reads well.
-3. Landscape reload: Full neck at XS where the phone is about 844 px wide or more; 0–15 at XS on narrower ones (about 800 px).
+3. Landscape reload: Full neck at S where the phone is about 844 px wide or more; 0–15 at S on narrower ones (about 800 px).
 4. Copy link opens Android's share sheet.
 5. The system Back button: goes back through tab changes, not out of the app on the first press after a tab change.
-6. Steps 3, 4, 8–13, 19–24 and 27–31 of the iPhone list (31: Gmail or the default mail app). Export: Chrome offers the share sheet with the file, or saves it to Downloads.
-7. Install (normal Chrome tab): Chrome offers Install app (a bar or the ⋮ menu → Install app / Add to Home screen). The icon on the home screen and in the app drawer is the placeholder, cropped to the phone's icon shape with nothing important cut off. It opens in its own window, the status bar in the theme's background colour (Light: pale blue-grey, Dark: navy).
+6. Steps 3, 4, 8–13, 19–24 and 27–38 of the iPhone list (31: Gmail or the default mail app). Export: Chrome offers the share sheet with the file, or saves it to Downloads.
+7. Install (normal Chrome tab): Chrome offers Install app (a bar or the ⋮ menu → Install app / Add to Home screen). The icon on the home screen and in the app drawer is the placeholder, cropped to the phone's icon shape with nothing important cut off. It opens in its own window, the status bar in the theme's background color (Light: pale blue-gray, Dark: navy).
 8. Offline: open the installed app once online, then Airplane Mode, close it from Recents and reopen: it opens and every tab works. Also a Chrome tab with the Deploy Preview address.
 9. With the app installed, tap a copied link to the site: note whether it opens in the app or in Chrome (either is fine; Chrome decides).
 10. Saved views in the installed app and in a Chrome tab of the same address: note whether they show the same list (Android usually shares Chrome's storage; iOS does not).
 
 ## Projector (laptop on HDMI, as in a lesson)
-1. Mirror the laptop at the projector's resolution (often 1,024 × 768 or 1,280 × 800) with a bare address in a private window: at 1,024 wide expect Full neck at S, at 1,280 Full neck at M; no sideways scroll.
-2. From the back of the room, at each theme: which theme reads best; whether the CAGED colours stay apart (yellow G against orange A, blue E against green D are the pairs to watch); whether the root frame is visible.
-3. Neck size L at 1,280: the neck scrolls sideways (Full neck needs about 1,270 px at L); pick 0–15 or a window for L.
+1. Mirror the laptop at the projector's resolution (often 1,024 × 768 or 1,280 × 800) with a bare address in a private window: at 1,024 wide expect Full neck at M, at 1,280 Full neck at L (S and M before v0.57); no sideways scroll.
+2. From the back of the room, at each theme: which theme reads best; whether the CAGED colors stay apart (yellow G against orange A, blue E against green D are the pairs to watch); whether the root frame is visible.
+3. Neck size XL at 1,280: the neck scrolls sideways (Full neck needs about 1,270 px at XL); pick 0–15 or a window for XL.
 4. Browser zoom at 125 % and 150 % (Ctrl/Cmd +): the neck re-fits or scrolls; nothing overlaps.
 5. Full-screen (F11 or the browser's full screen): the neck fits with no sideways scroll.
 6. Install on the laptop (Chrome or Edge): the install icon at the right of the address bar, or ⋮ → Cast, save and share → Install page as app. It opens in its own window with the icon in the dock or taskbar; the window's title bar follows the theme.
 7. Offline, as in a room with no Wi-Fi: open the app once, turn Wi-Fi off, quit the browser and the app, reopen the installed app: it opens and every tab works.
 8. After a new Deploy Preview build of the same PR: open the app once (it downloads the new version in the background), close and reopen: Help's last line shows the new version.
 9. Saved views with keyboard and mouse (v0.54): Tab reaches ☆; Enter saves. On Saved, Tab goes row, ▲, ▼, Rename, Delete; after ▲ or ▼ focus stays on the moved row's button, so it can be pressed again. Escape cancels a rename. Export downloads the file; Import opens the file dialog. From the back of the room: the ★ under a saved view is clear at each theme.
-10. Colour-blind (v0.55) from the back of the room, each theme: the five windows stay apart in All; in Light and High contrast, peach A and turquoise D are still findable. If anyone in the room is red-green colour-blind, ask which palette reads better.
-11. Help (v0.56): the jump links work with the keyboard (Tab, Enter); once the address is set, Feedback opens the laptop's mail program or the browser's mail handler (with none set, note what happens).
+10. Color-safe (v0.55; Settings → CAGED colors since v0.57) from the back of the room, each theme: the five windows stay apart in All; in Light and High contrast, peach A and turquoise D are still findable. If anyone in the room is red-green color-blind, ask which palette reads better.
+11. Help (v0.56): the jump links work with the keyboard (Tab, Enter); Feedback (address set in v0.57) opens the laptop's mail program or the browser's mail handler (with none set, note what happens).
+
+12. v0.57, sticky neck on the laptop at the projector's resolution: scroll the list on Scale; the summary line, neck and panel stay at the top at 1,280 × 800 with Neck size L. In a browser window under about 700 px of page height, L scrolls with the page and M stays pinned (60 % rule); note whether that is what the room needs.
+13. v0.57 with keyboard: Tab reaches the gear; Enter opens Settings; Tab moves through its four groups, arrow keys choose; Escape closes it and returns to the gear. In Filter, Tab reaches Strings, Highlight, the Pick chips and Other notes.
 
 ## Record
 Device, OS and browser version, pass / fail per line, screenshots of any ✗. Add the results to HANDOFF §1 (one line) and the details to the next round's record.

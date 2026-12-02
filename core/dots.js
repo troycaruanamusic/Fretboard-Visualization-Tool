@@ -4,7 +4,9 @@
 // colour-vision need belongs to the reader, so a shared link opens in each reader's own palette. Applied to
 // <html data-dots="cb">; design.css swaps the --c-* and --h-* values there, so every place that draws a CAGED colour follows
 // (item 21 a). The default palette is unchanged.
-export const PALETTES = [["standard", "CAGED"], ["cb", "Colour-blind"]];
+// v0.57 (TC 30 Nov, HANDOFF §4 items 31 and 36): shown as Settings → CAGED colors: Standard · Color-safe (was the Dot colour
+// cell "Colour-blind"); the stored value "cb" and the attribute are unchanged, so a stored choice still applies.
+export const PALETTES = [["standard", "Standard"], ["cb", "Color-safe"]];
 export const PALETTE_DEFAULT = "standard";
 const KEY = "ft:dots";
 const known = (p) => PALETTES.some(([k]) => k === p);

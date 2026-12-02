@@ -179,7 +179,7 @@ export function PathPanel({ tuning, data, at, setAt, onPick, onWhole, labelMode,
   const setStep = (i) => setAt((a) => ({ ...a, pstep: i }));
   const cur = steps[step] || null;
   const strNo = (s) => s + 1;
-  const sub = current ? (current.all ? "the five windows together, coloured by window"
+  const sub = current ? (current.all ? "the five windows together, colored by window"
     : [`frets ${current.fretsTxt}`, current.strsTxt, current.wins.map((w) => `${w.num} ${w.letter}`).join(" + ")].filter(Boolean).join(" · ")) : `${title} · whole neck · tap a row, or ▼ for the first`;
   return (
     <div className="ppanel" data-ppanel>
@@ -333,7 +333,7 @@ export function PathList({ tuning, cfg, data, at, setAt, onPick, labelMode, rang
             <div key={r.id} data-card={r.id} data-lit={isOn(r) ? "1" : undefined} className={"acard" + (isOn(r) ? " lit" : "")} onClick={() => onPick(r)}>
               <button className="acard-hit" aria-pressed={isOn(r)} aria-label={`${r.name}${r.nps ? ", " + r.nps : ""}, frets ${r.fretsTxt}`} onClick={(e) => { e.stopPropagation(); onPick(r); }}>
                 <span className="acard-top"><span data-title style={{ fontSize: 14, fontWeight: 700, color: THEME.text, whiteSpace: "nowrap" }}>{r.name}{r.nps && !r.win ? " · " + r.nps : ""}</span><span className="text-xs text-muted" style={{ whiteSpace: "nowrap" }}>frets {r.fretsTxt}</span></span>
-                {r.all ? <span className="text-xs text-muted">All five windows on the neck at once, coloured by window.</span> : <PathNeck tuning={tuning} row={r} names={names} posList={posList} labelMode={labelMode} />}
+                {r.all ? <span className="text-xs text-muted">All five windows on the neck at once, colored by window.</span> : <PathNeck tuning={tuning} row={r} names={names} posList={posList} labelMode={labelMode} />}
               </button>
               <div className="acard-foot"><WinTags wins={r.wins} /></div>
             </div>

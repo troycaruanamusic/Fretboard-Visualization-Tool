@@ -10,7 +10,7 @@ import { MARKERS, inlayAt, neckOf, neckCols, inRange, FULL_RANGE } from "./guita
 import { POS_COLOR, POS_MAJOR, POS_MINOR, formFill, formName, voicingWins } from "./caged.js";
 import { TILE, ROOT } from "../../core/marker.js";
 import { chordQ } from "./url.js";
-import { FretsGrp, SizeGrp, rulerSpans, rulerCells } from "./neck.jsx";
+import { FretsGrp, rulerSpans, rulerCells } from "./neck.jsx";
 import { CH_TYPES, CH_TYPE_KEYS, INV_LABEL, chAvail, chIvs, chName, chTon, chordCards, strLabel, openRows } from "./chordshapes.js";
 import { SaveStar } from "./savestar.jsx";
 
@@ -284,7 +284,6 @@ export function VoicingView({ tuning, cfg, at, setAt, globals, onAll, lead }) {
       <Bar label="Choose">{lead}</Bar>
       <Bar label="Display">
         <FretsGrp globals={globals} />
-        <SizeGrp globals={globals} />
         <LabelsGrp value={labelMode} set={setLabelMode} opts={CHORD_LABELS} />
       </Bar>
       <div ref={boardRef} className="boardwrap">
