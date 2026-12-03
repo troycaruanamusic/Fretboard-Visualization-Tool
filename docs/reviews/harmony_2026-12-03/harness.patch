@@ -1,0 +1,916 @@
+diff --git a/apps/fretboard/app.css b/apps/fretboard/app.css
+index c486a09..11bf585 100644
+--- a/apps/fretboard/app.css
++++ b/apps/fretboard/app.css
+@@ -198,3 +198,17 @@
+   @media (max-width:699px){.svrow .svbtns{width:100%;justify-content:flex-end}.svbtns .btn{padding:0 10px!important}}
+   /* The phone head keeps one row with Saved in it (v0.54): under 460 px "Trainer" is read by screen readers, not shown. */
+   @media (max-width:459px){.ttl2{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}}
++
++  /* MOCK-UP HARNESS (overlay round, 2 Dec): the relation line under the summary row, each part led by its mark. */
++  .sumrow[data-over]{flex-wrap:wrap;white-space:normal;overflow:visible;row-gap:2px}
++  .ovline{display:flex;flex-wrap:wrap;gap:2px 10px;margin:0 0 0 8px;font-size:13px;line-height:18px;color:var(--text)}
++  .ovseg{display:inline-flex;align-items:center;gap:5px}
++  .ovsep{color:var(--muted);margin-right:5px}
++  .ovsw{display:inline-block;width:13px;height:13px;border-radius:27%;flex:none}
++  .ovsw-both{background:var(--n-ct);box-shadow:inset 0 0 0 1px var(--dot-edge)}
++  .ovsw-so{background:var(--n-other);box-shadow:inset 0 0 0 1px var(--dot-edge);width:10px;height:10px}
++  .ovsw-oo{border:2px dashed var(--text)}
++  .ovsw-both.cg{background:var(--c-E);box-shadow:0 0 0 1.5px var(--panel2),0 0 0 3px var(--text)}
++  .ovsw-so.cg{background:var(--c-E)}
++  @media (max-width:699px){.ovline{margin:0}.sumrow>.ovline{order:3;flex-basis:100%}}
++  .ovquick{margin:0 0 8px}
+diff --git a/apps/fretboard/atlaschords.jsx b/apps/fretboard/atlaschords.jsx
+index 90dfd66..0fe6fbb 100644
+--- a/apps/fretboard/atlaschords.jsx
++++ b/apps/fretboard/atlaschords.jsx
+@@ -192,7 +192,7 @@ function VoicingPanel({ card, rows, onPick, onAll }) {
+         <div className="ppanel-b">
+           <Btn onClick={() => go(-1)} aria-label="Previous voicing" disabled={!rows.length}>▲</Btn>
+           <Btn onClick={() => go(1)} aria-label="Next voicing" disabled={!rows.length}>▼</Btn>
+-          <Btn data-open={card.id} onClick={() => onAll(card)}>All positions</Btn>
++          <Btn data-open={card.id} onClick={() => onAll(card)}>Arpeggio</Btn>
+           <SaveStar name={[card.nameTxt + (card.no5 ? " no 5th" : ""), card.typeName, `strings ${card.strTxt}`].filter(Boolean).join(" · ")} />
+         </div>
+       </div>
+diff --git a/apps/fretboard/atlasidentify.jsx b/apps/fretboard/atlasidentify.jsx
+index 0995f5b..38077cc 100644
+--- a/apps/fretboard/atlasidentify.jsx
++++ b/apps/fretboard/atlasidentify.jsx
+@@ -184,7 +184,7 @@ export function IdentifyPage({ tuning, at, setAt, labelMode, setLabelMode, onOpe
+             {shapes.cards.map((c0) => {
+               const c = { ...c0, ...frame(tuning, c0.cells) }, on = c.id === shapes.lit;
+               return (
+-                <AtlasCard key={c.id} card={c} sub={tonesOf(c, labelMode)} on={on} onToggle={() => {}} setHov={() => {}} onOpen={() => onOpen(c)} openLabel="All positions"
++                <AtlasCard key={c.id} card={c} sub={tonesOf(c, labelMode)} on={on} onToggle={() => {}} setHov={() => {}} onOpen={() => onOpen(c)} openLabel="Arpeggio"
+                   mark={c.mark} markColour={c.kind === "caged" ? POS_COLOR[c.form] : c.kind === "shape" ? THEME.sel : null}
+                   formTag={c.kind !== "caged" && c.forms.length ? { label: formName(c.forms), line: formLine(c.forms) } : null}
+                   extraTag={on && c.kind !== "shape" ? { label: "Your shape", colour: THEME.sel } : null}>
+diff --git a/apps/fretboard/chord.jsx b/apps/fretboard/chord.jsx
+index c96674b..86acf70 100644
+--- a/apps/fretboard/chord.jsx
++++ b/apps/fretboard/chord.jsx
+@@ -16,7 +16,8 @@ import { VoicingView } from "./atlaschords.jsx";
+ import { CH_QUALS, chRootName } from "./chordshapes.js";
+ import { chordQ, qualPatch } from "./url.js";
+ 
+-const SHOWS = [["voicing", "Voicing"], ["all", "All positions"], ["inkey", "In key"]];
++// MOCK-UP HARNESS (Harmony round, 3 Dec): All positions renamed Arpeggio (74); In key moved to Harmony · Chords.
++const SHOWS = [["voicing", "Voicing"], ["all", "Arpeggio"]];
+ // Quality (mock-up call 5, the E9 grouped menu): the common qualities, then the More groups.
+ const QUAL_OPTS = [{ group: "Common", items: QUAL_COMMON }, ...QUAL_MORE.map(([group, qs]) => ({ group, items: qs }))];
+ 
+@@ -50,33 +51,7 @@ function ChordView({ tuning, cfg, update, globals, cshow, ch, setCh, at, setAt,
+ 
+   // All positions: the chord picked by Root and Quality (Any chord) or from the key's degrees (v0.41's Chord → In key, kept
+   // here, TC 25 Nov).
+-  const lead = (
+-    <React.Fragment>
+-      {show}
+-      <Grp cap="Pick by">
+-        <Track label="Pick the chord by" cols={2}>
+-          <Seg active={arpMode === "quality"} onClick={() => update({ arpMode: "quality" })}>Root and quality</Seg>
+-          <Seg active={arpMode === "diatonic"} onClick={() => update({ arpMode: "diatonic", arp: "triad" })}>Degree in key</Seg>
+-        </Track>
+-      </Grp>
+-      {arpMode === "quality" ? <ChordGroups cfg={cfg} update={update} onChange={clearLit} /> : (
+-        <React.Fragment>
+-          <KeyGroup cfg={cfg} update={update} view={{ ...cfg, scope: "arpeggio" }} />
+-          <Grp cap="Chord">
+-            <Track label="Chords in the key">{DIATONIC[keyMode].map(([rn, off, q]) => {
+-              const cr = (keyRoot + off) % 12;
+-              return <Seg key={rn} active={root === cr} onClick={() => update({ root: cr, tonality: q === "maj" ? "major" : "minor", arp: q === "dim" ? "dim" : "triad" })}>{rn}</Seg>;
+-            })}</Track>
+-          </Grp>
+-          <Grp cap="Numbers from">
+-            <Track label="Numbers from" cols={2}>
+-              <Seg active={diaLabel === "key"} onClick={() => update({ diaLabel: "key" })}>Key</Seg>
+-              <Seg active={diaLabel === "chord"} onClick={() => update({ diaLabel: "chord" })}>Chord</Seg>
+-            </Track>
+-          </Grp>
+-        </React.Fragment>
+-      )}
+-    </React.Fragment>
+-  );
+-  return <Board tuning={tuning} cfg={{ ...cfg, scope: "arpeggio" }} update={update} globals={globals} lead={lead} labelOpts={CHORD_LABELS} star="summary" />;
++  // MOCK-UP HARNESS (Harmony round, 3 Dec, decision 76): Pick by and Numbers from cut; the chord comes from Root and Quality.
++  const lead = <React.Fragment>{show}<ChordGroups cfg={cfg} update={update} onChange={clearLit} /></React.Fragment>;
++  return <Board tuning={tuning} cfg={{ ...cfg, scope: "arpeggio", arpMode: "quality" }} update={update} globals={globals} lead={lead} labelOpts={CHORD_LABELS} star="summary" />;
+ }
+diff --git a/apps/fretboard/chords.jsx b/apps/fretboard/chords.jsx
+index 120c845..39646ed 100644
+--- a/apps/fretboard/chords.jsx
++++ b/apps/fretboard/chords.jsx
+@@ -66,7 +66,7 @@ const MINOR_Q = new Set(["min", "dim", "m7", "m7b5", "mmaj7", "dim7"]);
+ const STRIP_BREAK = { mmaj7: 6, maj7s5: 6 };
+ // The chord strip: numeral, name and CAGED form per chord, a radio group with ◀ ▶ either side. Arrow keys move and choose
+ // inside it; on the page, ← and → step the chord when focus is not in another control group (Round 5).
+-function ChordStrip({ ladder, deg, setDeg, nameOf, forms }) {
++export function ChordStrip({ ladder, deg, setDeg, nameOf, forms, sub = null, label = "Chords in the key", unit = "chord" }) {
+   const ref = React.useRef(null);
+   const step = (d) => setDeg((deg + d + 7) % 7);
+   const onKeyDown = (e) => {
+@@ -80,8 +80,8 @@ function ChordStrip({ ladder, deg, setDeg, nameOf, forms }) {
+   };
+   return (
+     <div className="strip">
+-      <Btn onClick={() => step(-1)} aria-label="Previous chord">◀</Btn>
+-      <div ref={ref} className="striptrack" role="radiogroup" aria-label="Chords in the key" onKeyDown={onKeyDown}>
++      <Btn onClick={() => step(-1)} aria-label={"Previous " + unit}>◀</Btn>
++      <div ref={ref} className="striptrack" role="radiogroup" aria-label={label} onKeyDown={onKeyDown}>
+         {ladder.map((c, k) => (
+           <button key={c.rn} role="radio" aria-checked={k === deg} tabIndex={k === deg ? 0 : -1} onClick={() => setDeg(k)} className="stripcell transition-colors"
+             aria-label={`${c.rn}, ${nameOf(c)}${forms[k].length ? ", " + formName(forms[k]) : ""}`}
+@@ -98,11 +98,11 @@ function ChordStrip({ ladder, deg, setDeg, nameOf, forms }) {
+               );
+             })() : <span style={{ fontSize: 12.5, fontWeight: k === deg ? 700 : 500 }}>{nameOf(c)}</span>}
+             {/* The shape's CAGED form, underlined in its colour (split for two); no form, no line. */}
+-            <span data-form style={{ fontSize: 11, color: THEME.muted, minHeight: 15, lineHeight: "13px", paddingBottom: 2, backgroundImage: forms[k].length ? formUnderline(forms[k]) : "none", backgroundRepeat: "no-repeat", backgroundPosition: "bottom", backgroundSize: "100% 2px" }}>{formName(forms[k])}</span>
++            <span data-form style={{ fontSize: 11, color: THEME.muted, minHeight: 15, lineHeight: "13px", paddingBottom: 2, backgroundImage: forms[k].length ? formUnderline(forms[k]) : "none", backgroundRepeat: "no-repeat", backgroundPosition: "bottom", backgroundSize: "100% 2px" }}>{sub ? sub(c, k) : formName(forms[k])}</span>
+           </button>
+         ))}
+       </div>
+-      <Btn onClick={() => step(1)} aria-label="Next chord">▶</Btn>
++      <Btn onClick={() => step(1)} aria-label={"Next " + unit}>▶</Btn>
+     </div>
+   );
+ }
+@@ -111,7 +111,7 @@ const formUnderline = (fs) => (fs.length > 1 ? `linear-gradient(90deg, ${POS_COL
+ 
+ // lead: the Chord tab's Show and the Key (Build A). Scale behind is cut (streamline cut 16, TC 25 Nov). tail: the bar's last
+ // group (Neck size, Build C); size: the neck size.
+-export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabelMode, lead = null, tail = null, size = "L", hand = "right" }) {
++export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabelMode, lead = null, tail = null, size = "L", hand = "right", extra = null }) {
+   const { keyRoot, keyMode } = cfg;
+   const { deg, strSet, inv, sev, strSet7, inv7, drop3, strSet3, inv3, harm } = ch;
+   // Triads, drop-2 and drop-3 sevenths each keep their own string set and inversion (Rounds 8 and 10).
+@@ -237,8 +237,8 @@ export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabel
+           <Track label="Chords" cols={2}>{[[false,"Triads"],[true,"Sevenths"]].map(([v,l]) => <Seg key={l} active={sev === v} onClick={() => opt("sev", v)}>{l}</Seg>)}</Track>
+         </Grp>
+         {/* Round 10: Voicing (Drop 2 / Drop 3) and, in a minor key, Minor scale (Natural / Harmonic) for Sevenths only. */}
+-        {sev && <Grp cap="Voicing">
+-          <Track label="Voicing" cols={2}>{[[false,"Drop 2"],[true,"Drop 3"]].map(([v,l]) => <Seg key={l} active={drop3 === v} onClick={() => opt("drop3", v)}>{l}</Seg>)}</Track>
++        {sev && <Grp cap="Type">
++          <Track label="Type" cols={2}>{[[false,"Drop 2"],[true,"Drop 3"]].map(([v,l]) => <Seg key={l} active={drop3 === v} onClick={() => opt("drop3", v)}>{l}</Seg>)}</Track>
+         </Grp>}
+         {sev && keyMode === "minor" && <Grp cap="Minor scale">
+           <Track label="Minor scale" cols={2}>{[[false,"Natural"],[true,"Harmonic"]].map(([v,l]) => <Seg key={l} active={harm === v} onClick={() => opt("harm", v)}>{l}</Seg>)}</Track>
+@@ -254,6 +254,7 @@ export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabel
+       <div className="boardwrap">
+         <div className="sumrow">
+           <span data-summary aria-live="polite" className="text-sm font-semibold text-body">{summary}</span>
++          {extra && extra(cur, nameOf(cur))}
+           <span className="sumstar"><SaveStar name={summary} /></span>
+         </div>
+         <div ref={scrollRef} className="neck overflow-x-auto pb-2 rounded-xl" style={{ background: THEME.panel2 }}>
+diff --git a/apps/fretboard/desc.jsx b/apps/fretboard/desc.jsx
+index 28ea613..712466e 100644
+--- a/apps/fretboard/desc.jsx
++++ b/apps/fretboard/desc.jsx
+@@ -3,9 +3,12 @@
+ export const DESC = {
+   scale: "One scale or mode across the neck, with its runs and CAGED positions listed below.",
+   voicing: "One voicing of a chord on the neck, with every voicing of that chord listed below.",
+-  all: "Every tone of one chord across the neck, with its five CAGED positions.",
++  all: "One chord's arpeggio: every chord tone across the neck, with its five CAGED positions.",
+   inkey: "The seven chords of a key in one shape on one string set, stepped through in order.",
+   identify: "One note per string, tapped on the neck, named as a chord, with the voicings that match it.",
+   modes: "The seven modes of one parent major key, with a finder for a mode's parent key.",
++  // MOCK-UP HARNESS (Harmony round, 3 Dec).
++  intervals: "A key's 3rds, 4ths, 6ths or 10ths as two-note pairs: a walk up one string pair, or every pair inside the frets shown.",
++  hmodes: "The seven modes of the key's parent major, with a finder for a mode's parent key.",
+ };
+ export const Desc = ({ view }) => <p className="vdesc" data-desc={view}>{DESC[view]}</p>;
+diff --git a/apps/fretboard/harmony.jsx b/apps/fretboard/harmony.jsx
+new file mode 100644
+index 0000000..8d1affb
+--- /dev/null
++++ b/apps/fretboard/harmony.jsx
+@@ -0,0 +1,195 @@
++// MOCK-UP HARNESS ONLY (Harmony round, 3 Dec 2026; docs/reviews/Harmony_Mockup_2026-12-03.md). Not app code: applied to a
++// scratch copy by capture_harmony.py to draw the Harmony tab (decisions 59, 73–81): Intervals · Chords · Modes, the Modes
++// tab's place. Chords is In key moved unchanged (caption Type); Modes reads the shared Key.
++import React, { useMemo, useEffect } from "../../core/react.js";
++import { THEME } from "../../core/theme.js";
++import { KEY_NAME } from "../../core/notes.js";
++import { MODE_IV } from "../../core/scales.js";
++import { accs, keySpelling, uniAcc } from "../../core/spelling.js";
++import { Seg, Track, Btn, Bar, Grp, Tabs, LabelsGrp, INKEY_LABELS } from "../../core/ui.jsx";
++import { MARKERS, inlayAt, neckOf, neckCols } from "./guitar.js";
++import { POS_MAJOR, POS_MINOR, winsAt, formFill } from "./caged.js";
++import { TILE, outlineMask } from "../../core/marker.js";
++import { KeyGroup, FretsGrp } from "./neck.jsx";
++import { ChordsPage, ChordStrip } from "./chords.jsx";
++import { ModesPage } from "./modes.jsx";
++import { Desc } from "./desc.jsx";
++import { SaveStar } from "./savestar.jsx";
++import { keyPatch } from "./state.js";
++import { INT_PAIRS, INT_NAME, pairName, pairDefault, intervalWalk, intervalAll, qualOf, upperLabel } from "./intervals.js";
++
++export const HARMONY_VIEWS = [["intervals", "Intervals"], ["chords", "Chords"], ["modes", "Modes"]];
++export const IV_DEFAULT = { n: 3, pair: "12", deg: 0 };
++
++export function HarmonyPage({ hv, setHv, tuning, cfg, update, globals, iv, setIv, ch, setCh, md, setMd, onNeck, onArp }) {
++  const keyNames = KEY_NAME[cfg.keyMode].map((n, i) => [i, uniAcc(n)]);
++  const keyBar = <KeyGroup cfg={cfg} update={update} names={keyNames} />;
++  const labels = <LabelsGrp value={globals.labelMode} set={globals.setLabelMode} opts={INKEY_LABELS} />;
++  let view;
++  if (hv === "chords") {
++    view = <ChordsPage tuning={tuning} cfg={cfg} update={update} ch={ch} setCh={setCh} labelMode={globals.labelMode} setLabelMode={globals.setLabelMode} size={globals.neckSize} hand={globals.hand} lead={keyBar} tail={labels}
++      extra={(cur, name) => <Btn data-arp onClick={() => onArp && onArp(cur)} aria-label={`Arpeggio of ${name}`}>Arpeggio</Btn>} />;
++  } else if (hv === "modes") {
++    const parentPc = cfg.keyMode === "major" ? cfg.keyRoot : (cfg.keyRoot + 3) % 12;
++    const pName = uniAcc(KEY_NAME.major[parentPc]), kName = uniAcc(KEY_NAME[cfg.keyMode][cfg.keyRoot]);
++    const note = cfg.keyMode === "minor" ? <span>{kName} minor is Aeolian, the 6th mode of {pName} major</span> : null;
++    view = <ModesPage md={md} setMd={setMd} onNeck={onNeck} keyBar={keyBar} parentPc={parentPc} mark={cfg.keyMode === "minor" ? 5 : null} note={note}
++      onParent={(p) => update(keyPatch(cfg, { keyRoot: p, keyMode: "major", mode: "ionian" }))} labelOpts={[["notes", "Notes"], ["numbers", "Degrees"]]} />;
++  } else {
++    view = <IntervalsView tuning={tuning} cfg={cfg} iv={iv} setIv={setIv} globals={globals} lead={keyBar} labels={labels} />;
++  }
++  return (
++    <React.Fragment>
++      <Tabs label="Harmony views" sub items={HARMONY_VIEWS} value={hv} onChange={setHv} />
++      <Desc view={hv === "chords" ? "inkey" : hv === "modes" ? "hmodes" : "intervals"} />
++      {view}
++    </React.Fragment>
++  );
++}
++
++// Harmony · Intervals (concept §4): Key · Interval · Strings, then Frets and Labels. One pair: the walk I to I; All: every
++// pair inside Frets (the workbook's boxes). Chosen degree filled in its CAGED window color (decision 79: the key's windows
++// that hold both notes, split for two, neutral for none); the others open squares with muted labels (In key's model).
++function IntervalsView({ tuning, cfg, iv, setIv, globals, lead, labels }) {
++  const { keyRoot, keyMode } = cfg;
++  const { n, pair, deg } = iv;
++  const all = pair === "all";
++  const { labelMode, range, neckSize: size, hand } = globals;
++  const lo = all ? range.lo : 0, hi = all ? range.hi : tuning.frets;
++  const set = (p) => setIv((v) => ({ ...v, ...p }));
++  const setDeg = (d) => set({ deg: d });
++  const keySp = useMemo(() => keySpelling(keyRoot, keyMode), [keyRoot, keyMode]);
++  const nm = (pc) => accs(keySp[pc].name);
++  const posList = keyMode === "major" ? POS_MAJOR : POS_MINOR;
++  const winOf = (cells) => {
++    const [a, b] = cells.map((c) => winsAt(keyRoot, posList, c.f));
++    return a.filter((p) => b.includes(p)).map((p) => p.letter);
++  };
++  const pairs = useMemo(() => (all ? intervalAll(tuning, keyRoot, keyMode, n, lo, hi) : intervalWalk(tuning, keyRoot, keyMode, n, pair)), [tuning, keyRoot, keyMode, n, pair, lo, hi]);
++  const forms = useMemo(() => pairs.map((p) => winOf(p.cells)), [pairs]);
++  // The strip: the seven degrees, each with its size (M3, m3, P4, A4 …) and, on a walk, its window underline.
++  const strip = useMemo(() => Array.from({ length: 7 }, (_, k) => {
++    const p = all ? (pairs.find((x) => x.k === k) || { k, d: 0, lpc: 0, upc: 0, cells: [], frets: [0] }) : pairs[k];
++    return { ...p, rn: (all ? walkRn(keyMode, k) : p.rn), root: p.lpc, q: "" };
++  }), [pairs, all, keyMode]);
++  const stripForms = all ? strip.map(() => []) : forms.slice(0, 7);
++  const nameOf = (c) => `${nm(c.lpc)}–${nm(c.upc)}`;
++
++  const nnsT = keyMode === "major" ? keyRoot : (keyRoot + 3) % 12;
++  const nns = (pc) => {
++    const a = keySp[pc], t = keySp[nnsT];
++    if (!a || !t) return "";
++    const k = (((a.letter - t.letter) % 7) + 7) % 7;
++    let d = (((pc - nnsT - MODE_IV.ionian[k]) % 12) + 12) % 12;
++    if (d > 6) d -= 12;
++    return accs((d > 0 ? "#".repeat(d) : "b".repeat(-d)) + (k + 1));
++  };
++  // Intervals labels are pair-relative, and on All a note can sit in two pairs (a B-string note is the top of a 2–3 pair and
++  // the bottom of a 1–2 pair), so there only the chosen degree's pairs carry them; Notes and NNS label every note.
++  const label = (cell, p) => labelMode === "none" ? "" : labelMode === "name" ? nm(cell.pc) : labelMode === "nns" ? nns(cell.pc) : all && p.k !== deg ? "" : cell.lower ? "1" : upperLabel(p.d);
++
++  // One mark per cell: the chosen degree's pairs first.
++  const cell = {};
++  const order = pairs.map((p, i) => i).sort((a, b) => (pairs[a].k === deg ? 0 : 1) - (pairs[b].k === deg ? 0 : 1));
++  order.slice().reverse().forEach((i) => pairs[i].cells.forEach((c) => { cell[c.s * 100 + c.f] = { i, c, p: pairs[i] }; }));
++  const onSet = (s) => all || pairs.some((p) => p.cells.some((c) => c.s === s));
++
++  const scrollRef = React.useRef(null);
++  useEffect(() => {
++    const el = scrollRef.current;
++    if (all || !el || el.scrollWidth <= el.clientWidth) return;
++    const cur = pairs[deg];
++    const a = el.querySelector(`[data-fret="${Math.max(0, Math.min(...cur.frets) - 2)}"]`), b = el.querySelector(`[data-fret="${Math.min(tuning.frets, Math.max(...cur.frets) + 2)}"]`);
++    if (!a || !b) return;
++    const box = el.getBoundingClientRect(), l = a.getBoundingClientRect().left - box.left + el.scrollLeft, r = b.getBoundingClientRect().right - box.left + el.scrollLeft;
++    el.scrollTo({ left: (l + r) / 2 - el.clientWidth / 2, behavior: "auto" });
++  }, [pairs, deg, size, hand, all]);
++
++  const G = neckOf(size), cellH = G.cellH, fontPx = G.font;
++  const COLS = neckCols(tuning, G, lo, hi);
++  const col = (f) => f - lo + 2;
++  const renderRow = (s) => {
++    const cells = [];
++    for (let f = lo; f <= hi; f++) {
++      const hit = cell[s * 100 + f];
++      let dot = null;
++      if (hit) {
++        const chosen = hit.p.k === deg, fs = forms[hit.i], fill = formFill(fs);
++        const lab = label(hit.c, hit.p);
++        const title = `${hit.p.rn} ${nm(hit.p.lpc)}–${nm(hit.p.upc)} · ${nm(hit.c.pc)}`;
++        dot = chosen ? (
++          <div data-pair={hit.i} data-chosen="1" title={title} className={"fdot " + TILE + " relative flex items-center justify-center"} style={{ width: G.tile, height: G.tile, background: fill, color: THEME.ink, fontSize: fontPx, fontWeight: 800, zIndex: 3 }}>{lab}</div>
++        ) : (
++          <React.Fragment>
++            <div data-pair={hit.i} title={title} className={TILE + " relative"} style={{ width: G.ladder, height: G.ladder, background: fs.length ? fill : THEME.edge, zIndex: 2, ...outlineMask(2) }} />
++            {lab && <span aria-hidden="true" className="absolute flex items-center justify-center" style={{ inset: 0, color: THEME.muted, fontSize: fontPx, fontWeight: 500, zIndex: 3, pointerEvents: "none" }}>{lab}</span>}
++          </React.Fragment>
++        );
++      }
++      cells.push(
++        <div key={f} data-fret={s === 0 ? f : undefined} className="fc relative flex items-center justify-center" style={{ gridRow: s + 2, gridColumn: col(f), height: cellH, borderInlineEnd: f === 0 ? `5px solid ${THEME.nut}` : `2px solid ${THEME.fret}`, background: f === 0 ? THEME.track : undefined }}>
++          {inlayAt(tuning.strings, s, f) && <span className="inlay" style={{ width: G.inlay, height: G.inlay }} />}
++          <div className="absolute left-0 right-0" style={{ top: "50%", transform: "translateY(-50%)", height: tuning.gauges[s], background: THEME.edge }} />
++          {dot}
++        </div>
++      );
++    }
++    return (
++      <div key={s} className="contents">
++        <div className="flex items-center justify-center text-xs font-semibold" style={{ gridRow: s + 2, gridColumn: 1, height: cellH, color: onSet(s) ? THEME.text : THEME.muted }}>{tuning.labels[s]}</div>
++        {cells}
++      </div>
++    );
++  };
++  // Numerals above the neck, over each pair's lower note: every pair on a walk, the chosen degree's copies on All.
++  const nums = [];
++  const used = new Set();
++  pairs.forEach((p, i) => {
++    if (all && p.k !== deg) return;
++    const f = p.cells[0].f;
++    if (used.has(f)) return;
++    used.add(f);
++    nums.push(<div key={"rn" + i} data-numeral={p.k} className="ltr flex items-end justify-center" style={{ gridRow: 1, gridColumn: col(f), height: 22, paddingBottom: 2, fontSize: 12.5, fontWeight: 700, whiteSpace: "nowrap", color: p.k === deg ? THEME.text : THEME.muted }}>{p.rn}</div>);
++  });
++
++  const cur = strip[deg];
++  const keyName = uniAcc(KEY_NAME[keyMode][keyRoot]);
++  const summary = `${keyName} ${keyMode} · ${INT_NAME[n]} · ${cur.rn} · ${nameOf(cur)}, ${qualOf(cur.d)[1]} · ${all ? `every string pair, frets ${range.label}` : `strings ${pairName(pair)}`}`;
++  const pickN = (v) => set({ n: v, pair: pair === "all" ? "all" : INT_PAIRS[v].includes(pair) ? pair : pairDefault(v) });
++
++  return (
++    <div>
++      <Bar>
++        {lead}
++        <Grp cap="Interval">
++          <Track label="Interval" cols={4}>{[3, 4, 6, 10].map((v) => <Seg key={v} active={n === v} onClick={() => pickN(v)}>{INT_NAME[v]}</Seg>)}</Track>
++        </Grp>
++        <Grp cap="Strings">
++          <Track label="Strings" cols={INT_PAIRS[n].length + 1}>{[...INT_PAIRS[n], "all"].map((p) => <Seg key={p} active={pair === p} onClick={() => set({ pair: p })}>{p === "all" ? "All" : pairName(p)}</Seg>)}</Track>
++        </Grp>
++      </Bar>
++      <Bar label="Display">
++        <FretsGrp globals={globals} off={!all} />
++        {labels}
++      </Bar>
++      <div className="boardwrap">
++        <div className="sumrow">
++          <span data-summary aria-live="polite" className="text-sm font-semibold text-body">{summary}</span>
++          <span className="sumstar"><SaveStar name={summary} /></span>
++        </div>
++        <div ref={scrollRef} className="neck overflow-x-auto pb-2 rounded-xl" style={{ background: THEME.panel2 }}>
++          <div className="grid p-3" style={{ gridTemplateColumns: COLS, width: "100%", minWidth: "min-content" }}>
++            {nums}
++            <div style={{ gridRow: 1, gridColumn: 1, height: 22 }} />
++            {Array.from({ length: tuning.strings }, (_, s) => renderRow(s))}
++            {Array.from({ length: hi - lo + 1 }, (_, j) => lo + j).map((f) => (
++              <div key={"n" + f} className="flex items-center justify-center text-xs" style={{ gridRow: tuning.strings + 2, gridColumn: col(f), height: 24, color: MARKERS[f] ? THEME.text : THEME.muted, fontWeight: MARKERS[f] ? 700 : 400 }}>{f}</div>
++            ))}
++          </div>
++        </div>
++        <ChordStrip ladder={strip} deg={deg} setDeg={setDeg} nameOf={nameOf} forms={stripForms} sub={(c) => qualOf(c.d)[0]} label="Pairs in the key" unit="pair" />
++      </div>
++    </div>
++  );
++}
++const walkRn = (keyMode, k) => ({ major: ["I", "ii", "iii", "IV", "V", "vi", "vii°"], minor: ["i", "ii°", "III", "iv", "v", "VI", "♭VII"] })[keyMode][k];
+diff --git a/apps/fretboard/intervals.js b/apps/fretboard/intervals.js
+new file mode 100644
+index 0000000..14cde8e
+--- /dev/null
++++ b/apps/fretboard/intervals.js
+@@ -0,0 +1,71 @@
++// MOCK-UP HARNESS (Harmony round, 3 Dec 2026): Harmony · Intervals, the pairs of a key. Written as the build would use it;
++// pure, no React. The walk follows In key's triadLadder rule (chords.jsx): I at its lowest place on the pair, each pair
++// climbing from the one below, a pair past the last fret dropped an octave.
++import { MODE_IV } from "../../core/scales.js";
++import { DIATONIC } from "../../core/chords.js";
++
++// String pairs per interval, app's string numbers, top string first (as SET_NAME). Index into tuning arrays = number − 1.
++export const INT_PAIRS = {
++  3: ["12", "23", "34", "45", "56"],
++  4: ["12", "23", "34", "45", "56"],
++  6: ["13", "24", "35", "46"],
++  10: ["14", "25", "36"],
++};
++export const INT_NAME = { 3: "3rds", 4: "4ths", 6: "6ths", 10: "10ths" };
++export const pairName = (p) => `${p[0]}–${p[1]}`;
++// Each interval's default pair: the one that holds string 1.
++export const pairDefault = (n) => INT_PAIRS[n][0];
++// The interval's size by semitones: short name and long name.
++const QUAL = { 3: ["m3", "minor 3rd"], 4: ["M3", "major 3rd"], 5: ["P4", "perfect 4th"], 6: ["A4", "augmented 4th"], 8: ["m6", "minor 6th"],
++  9: ["M6", "major 6th"], 15: ["m10", "minor 10th"], 16: ["M10", "major 10th"] };
++export const qualOf = (d) => QUAL[d] || ["?", "?"];
++// The upper note's label from the lower note (Labels: Intervals). The lower note reads 1.
++const UPPER = { 3: "♭3", 4: "3", 5: "4", 6: "♯4", 8: "♭6", 9: "6", 15: "♭10", 16: "10" };
++export const upperLabel = (d) => UPPER[d] || "?";
++
++// Degree k's pair (decision 68): 3rds, 4ths and 10ths named by the lower note; a 6th by the degree of the 3rd it inverts
++// (I in C = E below C). Returns the lower and upper pitch classes and the size in semitones.
++export function pairNotes(keyRoot, keyMode, n, k) {
++  const sc = MODE_IV[keyMode === "major" ? "ionian" : "aeolian"];
++  const pc = (j) => (keyRoot + sc[((j % 7) + 7) % 7]) % 12;
++  const [lo, up] = n === 3 ? [k, k + 2] : n === 4 ? [k, k + 3] : n === 10 ? [k, k + 2] : [k + 2, k + 7];
++  const lpc = pc(lo), upc = pc(up);
++  const d = ((upc - lpc + 12) % 12) + (n === 10 ? 12 : 0);
++  return { lpc, upc, d };
++}
++const upTo = (m, pc) => { let x = m; while (((x % 12) + 12) % 12 !== pc) x++; return x; };
++
++// The walk on one pair: eight pairs, I to I. cells low string first.
++export function intervalWalk(tuning, keyRoot, keyMode, n, pair) {
++  const sl = +pair[1] - 1, sh = +pair[0] - 1;
++  const rns = DIATONIC[keyMode].map(([rn]) => rn);
++  let prev = null;
++  return Array.from({ length: 8 }, (_, k) => {
++    const { lpc, upc, d } = pairNotes(keyRoot, keyMode, n, k % 7);
++    let m;
++    if (prev === null) { m = upTo(tuning.openAbs[sl], lpc); while (m + d - tuning.openAbs[sh] < 0) m += 12; }
++    else m = upTo(prev + 1, lpc);
++    prev = m;
++    let frets = [m - tuning.openAbs[sl], m + d - tuning.openAbs[sh]];
++    if (Math.max(...frets) > tuning.frets) frets = frets.map((f) => f - 12);
++    return { k: k % 7, rn: rns[k % 7], d, lpc, upc, pair, cells: [{ s: sl, f: frets[0], pc: lpc, lower: true }, { s: sh, f: frets[1], pc: upc, lower: false }], frets };
++  });
++}
++// Strings: All. Every pair of the interval on every pair of strings for it, both notes inside frets lo–hi.
++export function intervalAll(tuning, keyRoot, keyMode, n, lo, hi) {
++  const rns = DIATONIC[keyMode].map(([rn]) => rn);
++  const out = [];
++  INT_PAIRS[n].forEach((pair) => {
++    const sl = +pair[1] - 1, sh = +pair[0] - 1;
++    for (let k = 0; k < 7; k++) {
++      const { lpc, upc, d } = pairNotes(keyRoot, keyMode, n, k);
++      for (let f = lo; f <= hi; f++) {
++        if ((tuning.open[sl] + f) % 12 !== lpc) continue;
++        const fu = tuning.openAbs[sl] + f + d - tuning.openAbs[sh];
++        if (fu < lo || fu > hi) continue;
++        out.push({ k, rn: rns[k], d, lpc, upc, pair, cells: [{ s: sl, f, pc: lpc, lower: true }, { s: sh, f: fu, pc: upc, lower: false }], frets: [f, fu] });
++      }
++    }
++  });
++  return out;
++}
+diff --git a/apps/fretboard/main.jsx b/apps/fretboard/main.jsx
+index e7d1662..060ee35 100644
+--- a/apps/fretboard/main.jsx
++++ b/apps/fretboard/main.jsx
+@@ -15,6 +15,8 @@ import { ScalePage } from "./scale.jsx";
+ import { ChordPage } from "./chord.jsx";
+ import { IdentifyPage } from "./atlasidentify.jsx";
+ import { ModesPage } from "./modes.jsx";
++// MOCK-UP HARNESS (Harmony round, 3 Dec): the Harmony tab in the Modes tab's place; Identify reads Chord finder (decision 80).
++import { HarmonyPage, IV_DEFAULT } from "./harmony.jsx";
+ import { SettingsMenu } from "./head.jsx";
+ import { Desc } from "./desc.jsx";
+ import { storedHand, applyHand } from "../../core/hand.js";
+@@ -41,15 +43,19 @@ const starters = () => {
+ };
+ 
+ // The four tabs (Build A, E9 model, TC 25 Nov): one neck per working page with a list under it; Modes is the chart.
+-const TABS = [["scale", "Scale"], ["chord", "Chord"], ["identify", "Identify"], ["modes", "Modes"]];
++const TABS = [["scale", "Scale"], ["chord", "Chord"], ["identify", "Chord finder"], ["harmony", "Harmony"]];
+ 
+ function FretboardTrainer() {
+   // The tuning every page draws from (tunings layer). Standard only (TC, 25 Nov: drop and other tunings are out of this
+   // app), so it is not state or part of the link.
+   const tuning = STANDARD;
+   // Every value starts from the URL (Round 7); v0.41 links are mapped to the new tabs in url.js.
+-  const [page, setPage] = useState(URL_INIT.top.page);
+-  const [cshow, setCshow] = useState(URL_INIT.top.cshow);
++  const H0 = window.__HARM || {};
++  const p0 = H0.page || URL_INIT.top.page, c0 = H0.cshow || URL_INIT.top.cshow;
++  const [page, setPage] = useState(p0 === "modes" || (p0 === "chord" && c0 === "inkey") ? "harmony" : p0);
++  const [cshow, setCshow] = useState(c0 === "inkey" ? "voicing" : c0);
++  const [hv, setHv] = useState(H0.hv || (p0 === "modes" ? "modes" : c0 === "inkey" && p0 === "chord" ? "chords" : "intervals"));
++  const [iv, setIv] = useState({ ...IV_DEFAULT, ...(H0.iv || {}) });
+   const [labelMode, setLabelMode] = useState(URL_INIT.top.labelMode);
+   const [isolate, setIsolate] = useState(URL_INIT.top.isolate);
+   const [ghost, setGhost] = useState(URL_INIT.top.ghost);
+@@ -237,7 +243,7 @@ function FretboardTrainer() {
+       {/* The tabs (v0.50, TC 29 Nov): a tab bar of their own under the head, so they read as places, not as settings. */}
+       <nav aria-label="Tabs"><Tabs label="Tabs" items={TABS} value={pane ? null : page} onChange={(k) => go(k)} /></nav>
+       {/* One sentence on the view (v0.57); the Chord tab's views have theirs under the view tabs. */}
+-      {!pane && page !== "chord" && <Desc view={page} />}
++      {!pane && page !== "chord" && page !== "harmony" && <Desc view={page} />}
+ 
+       {/* Saving from a neck is announced here; the Saved page has its own status line. */}
+       <p className="sr-only" aria-live="polite">{pane !== "saved" && sv.status ? sv.status.text : ""}</p>
+@@ -249,7 +255,8 @@ function FretboardTrainer() {
+         : page === "scale" ? <ScalePage tuning={tuning} cfg={cfg} update={up} globals={globals} at={at} setAt={setAt} />
+         : page === "chord" ? <ChordPage tuning={tuning} cfg={cfg} update={up} globals={globals} cshow={cshow} setCshow={setCshow} ch={ch} setCh={setCh} at={at} setAt={setAt} onAll={openChord} />
+         : page === "identify" ? <IdentifyPage tuning={tuning} at={at} setAt={setAt} labelMode={lm} setLabelMode={setLabelMode} onOpen={openChord} toVoicings={toVoicings} range={range} hand={hand} />
+-        : <ModesPage md={md} setMd={setMd} onNeck={showMode} />}
++        : <HarmonyPage hv={hv} setHv={setHv} tuning={tuning} cfg={cfg} update={up} globals={{ ...globals, labelMode: labelMode }} iv={iv} setIv={setIv} ch={ch} setCh={setCh} md={md} setMd={setMd} onNeck={showMode}
++            onArp={(c) => openChord({ q: ({ maj: "major", min: "minor", m7: "min7" })[c.q] || c.q, root: c.root, pos: null })} />}
+       </div>
+     </div>
+     </SavedCtx.Provider>
+diff --git a/apps/fretboard/modes.jsx b/apps/fretboard/modes.jsx
+index 2fe9935..bf233fc 100644
+--- a/apps/fretboard/modes.jsx
++++ b/apps/fretboard/modes.jsx
+@@ -6,8 +6,12 @@ import { Btn, Bar, Grp, Sel, LabelsGrp } from "../../core/ui.jsx";
+ // "1m<sup>7♭5</sup>" as text with a superscript, without innerHTML.
+ const supText = (s) => s.split(/<sup>|<\/sup>/).map((t, i) => (i % 2 ? <sup key={i}>{t}</sup> : t));
+ 
+-export function ModesPage({ md, setMd, onNeck }) {
+-  const { parent, view, hit, lkRoot, lkMode, open } = md;
++// MOCK-UP HARNESS (Harmony round, 3 Dec, decisions 75 and 80): as Harmony · Modes the chart reads the shared Key (keyBar,
++// parentPc; a minor key shows its relative major's modes with Aeolian marked), the finder moves the shared Key (onParent),
++// and the labels read Notes · Degrees.
++export function ModesPage({ md, setMd, onNeck, keyBar = null, parentPc = null, mark = null, note = null, onParent = null, labelOpts = [["notes", "Notes"], ["numbers", "Numbers"]] }) {
++  const { view, hit, lkRoot, lkMode, open } = md;
++  const parent = parentPc === null ? md.parent : parentPc;
+   const key = MODE_REF.order[parent];
+   const sc = MODE_REF.keys[key];
+   const set = (p) => setMd((m) => ({ ...m, ...p }));
+@@ -17,6 +21,7 @@ export function ModesPage({ md, setMd, onNeck }) {
+     if (r === "" || m === "") { set({ lkRoot: r, lkMode: m }); return; }
+     const p = (((+r - MODE_REF_OFF[+m]) % 12) + 12) % 12;
+     set({ lkRoot: r, lkMode: m, parent: p, hit: +m });
++    if (onParent) onParent(p);
+     setTimeout(() => {
+       const el = rowRefs.current[+m];
+       if (el && el.scrollIntoView) el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+@@ -30,19 +35,19 @@ export function ModesPage({ md, setMd, onNeck }) {
+       {/* The bar (Build A, E9 model): Parent key as a gold menu and Find a parent key; View is the shared Labels control, in the
+           same spot as on the other tabs (mock-up). */}
+       <Bar>
+-        <Grp cap="Parent key"><Sel label="Parent key" gold value={parent} options={MODE_REF.order.map((k, i) => [i, k])} onChange={(v) => set({ parent: +v, hit: null, lkRoot: "", lkMode: "" })} /></Grp>
++        {keyBar || <Grp cap="Parent key"><Sel label="Parent key" gold value={parent} options={MODE_REF.order.map((k, i) => [i, k])} onChange={(v) => set({ parent: +v, hit: null, lkRoot: "", lkMode: "" })} /></Grp>}
+         <Grp cap="Find a parent key">
+           <Sel label="Root" value={lkRoot} options={[["", "Root…"], ...MODE_REF.rootLabels.map((l, p) => [p, l])]} onChange={(v) => lookup(v, lkMode)} />
+           <Sel label="Mode" value={lkMode} options={[["", "Mode…"], ...MODE_REF.modes.map((m, i) => [i, m.name])]} onChange={(v) => lookup(lkRoot, v)} />
+         </Grp>
+       </Bar>
+       <Bar label="Display">
+-        <LabelsGrp value={view} set={(v) => set({ view: v })} opts={[["notes", "Notes"], ["numbers", "Numbers"]]} />
++        <LabelsGrp value={view} set={(v) => set({ view: v })} opts={labelOpts} />
+       </Bar>
+       <div className="sumrow">
+         <span data-lookup className="text-sm font-semibold text-body" aria-live="polite">{found
+           ? `Parent key: ${key} major (${sc[hit]} ${MODE_REF.modes[hit].name} is its ${MODE_ORD[hit]} mode)`
+-          : <span className="text-muted" style={{ fontWeight: 500 }}>Find a parent key: choose a root and a mode.</span>}</span>
++          : note ? note : <span className="text-muted" style={{ fontWeight: 500 }}>Find a parent key: choose a root and a mode.</span>}</span>
+       </div>
+ 
+       <section className="card" aria-labelledby="modes-title">
+@@ -55,7 +60,7 @@ export function ModesPage({ md, setMd, onNeck }) {
+             const name = `${sc[i]} ${m.name}`;
+             const isOpen = open.includes(i);
+             return (
+-              <tbody key={i} role="rowgroup" ref={(el) => { rowRefs.current[i] = el; }} className={"mbody" + (hit === i ? " hit" : "")}>
++              <tbody key={i} role="rowgroup" ref={(el) => { rowRefs.current[i] = el; }} className={"mbody" + (hit === i || mark === i ? " hit" : "")}>
+                 <tr role="row" className="mrow" data-mode-row={m.name}>
+                   <td role="cell" className="c-deg">{m.deg}</td>
+                   <td role="cell" className="c-mode" style={{ fontWeight: 700 }}>{m.name}</td>
+diff --git a/apps/fretboard/neck.jsx b/apps/fretboard/neck.jsx
+index c9b0126..1c378b6 100644
+--- a/apps/fretboard/neck.jsx
++++ b/apps/fretboard/neck.jsx
+@@ -35,16 +35,16 @@ export function KeyGroup({ cfg, update, view = cfg, names = null }) {
+ // Frets is the part of the neck shown (the lists keep what fits inside it); Neck size scales the neck (kept per browser).
+ // Frets (v0.50, TC 29 Nov): Full neck, 0–15, or a 5- or 7-fret window that ‹ › slide a fret at a time across the neck.
+ // Left-handed (v0.52): ‹ › follow the screen, so on a mirrored neck ‹ moves the window up the neck (to the left) and › down.
+-export function FretsGrp({ globals }) {
++export function FretsGrp({ globals, off = false }) {
+   const r = globals.range, kind = fretKind(r.key);
+   const pick = (v) => globals.setRange(v === "w5" || v === "w7" ? windowKey(+v.slice(1), r.lo) : v);
+   const slide = (d) => globals.setRange(windowKey(r.n, r.lo + d));
+-  const down = <Btn key="d" onClick={() => slide(-1)} disabled={r.lo <= 0} aria-label="Window down a fret">{globals.hand === "left" ? "›" : "‹"}</Btn>;
+-  const up = <Btn key="u" onClick={() => slide(1)} disabled={r.hi >= r.top} aria-label="Window up a fret">{globals.hand === "left" ? "‹" : "›"}</Btn>;
++  const down = <Btn key="d" onClick={() => slide(-1)} disabled={off || r.lo <= 0} aria-label="Window down a fret">{globals.hand === "left" ? "›" : "‹"}</Btn>;
++  const up = <Btn key="u" onClick={() => slide(1)} disabled={off || r.hi >= r.top} aria-label="Window up a fret">{globals.hand === "left" ? "‹" : "›"}</Btn>;
+   const val = <span key="v" className="stepval" aria-live="polite" data-window>{r.label}</span>;
+   return (
+     <Grp cap="Frets">
+-      <Sel label="Frets" value={kind} options={FRET_MENU} onChange={pick} />
++      <Sel label="Frets" value={kind} options={FRET_MENU} onChange={pick} disabled={off} />
+       {r.n > 0 && (
+         <span className="stepper" role="group" aria-label="Window">
+           {globals.hand === "left" ? [up, val, down] : [down, val, up]}
+@@ -56,10 +56,10 @@ export function FretsGrp({ globals }) {
+ // Dot color (v0.57, TC 30 Nov, HANDOFF §4 items 31–32): the bar's second row, where Neck size was (Neck size went to
+ // Settings). CAGED colors each note by its window, split where two share it; Neutral makes chord tones light and other notes
+ // gray. The CAGED colors' palette (Standard or Color-safe) is in Settings; Neutral leaves it as it is (item 22 a). In links.
+-export function DotGrp({ globals }) {
++export function DotGrp({ globals, off = false }) {
+   return (
+     <Grp cap="Dot color">
+-      <Track label="Dot color" cols={2}>{[["caged", "CAGED"], ["neutral", "Neutral"]].map(([k, l]) => <Seg key={k} active={globals.dotColour === k} onClick={() => globals.setDotColour(k)}>{l}</Seg>)}</Track>
++      <Track label="Dot color" cols={2}>{[["caged", "CAGED"], ["neutral", "Neutral"]].map(([k, l]) => <Seg key={k} active={!off && globals.dotColour === k} disabled={off} onClick={() => globals.setDotColour(k)}>{l}</Seg>)}</Track>
+     </Grp>
+   );
+ }
+@@ -260,13 +260,13 @@ export function rulerCells(tuning, ruler, lo, hi, on) {
+ // labelOpts: the Labels control's options (the Chord tab names Degrees Intervals).
+ // lowCopies (v0.49, Scale tab, Octave up: Hidden): a Position, All and the ruler show each window's lowest copy inside the
+ // fret range (and the part copy at the nut below it), not the copy 12 frets up. The whole neck with no position is unchanged.
+-export function Board({ tuning, cfg, update, globals, lead = null, boardRef = null, children = null, posInBar = true, path = null, stepCell = null, onClearPath = null, foot = null, labelOpts, lowCopies = false, star = null }) {
++export function Board({ tuning, cfg, update, globals, lead = null, boardRef = null, children = null, posInBar = true, path = null, stepCell = null, onClearPath = null, foot = null, labelOpts, lowCopies = false, star = null, over: overIn = null, overPanel = null, overQuick = null }) {
+   const { scope, arp, pos, focus, keyRoot, keyMode, arpMode, diaLabel, strGroup, mode } = cfg;
+   const { labelMode, isolate, ghost, dotColour, more, setLabelMode, setIsolate, setGhost, setMore, range, neckSize } = globals;
+   // Frets and Neck size (Build C): the neck draws frets lo to hi at the chosen size.
+   const { lo, hi } = range;
+   const G = neckOf(neckSize);
+-  const caged = dotColour === "caged";
++  const caged0 = dotColour === "caged";
+   // Only the Arpeggio layer reads the chord root and quality; every other layer uses the key (UX-10).
+   const root = scope === "arpeggio" ? cfg.root : keyRoot;
+   const tonality = scope === "arpeggio" ? cfg.tonality : keyMode;
+@@ -280,6 +280,7 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
+     return new Set(ct.filter((iv) => scopeSet.has(iv)));
+   }, [scope, scopeSet, tonality, arp, mode]);
+   const posList = tonality === "major" ? POS_MAJOR : POS_MINOR;
++  const caged = caged0 && !(overIn && overIn.disp !== "caged");
+   const interlock = pos === "all";
+   const activePos = typeof pos === "number" ? posList.find((p) => p.num === pos) : null;
+   const keepLow = lowCopies && (!!activePos || interlock);
+@@ -309,7 +310,7 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
+   // A tap on a dot picks its degree, so it leaves Chord tones for Pick.
+   const [pickOn, setPickOn] = useState(false);
+   const hasCT = scope !== "arpeggio";
+-  const hl = interlock ? "all" : isolate && hasCT ? "ct" : anyFocus || pickOn ? "pick" : "all";
++  const hl = interlock || overIn ? "all" : isolate && hasCT ? "ct" : anyFocus || pickOn ? "pick" : "all";
+   const setHl = (v) => {
+     setPickOn(v === "pick");
+     setIsolate(v === "ct");
+@@ -329,6 +330,12 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
+     return spellAt(rootLetter + (d ? +d[1] : 1) - 1, pc);
+   };
+   const noteName = (pc) => accs(spellName(pc));
++  // MOCK-UP HARNESS (overlay round, 2 Dec): Over = one reference set (root + chord or scale); four classes per note.
++  const over = overIn ? (overIn.kind === "ct" ? { ...overIn, root, ivs: [...ctSet], name: `${rootNameOf()} (the scale's chord)`, letter: rootLetter } : overIn) : null;
++  function rootNameOf() { return accs(spellAt(rootLetter, root)); }
++  const overHas = (pc) => !!over && over.ivs.includes((((pc - over.root) % 12) + 12) % 12);
++  const member = !!over && over.disp !== "caged";
++  const overName = (pc) => { const d = /(\d+)$/.exec(DEG_LABEL[(((pc - over.root) % 12) + 12) % 12]); return accs(spellAt(over.letter + (d ? +d[1] : 1) - 1, pc)); };
+ 
+   function inPos(f, p) {
+     const base = (((root - CAGED_ANCHOR + p.off) % 12) + 12) % 12;
+@@ -380,6 +387,7 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
+   const labelOf = (pc, iv) => {
+     if (labelMode === "name") return noteName(pc, root);
+     if (labelMode !== "degree") return "";
++    if (over && over.lf === "over") return DEG_LABEL[(((pc - over.root) % 12) + 12) % 12];
+     return degLabel(pc, iv);
+   };
+ 
+@@ -397,19 +405,22 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
+       if (interlock && keepLow && !posList.some((p) => inPos(f, p))) dim = true;
+       if (!interlock) {
+         if ((activePos || path) && !inWin(s, f)) dim = true;
+-        if (anyFocus && !focusSet.has(iv)) dim = true;
+-        if (isolate && !ctSet.has(iv)) dim = true;
++        if (!over && anyFocus && !focusSet.has(iv)) dim = true;
++        if (!over && isolate && !ctSet.has(iv)) dim = true;
+       }
+       // Fill: the position colour inside a single position. With no position and in All, Dot colour decides (Round 6b):
+       // CAGED gives each note its window's colour, half and half on a diagonal where two windows share it, the lower window
+       // top left (as v0.25); Neutral gives the value step (DS-05). The root (Build A) is the same tile with an ink frame inside its edge.
+-      let posFill = activePos && inWin(s, f) ? POS_COLOR[activePos.letter] : null;
++      const both = inScope && overHas(pc), oOnly = !inScope && overHas(pc);
++      const oIn = oOnly && (strGroup === null || (s >= strGroup && s <= strGroup + 2)) && (!(activePos || path) || inWin(s, f));
++      let posFill = activePos && inWin(s, f) && !member ? POS_COLOR[activePos.letter] : null;
+       if (!activePos && caged) {
+         const hits = posList.filter((p) => inPos(f, p)).sort((a, b) => phase(f, b) - phase(f, a)).map((p) => POS_COLOR[p.letter]);
+         posFill = hits.length > 1 ? `linear-gradient(var(--d135), ${hits[0]} 0 50%, ${hits[1]} 50% 100%)` : hits[0] || null;
+       }
+-      const fill = posFill || (isCT ? NEUTRAL_CT : NEUTRAL_OTHER);
+-      const sz = isRoot || isCT ? dotBig : dotBase;
++      const big = over ? both : isCT;
++      const fill = posFill || (big ? NEUTRAL_CT : NEUTRAL_OTHER);
++      const sz = isRoot || big || oIn ? dotBig : dotBase;
+       // A nut substitute is hatched in its position colour; on a root the hatch runs through the centre and the ring.
+       const isSub = !interlock && subs !== null && subs.has(s * 100 + f);
+       const hatch = (c) => `repeating-linear-gradient(var(--d135), ${c} 0 3px, ${HATCH[activePos.letter]} 3px 6px)`;
+@@ -424,7 +435,8 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
+       // text colour, a gap of the board's colour between (call 4). The tile keeps its own inset edge or frame.
+       const stepOn = stepCell !== null && stepCell.s === s && stepCell.f === f;
+       const stepRing = `0 0 0 2px ${THEME.panel2}, 0 0 0 4px ${THEME.text}`;
+-      const ringStyle = stepOn ? { boxShadow: dim ? stepRing : `inset 0 0 0 1px ${THEME.dotEdge}, ${stepRing}` } : null;
++      const bothRing = over && !member && both && !dim ? `0 0 0 2px ${THEME.panel2}, 0 0 0 4px ${THEME.text}` : null;
++      const ringStyle = stepOn ? { boxShadow: dim ? stepRing : `inset 0 0 0 1px ${THEME.dotEdge}, ${stepRing}` } : bothRing ? { boxShadow: `inset 0 0 0 1px ${THEME.dotEdge}, ${bothRing}` } : null;
+       const lab = labelOf(pc, iv);
+       // All with Neutral dots: a faint tint of each window behind its frets, split where two windows meet (decision 6 = b).
+       // With CAGED dots the dots carry the colour, so there is no tint (Round 6b). The ruler names the windows.
+@@ -444,10 +456,11 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
+           {inScope && (isRoot && !dim ? (
+             <button tabIndex={-1} disabled={interlock} data-root="1" data-step={stepOn ? "1" : undefined} className={"fdot " + ROOT + " relative flex items-center justify-center transition-all"} style={{ width: sz, height: sz, background: face.background, color: face.color, fontSize: fontPx, fontWeight: 800, zIndex: 5, cursor: interlock ? "default" : "pointer", ...ringStyle }} title={title}>{lab}</button>
+           ) : (
+-            <button tabIndex={-1} disabled={interlock} data-step={stepOn ? "1" : undefined} className={(dim ? "" : "fdot ") + TILE + " relative flex items-center justify-center transition-all"} style={{ width: sz, height: sz, fontSize: fontPx, fontWeight: isRoot || isCT ? 800 : 500, ...face, zIndex: stepOn ? 6 : isRoot ? 5 : isCT ? 3 : 2, cursor: interlock ? "default" : "pointer", ...ringStyle }} title={title}>{lab}</button>
++            <button tabIndex={-1} disabled={interlock} data-step={stepOn ? "1" : undefined} className={(dim ? "" : "fdot ") + TILE + " relative flex items-center justify-center transition-all"} style={{ width: sz, height: sz, fontSize: fontPx, fontWeight: isRoot || big ? 800 : 500, ...face, zIndex: stepOn ? 6 : isRoot ? 5 : big ? 3 : 2, cursor: interlock ? "default" : "pointer", ...ringStyle }} title={title}>{lab}</button>
+           ))}
+           {/* Chromatic notes are bare labels with no circle, so a circle always means "in the set" (DS-06). */}
+-          {!inScope && ghost && (
++          {oIn && <div data-overonly="1" className={TILE + " relative flex items-center justify-center"} style={{ width: sz, height: sz, border: `2px dashed ${THEME.text}`, color: THEME.text, fontSize: fontPx, fontWeight: 700, zIndex: 2 }} title={`${overName(pc)} · Over only`}>{labelMode === "name" ? overName(pc) : lab}</div>}
++          {!inScope && !oIn && ghost && (
+             <div className="absolute flex items-center justify-center" style={{ color: dim ? THEME.edge : THEME.muted, fontSize: Math.min(11, fontPx), fontWeight: 600, zIndex: 1 }} title={noteName(pc, root)}>{labelOf(pc, iv) || <span style={{ width: 5, height: 5, borderRadius: 3, background: dim ? THEME.edge : THEME.muted }} />}</div>
+           )}
+         </div>
+@@ -482,7 +495,18 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
+     anyFocus && [`Picked ${activeFocus.slice().sort((a,b) => degrees.indexOf(a) - degrees.indexOf(b)).map((iv) => degLabel((root + iv) % 12, iv)).join(" ")}`, () => update({ focus: [] })],
+   ].filter(Boolean);
+   const clearAll = () => { update({ pos: null, strGroup: null, focus: [] }); setIsolate(false); setPickOn(false); if (path && onClearPath) onClearPath(); };
+-  const saveName = [summary, ...chips.map(([t]) => t)].join(" · ");
++  const summaryX = over ? `${summary} · over ${over.name}` : summary;
++  // The relation line (scope default): shared · scale only · Over only, names then degrees from the Labels from root.
++  let rel = null;
++  if (over) {
++    const from = over.lf === "over" ? over.root : root;
++    const dl = (pc) => { const i = (((pc - from) % 12) + 12) % 12; return over.lf === "over" ? DEG_LABEL[i] : fdeg((((pc - root) % 12) + 12) % 12); };
++    const ord = (a) => a.sort((x, y) => (((x - from) % 12) + 12) % 12 - ((((y - from) % 12) + 12) % 12));
++    const pcs = [...Array(12).keys()], inS = (pc) => scopeSet.has((((pc - root) % 12) + 12) % 12);
++    const grp = [["both", "Shared", ord(pcs.filter((pc) => inS(pc) && overHas(pc))), noteName], ["so", "Scale only", ord(pcs.filter((pc) => inS(pc) && !overHas(pc))), noteName], ["oo", "Over only", ord(pcs.filter((pc) => !inS(pc) && overHas(pc))), overName]];
++    rel = grp.filter(([, , a]) => a.length).map(([k, t, a, nm]) => ({ k, t, names: a.map(nm).join(" "), degs: a.map(dl).join(" ") }));
++  }
++  const saveName = [summaryX, ...chips.map(([t]) => t)].join(" · ");
+   const drop = <span aria-hidden="true" className="text-muted" style={{ marginLeft: 6, display: "inline-block", transform: more ? "rotate(180deg)" : "none" }}>▾</span>;
+ 
+   return (
+@@ -491,6 +515,7 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
+           (Position on the Chord tab, Frets, Dot color, Labels, Filter; v0.57: Neck size went to Settings, Dot color took its
+           place, More became Filter). */}
+       <Bar label="Choose">{lead}</Bar>
++      {overPanel}
+       <Bar label="Display">
+         {posInBar && <Grp cap="Position">
+           {/* Seven equal cells: the shape letter as the label, its number small, the color as the underline (mock-up C).
+@@ -502,7 +527,7 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
+           </Track>
+         </Grp>}
+         <FretsGrp globals={globals} />
+-        <DotGrp globals={globals} />
++        <DotGrp globals={globals} off={member} />
+         <LabelsGrp value={labelMode} set={setLabelMode} opts={labelOpts} />
+         <Grp cap="Filter">
+           <Btn onClick={() => setMore((m) => !m)} aria-expanded={more} aria-controls="bar-more" aria-label="Filter: strings, highlight, other notes">Strings · Highlight · Other notes{drop}</Btn>
+@@ -520,7 +545,7 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
+             {/* Pick shows the degree chips (chord tones bold, DS-08); a chip or a dot on the neck picks or releases a degree.
+                 In All, Highlight is off, as Tones and Focus were (IA-01). */}
+             <FGrp cap="Highlight" id="fd-hl"
+-              desc={interlock ? "Off in All: every window's notes are shown." : hasCT ? "Chord tones: the 1, 3, 5 and 7, or the chord the scale is played over. Pick: degrees chosen below or by tapping dots." : "Pick: chord tones chosen below or by tapping dots; the rest turn to open squares."}
++              desc={over ? "Off while Over is on." : interlock ? "Off in All: every window's notes are shown." : hasCT ? "Chord tones: the 1, 3, 5 and 7, or the chord the scale is played over. Pick: degrees chosen below or by tapping dots." : "Pick: chord tones chosen below or by tapping dots; the rest turn to open squares."}
+               under={hl === "pick" && (
+                 <div className="bctl" data-pick>
+                   {degrees.map((iv) => {
+@@ -537,10 +562,10 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
+                   })}
+                 </div>
+               )}>
+-              <Track label="Highlight" cols={hasCT ? 3 : 2}>
+-                <Seg active={hl === "all"} disabled={interlock} onClick={() => setHl("all")}>All</Seg>
+-                {hasCT && <Seg active={hl === "ct"} disabled={interlock} onClick={() => setHl("ct")}>Chord tones</Seg>}
+-                <Seg active={hl === "pick"} disabled={interlock} onClick={() => setHl("pick")}>Pick</Seg>
++              <Track label="Highlight" cols={hasCT && !overIn ? 3 : 2}>
++                <Seg active={hl === "all"} disabled={interlock || !!over} onClick={() => setHl("all")}>All</Seg>
++                {hasCT && !overIn && <Seg active={hl === "ct"} disabled={interlock} onClick={() => setHl("ct")}>Chord tones</Seg>}
++                <Seg active={hl === "pick"} disabled={interlock || !!over} onClick={() => setHl("pick")}>Pick</Seg>
+               </Track>
+             </FGrp>
+             <FGrp cap="Other notes" id="fd-oth" desc={`Notes outside the ${hasCT ? "scale" : "chord"}, as plain labels.`}>
+@@ -555,12 +580,15 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
+ 
+       {/* Summary row and board; sticky when they take 60 % of the window height or less (RS-03; v0.57, main.jsx). */}
+       <div ref={boardRef} className="boardwrap">
+-        <div className="sumrow">
+-          <span data-summary className="text-sm font-semibold text-body">{summary}</span>
++        <div className="sumrow" data-over={over ? "1" : undefined}>
++          <span data-summary className="text-sm font-semibold text-body">{summaryX}</span>
+           {chips.map(([t, clear]) => <Chip key={t} text={t} onClear={clear} />)}
+           {chips.length > 0 && <ClearAll onClick={clearAll} />}
++        {rel && <span className="ovline" data-ovline>{rel.map((g, i) => <span key={g.k} className="ovseg">{i > 0 && <span className="ovsep" aria-hidden="true">·</span>}<span className={"ovsw ovsw-" + g.k + (member ? "" : " cg")} aria-hidden="true" />{g.t} {g.names} <span className="text-muted">({g.degs})</span></span>)}</span>}
++
+           {star === "summary" && <span className="sumstar"><SaveStar name={saveName} /></span>}
+         </div>
++        {overQuick}
+         <div ref={scrollRef} className="neck overflow-x-auto pb-2 rounded-xl" style={{ background: THEME.panel2 }}>
+           <div className="grid p-3" style={{ gridTemplateColumns: COLS, width: "100%", minWidth: "min-content" }}>
+             {Array.from({ length: tuning.strings }, (_, s) => renderRow(s))}
+diff --git a/apps/fretboard/over.jsx b/apps/fretboard/over.jsx
+new file mode 100644
+index 0000000..10e1d3d
+--- /dev/null
++++ b/apps/fretboard/over.jsx
+@@ -0,0 +1,62 @@
++// MOCK-UP HARNESS ONLY (overlay mock-up round, 2 Dec 2026; docs/reviews/Overlay_Mockup_2026-12-02.md). Not app code: applied
++// to a scratch copy by capture_overlay.py to draw the proposed Over control, its panel and the membership view.
++import React from "../../core/react.js";
++import { MODES, OTHER_SCALES, MODE_IV, scopeIntervals } from "../../core/scales.js";
++import { QUAL_NAME, DIATONIC } from "../../core/chords.js";
++import { KEY_NAME, LETTERS } from "../../core/notes.js";
++import { uniAcc } from "../../core/spelling.js";
++import { Grp, Sel, Track, Seg, Bar, Btn } from "../../core/ui.jsx";
++
++const CH = [["major","Major"],["minor","Minor"],["dom7","7"],["maj7","maj7"],["min7","m7"],["sus4","sus4"],["sus2","sus2"],["aug","aug"],["dim","dim"],
++  ["7sus4","7sus4"],["m7b5","m7♭5"],["dim7","dim7"],["aug7","aug7"],["add13","6"],["add9","add9"],["add11","add11"],["m6","m6"],["madd9","m(add9)"],["madd11","m(add11)"]];
++const SC = [["s:pmaj","Major pentatonic",[0,2,4,7,9]],["s:pmin","Minor pentatonic",[0,3,5,7,10]],["s:bmaj","Major blues",[0,2,3,4,7,9]],["s:bmin","Minor blues",[0,3,5,6,7,10]],
++  ...MODES.map(([k,l]) => ["s:"+k, k === "ionian" ? "Major / Ionian" : k === "aeolian" ? "Minor / Aeolian" : l, MODE_IV[k]]),
++  ...OTHER_SCALES.map(([k,l]) => ["s:"+k, l, MODE_IV[k]])];
++const MINORISH = (t) => ["minor","min7","dim","m7b5","dim7","m6","madd9","madd11","s:pmin","s:bmin","s:aeolian","s:dorian","s:phrygian","s:locrian","s:harmonic","s:melodic"].includes(t);
++export const typeIvs = (t) => t.startsWith("s:") ? SC.find(([k]) => k === t)[2] : t === "major" ? [0,4,7] : t === "minor" ? [0,3,7] : scopeIntervals("major", "arpeggio", t);
++export const rootName = (r, t) => uniAcc(KEY_NAME[MINORISH(t) ? "minor" : "major"][r]);
++export function typeName(r, t) {
++  const n = rootName(r, t);
++  if (t.startsWith("s:")) { const l = SC.find(([k]) => k === t)[1]; return `${n} ${t === "s:ionian" ? "major" : t === "s:aeolian" ? "minor" : /^[A-Z][a-z]+ian$|^Locrian$/.test(l) ? l : l.toLowerCase()}`; }
++  return t === "major" ? `${n} major` : t === "minor" ? `${n} minor` : n + QUAL_NAME[t];
++}
++export const overOf = (ov) => ov.mode !== "pick" ? null : { root: ov.root, ivs: typeIvs(ov.type), name: typeName(ov.root, ov.type), letter: LETTERS.indexOf(rootName(ov.root, ov.type)[0]) };
++export const OV_DEFAULT = { mode: "off", root: 9, type: "major", lf: "scale", disp: "member", open: false };
++
++// The Over button in the Scale tab's first row (placement b) and its panel (opens like Filter).
++export function OverGrp({ ov, setOv, name }) {
++  const drop = <span aria-hidden="true" className="text-muted" style={{ marginLeft: 6, display: "inline-block", transform: ov.open ? "rotate(180deg)" : "none" }}>▾</span>;
++  return <Grp cap="Over"><Btn onClick={() => setOv({ ...ov, open: !ov.open })} aria-expanded={ov.open} aria-controls="bar-over" data-over>{ov.mode === "off" ? "None" : name}{drop}</Btn></Grp>;
++}
++// Variant (phone stepping): the Degree in key row sits in the sticky board under the summary row instead of in the panel.
++export function DegreeRow({ ov, setOv, cfg }) {
++  const set = (p) => setOv({ ...ov, ...p });
++  return <Grp cap="Degree in key"><Track label="Degree in key" cols={7}>
++    {DIATONIC[cfg.keyMode].map(([rn, off, q]) => { const r = (cfg.keyRoot + off) % 12, t = q === "maj" ? "major" : q === "min" ? "minor" : "dim";
++      return <Seg key={rn} active={ov.mode === "pick" && ov.root === r && ov.type === t} onClick={() => set({ mode: "pick", root: r, type: t })}>{rn}</Seg>; })}
++  </Track></Grp>;
++}
++// Harmony round (3 Dec; decisions 82 a, 83 a, 84 a): None and Scale's chord fold into the Chord or scale menu (the three-way
++// Over control is gone, so "Pick" names one job); Degree in key sits in the pinned board at every width (DegreeRow); the
++// panel's label control reads Numbers from (Chord · All positions' own Numbers from is cut, decision 76).
++export function OverPanel({ ov, setOv }) {
++  if (!ov.open) return null;
++  const set = (p) => setOv({ ...ov, ...p });
++  const val = ov.mode === "off" ? "none" : ov.mode === "ct" ? "ct" : ov.type;
++  const pickT = (v) => (v === "none" ? set({ mode: "off" }) : v === "ct" ? set({ mode: "ct" }) : set({ mode: "pick", type: v }));
++  const rootOff = ov.mode !== "pick";
++  return (
++    <div id="bar-over" className="bmore" data-overpanel>
++      <Bar label="Over">
++        <Grp cap="Chord or scale">
++          <Sel label="Over root" value={ov.root} disabled={rootOff} options={Array.from({ length: 12 }, (_, r) => [r, rootName(r, ov.type)])} onChange={(v) => set({ mode: "pick", root: +v })} />
++          <Sel label="Over chord or scale" value={val} options={[["none", "None"], ["ct", "Scale's chord"], { group: "Chords", items: CH }, { group: "Scales", items: SC.map(([k, l]) => [k, l]) }]} onChange={pickT} />
++        </Grp>
++        <Grp cap="Numbers from"><Track label="Numbers from" cols={2}>
++          <Seg active={ov.mode !== "off" && ov.lf === "scale"} disabled={ov.mode === "off"} onClick={() => set({ lf: "scale" })}>Scale root</Seg>
++          <Seg active={ov.mode !== "off" && ov.lf === "over"} disabled={ov.mode === "off"} onClick={() => set({ lf: "over" })}>Over root</Seg>
++        </Track></Grp>
++      </Bar>
++    </div>
++  );
++}
+diff --git a/apps/fretboard/scale.jsx b/apps/fretboard/scale.jsx
+index d3bba83..01714b0 100644
+--- a/apps/fretboard/scale.jsx
++++ b/apps/fretboard/scale.jsx
+@@ -6,6 +6,7 @@ import { Grp, Sel } from "../../core/ui.jsx";
+ import { Board, KeyGroup } from "./neck.jsx";
+ import { usePathRows, stepsOf, PathPanel, PathList } from "./pathlist.jsx";
+ import { keyPatch } from "./state.js";
++import { OverGrp, OverPanel, DegreeRow, overOf, OV_DEFAULT } from "./over.jsx";
+ 
+ // Scale (mock-up call 5): the layers and the other scales in one menu. "Scale" is the seven modes, chosen under Mode. The
+ // other scales: the two minor scales, then Build D's six (core OTHER_SCALES), each with its own state as the minor scales have.
+@@ -16,7 +17,7 @@ export const scaleValue = (cfg) => (cfg.scope === "scale" && OTHER_KEYS.includes
+ // A mode or minor scale with the other 3rd switches Major / Minor (Round 4b).
+ const modePatch = (cfg, k) => { const q = MODE_Q(k); return q === cfg.keyMode ? { ...cfg, mode: k } : keyPatch({ ...cfg, mode: k }, { keyMode: q }, q); };
+ 
+-export function ScaleGroups({ cfg, update }) {
++export function ScaleGroups({ cfg, update, over = null }) {
+   const { scope, mode, keyMode } = cfg;
+   const pick = (v) => {
+     if (OTHER_KEYS.includes(v)) update(modePatch({ ...cfg, scope: "scale" }, v));
+@@ -29,6 +30,7 @@ export function ScaleGroups({ cfg, update }) {
+       <Grp cap="Scale"><Sel label="Scale" value={scaleValue(cfg)} options={SCALES} onChange={pick} /></Grp>
+       {/* Mode: only for the seven-note scale of the modes (mock-up call 5). */}
+       {scope === "scale" && !OTHER_KEYS.includes(mode) && <Grp cap="Mode"><Sel label="Mode" value={mode} options={MODE_MENU} onChange={(v) => update(modePatch(cfg, v))} /></Grp>}
++      {over}
+     </React.Fragment>
+   );
+ }
+@@ -42,6 +44,9 @@ export function ScalePage({ tuning, cfg, update, globals, at, setAt }) {
+     const r = el.getBoundingClientRect();
+     if (r.top < 0 || r.top > window.innerHeight * 0.6) el.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+   };
++  const [ov, setOv] = React.useState(() => ({ ...OV_DEFAULT, ...(window.__OVER || {}) }));
++  const o = overOf(ov);
++  const over = ov.mode === "off" ? null : { ...(o || { kind: "ct" }), lf: ov.lf, disp: ov.disp };
+   const data = usePathRows(tuning, cfg, at, globals.range);
+   const { chosen, current } = data;
+   // A path in the link that this scale and key do not have (a hand-edited link), or one outside the fret range (Build C), is
+@@ -61,7 +66,9 @@ export function ScalePage({ tuning, cfg, update, globals, at, setAt }) {
+   const path = chosen ? { id: chosen.id, set: new Set(chosen.cells.map((c) => c.s * 100 + c.f)), wins: chosen.wins.map((w) => w.num), lo: chosen.lo, hi: chosen.hi,
+     chip: `${chosen.name}${chosen.nps ? " " + chosen.nps : ""} · ${chosen.fretsTxt}` } : null;
+   return (
+-    <Board tuning={tuning} cfg={cfg} update={update} globals={globals} lead={<ScaleGroups cfg={cfg} update={update} />} boardRef={boardRef}
++    <Board tuning={tuning} cfg={cfg} update={update} globals={globals} lead={<ScaleGroups cfg={cfg} update={update} over={<OverGrp ov={ov} setOv={setOv} name={o ? o.name : "Scale's chord"} />} />} boardRef={boardRef}
++      over={over} overPanel={<OverPanel ov={ov} setOv={setOv} />}
++      overQuick={ov.mode !== "off" ? <div className="ovquick"><DegreeRow ov={ov} setOv={setOv} cfg={cfg} /></div> : null}
+       posInBar={false} star="foot" path={path} stepCell={stepCell} onClearPath={whole} lowCopies={at.pcopy !== "all"}
+       foot={<PathPanel tuning={tuning} data={data} at={at} setAt={setAt} onPick={(r) => pick(r)} onWhole={whole} labelMode={globals.labelMode} />}>
+       <PathList tuning={tuning} cfg={cfg} data={data} at={at} setAt={setAt} onPick={(r) => pick(r, true)} labelMode={globals.labelMode} range={globals.range} />
