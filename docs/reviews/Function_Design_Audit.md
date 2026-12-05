@@ -1,6 +1,6 @@
 # Fretboard Trainer · function-first design audit (5 Dec 2026)
 
-Docs only: no app code changed; the version stays v0.57. Build audited: `main` b85ab1c (v0.57). Branch `docs-function-design-audit-2026-12-05`, stacked on PR #40. One of four parallel audits (ChordCharts, Fretboard Trainer, steel app, Tuner); a combining pass follows.
+Docs only: no app code changed; the version stays v0.57. Build audited: `main` b85ab1c (v0.57). PR #41, branch `docs-function-design-audit-2026-12-05`, stacked on PR #40. One of four parallel audits (ChordCharts, Fretboard Trainer, steel app, Tuner); a combining pass follows.
 
 Labels: **Fact** = measured, computed or read from the code or the records · **Inference** = reasoned from facts, not measured · **Opinion** = Claude's call, TC's to confirm.
 
