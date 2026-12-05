@@ -1,0 +1,6332 @@
+{
+ "frames": {
+  "o1_e_over_a_pent_panel_390_light": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 845,
+    "w": 358,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 703,
+    "w": 358,
+    "h": 532
+   },
+   "end": {
+    "x": 16,
+    "y": 703,
+    "w": 358,
+    "h": 532
+   },
+   "strip": null,
+   "panel": {
+    "x": 16,
+    "y": 380,
+    "w": 358,
+    "h": 156
+   },
+   "quick": {
+    "x": 16,
+    "y": 771,
+    "w": 358,
+    "h": 66
+   },
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 166,
+     "h": 206
+    },
+    {
+     "y": 390,
+     "h": 136
+    },
+    {
+     "y": 546,
+     "h": 147
+    },
+    {
+     "y": 1447,
+     "h": 136
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "E major pentatonic · over A major pentatonic",
+   "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)",
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o1_e_over_a_pent_panel_390_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 845,
+    "w": 358,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 703,
+    "w": 358,
+    "h": 532
+   },
+   "end": {
+    "x": 16,
+    "y": 703,
+    "w": 358,
+    "h": 532
+   },
+   "strip": null,
+   "panel": {
+    "x": 16,
+    "y": 380,
+    "w": 358,
+    "h": 156
+   },
+   "quick": {
+    "x": 16,
+    "y": 771,
+    "w": 358,
+    "h": 66
+   },
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 166,
+     "h": 206
+    },
+    {
+     "y": 390,
+     "h": 136
+    },
+    {
+     "y": 546,
+     "h": 147
+    },
+    {
+     "y": 1447,
+     "h": 136
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "E major pentatonic · over A major pentatonic",
+   "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)",
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o1_e_over_a_pent_panel_390_stage": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 845,
+    "w": 358,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 703,
+    "w": 358,
+    "h": 532
+   },
+   "end": {
+    "x": 16,
+    "y": 703,
+    "w": 358,
+    "h": 532
+   },
+   "strip": null,
+   "panel": {
+    "x": 16,
+    "y": 380,
+    "w": 358,
+    "h": 156
+   },
+   "quick": {
+    "x": 16,
+    "y": 771,
+    "w": 358,
+    "h": 66
+   },
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 166,
+     "h": 206
+    },
+    {
+     "y": 390,
+     "h": 136
+    },
+    {
+     "y": 546,
+     "h": 147
+    },
+    {
+     "y": 1447,
+     "h": 136
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "E major pentatonic · over A major pentatonic",
+   "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)",
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o1_e_over_a_pent_panel_390_contrast": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 845,
+    "w": 358,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 703,
+    "w": 358,
+    "h": 532
+   },
+   "end": {
+    "x": 16,
+    "y": 703,
+    "w": 358,
+    "h": 532
+   },
+   "strip": null,
+   "panel": {
+    "x": 16,
+    "y": 380,
+    "w": 358,
+    "h": 156
+   },
+   "quick": {
+    "x": 16,
+    "y": 771,
+    "w": 358,
+    "h": 66
+   },
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 166,
+     "h": 206
+    },
+    {
+     "y": 390,
+     "h": 136
+    },
+    {
+     "y": 546,
+     "h": 147
+    },
+    {
+     "y": 1447,
+     "h": 136
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "E major pentatonic · over A major pentatonic",
+   "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)",
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o1_e_over_a_pent_panel_1280_light": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 465,
+    "w": 1248,
+    "h": 376
+   },
+   "board": {
+    "x": 16,
+    "y": 363,
+    "w": 1248,
+    "h": 528
+   },
+   "end": {
+    "x": 16,
+    "y": 363,
+    "w": 1248,
+    "h": 528
+   },
+   "strip": null,
+   "panel": {
+    "x": 16,
+    "y": 208,
+    "w": 1248,
+    "h": 72
+   },
+   "quick": {
+    "x": 16,
+    "y": 405,
+    "w": 1248,
+    "h": 52
+   },
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 148,
+     "h": 52
+    },
+    {
+     "y": 218,
+     "h": 52
+    },
+    {
+     "y": 290,
+     "h": 63
+    },
+    {
+     "y": 949,
+     "h": 52
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "E major pentatonic · over A major pentatonic",
+   "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)",
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o1_e_over_a_pent_panel_1280_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 465,
+    "w": 1248,
+    "h": 376
+   },
+   "board": {
+    "x": 16,
+    "y": 363,
+    "w": 1248,
+    "h": 528
+   },
+   "end": {
+    "x": 16,
+    "y": 363,
+    "w": 1248,
+    "h": 528
+   },
+   "strip": null,
+   "panel": {
+    "x": 16,
+    "y": 208,
+    "w": 1248,
+    "h": 72
+   },
+   "quick": {
+    "x": 16,
+    "y": 405,
+    "w": 1248,
+    "h": 52
+   },
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 148,
+     "h": 52
+    },
+    {
+     "y": 218,
+     "h": 52
+    },
+    {
+     "y": 290,
+     "h": 63
+    },
+    {
+     "y": 949,
+     "h": 52
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "E major pentatonic · over A major pentatonic",
+   "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)",
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o1_e_over_a_pent_panel_1280_stage": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 465,
+    "w": 1248,
+    "h": 376
+   },
+   "board": {
+    "x": 16,
+    "y": 363,
+    "w": 1248,
+    "h": 528
+   },
+   "end": {
+    "x": 16,
+    "y": 363,
+    "w": 1248,
+    "h": 528
+   },
+   "strip": null,
+   "panel": {
+    "x": 16,
+    "y": 208,
+    "w": 1248,
+    "h": 72
+   },
+   "quick": {
+    "x": 16,
+    "y": 405,
+    "w": 1248,
+    "h": 52
+   },
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 148,
+     "h": 52
+    },
+    {
+     "y": 218,
+     "h": 52
+    },
+    {
+     "y": 290,
+     "h": 63
+    },
+    {
+     "y": 949,
+     "h": 52
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "E major pentatonic · over A major pentatonic",
+   "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)",
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o1_e_over_a_pent_panel_1280_contrast": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 465,
+    "w": 1248,
+    "h": 376
+   },
+   "board": {
+    "x": 16,
+    "y": 363,
+    "w": 1248,
+    "h": 528
+   },
+   "end": {
+    "x": 16,
+    "y": 363,
+    "w": 1248,
+    "h": 528
+   },
+   "strip": null,
+   "panel": {
+    "x": 16,
+    "y": 208,
+    "w": 1248,
+    "h": 72
+   },
+   "quick": {
+    "x": 16,
+    "y": 405,
+    "w": 1248,
+    "h": 52
+   },
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 148,
+     "h": 52
+    },
+    {
+     "y": 218,
+     "h": 52
+    },
+    {
+     "y": 290,
+     "h": 63
+    },
+    {
+     "y": 949,
+     "h": 52
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "E major pentatonic · over A major pentatonic",
+   "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)",
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o1_e_over_a_pent_panel_834_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 603,
+    "w": 802,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 477,
+    "w": 802,
+    "h": 516
+   },
+   "end": {
+    "x": 16,
+    "y": 477,
+    "w": 802,
+    "h": 516
+   },
+   "strip": null,
+   "panel": {
+    "x": 16,
+    "y": 222,
+    "w": 802,
+    "h": 86
+   },
+   "quick": {
+    "x": 16,
+    "y": 529,
+    "w": 802,
+    "h": 66
+   },
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 802,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 148,
+     "h": 66
+    },
+    {
+     "y": 232,
+     "h": 66
+    },
+    {
+     "y": 318,
+     "h": 149
+    },
+    {
+     "y": 1121,
+     "h": 66
+    }
+   ],
+   "docW": 834,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "E major pentatonic · over A major pentatonic",
+   "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)",
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o2_e_over_b_from_over_390_light": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 611,
+    "w": 358,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 469,
+    "w": 358,
+    "h": 532
+   },
+   "end": {
+    "x": 16,
+    "y": 469,
+    "w": 358,
+    "h": 532
+   },
+   "strip": null,
+   "panel": null,
+   "quick": {
+    "x": 16,
+    "y": 537,
+    "w": 358,
+    "h": 66
+   },
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 166,
+     "h": 136
+    },
+    {
+     "y": 312,
+     "h": 147
+    },
+    {
+     "y": 1213,
+     "h": 136
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "E major pentatonic · over B major",
+   "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)",
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o2_e_over_b_from_over_390_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 611,
+    "w": 358,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 469,
+    "w": 358,
+    "h": 532
+   },
+   "end": {
+    "x": 16,
+    "y": 469,
+    "w": 358,
+    "h": 532
+   },
+   "strip": null,
+   "panel": null,
+   "quick": {
+    "x": 16,
+    "y": 537,
+    "w": 358,
+    "h": 66
+   },
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 166,
+     "h": 136
+    },
+    {
+     "y": 312,
+     "h": 147
+    },
+    {
+     "y": 1213,
+     "h": 136
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "E major pentatonic · over B major",
+   "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)",
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o2_e_over_b_from_over_390_stage": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 611,
+    "w": 358,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 469,
+    "w": 358,
+    "h": 532
+   },
+   "end": {
+    "x": 16,
+    "y": 469,
+    "w": 358,
+    "h": 532
+   },
+   "strip": null,
+   "panel": null,
+   "quick": {
+    "x": 16,
+    "y": 537,
+    "w": 358,
+    "h": 66
+   },
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 166,
+     "h": 136
+    },
+    {
+     "y": 312,
+     "h": 147
+    },
+    {
+     "y": 1213,
+     "h": 136
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "E major pentatonic · over B major",
+   "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)",
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o2_e_over_b_from_over_390_contrast": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 611,
+    "w": 358,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 469,
+    "w": 358,
+    "h": 532
+   },
+   "end": {
+    "x": 16,
+    "y": 469,
+    "w": 358,
+    "h": 532
+   },
+   "strip": null,
+   "panel": null,
+   "quick": {
+    "x": 16,
+    "y": 537,
+    "w": 358,
+    "h": 66
+   },
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 166,
+     "h": 136
+    },
+    {
+     "y": 312,
+     "h": 147
+    },
+    {
+     "y": 1213,
+     "h": 136
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "E major pentatonic · over B major",
+   "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)",
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o2_e_over_b_from_over_1280_light": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 385,
+    "w": 1248,
+    "h": 376
+   },
+   "board": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 528
+   },
+   "end": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 528
+   },
+   "strip": null,
+   "panel": null,
+   "quick": {
+    "x": 16,
+    "y": 325,
+    "w": 1248,
+    "h": 52
+   },
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 148,
+     "h": 52
+    },
+    {
+     "y": 210,
+     "h": 63
+    },
+    {
+     "y": 869,
+     "h": 52
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "E major pentatonic · over B major",
+   "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)",
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o2_e_over_b_from_over_1280_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 385,
+    "w": 1248,
+    "h": 376
+   },
+   "board": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 528
+   },
+   "end": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 528
+   },
+   "strip": null,
+   "panel": null,
+   "quick": {
+    "x": 16,
+    "y": 325,
+    "w": 1248,
+    "h": 52
+   },
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 148,
+     "h": 52
+    },
+    {
+     "y": 210,
+     "h": 63
+    },
+    {
+     "y": 869,
+     "h": 52
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "E major pentatonic · over B major",
+   "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)",
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o2_e_over_b_from_over_1280_stage": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 385,
+    "w": 1248,
+    "h": 376
+   },
+   "board": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 528
+   },
+   "end": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 528
+   },
+   "strip": null,
+   "panel": null,
+   "quick": {
+    "x": 16,
+    "y": 325,
+    "w": 1248,
+    "h": 52
+   },
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 148,
+     "h": 52
+    },
+    {
+     "y": 210,
+     "h": 63
+    },
+    {
+     "y": 869,
+     "h": 52
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "E major pentatonic · over B major",
+   "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)",
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o2_e_over_b_from_over_1280_contrast": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 385,
+    "w": 1248,
+    "h": 376
+   },
+   "board": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 528
+   },
+   "end": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 528
+   },
+   "strip": null,
+   "panel": null,
+   "quick": {
+    "x": 16,
+    "y": 325,
+    "w": 1248,
+    "h": 52
+   },
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 148,
+     "h": 52
+    },
+    {
+     "y": 210,
+     "h": 63
+    },
+    {
+     "y": 869,
+     "h": 52
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "E major pentatonic · over B major",
+   "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)",
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o2_e_over_b_from_over_834_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 509,
+    "w": 802,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 383,
+    "w": 802,
+    "h": 516
+   },
+   "end": {
+    "x": 16,
+    "y": 383,
+    "w": 802,
+    "h": 516
+   },
+   "strip": null,
+   "panel": null,
+   "quick": {
+    "x": 16,
+    "y": 435,
+    "w": 802,
+    "h": 66
+   },
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 802,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 148,
+     "h": 66
+    },
+    {
+     "y": 224,
+     "h": 149
+    },
+    {
+     "y": 1027,
+     "h": 66
+    }
+   ],
+   "docW": 834,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "E major pentatonic · over B major",
+   "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)",
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o3_caged_kept_e_over_a_pent_390_light": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 681,
+    "w": 358,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 539,
+    "w": 358,
+    "h": 532
+   },
+   "end": {
+    "x": 16,
+    "y": 539,
+    "w": 358,
+    "h": 532
+   },
+   "strip": null,
+   "panel": null,
+   "quick": {
+    "x": 16,
+    "y": 607,
+    "w": 358,
+    "h": 66
+   },
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 166,
+     "h": 206
+    },
+    {
+     "y": 382,
+     "h": 147
+    },
+    {
+     "y": 1283,
+     "h": 136
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "E major pentatonic · over A major pentatonic",
+   "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)",
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o3_caged_kept_e_over_a_pent_390_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 681,
+    "w": 358,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 539,
+    "w": 358,
+    "h": 532
+   },
+   "end": {
+    "x": 16,
+    "y": 539,
+    "w": 358,
+    "h": 532
+   },
+   "strip": null,
+   "panel": null,
+   "quick": {
+    "x": 16,
+    "y": 607,
+    "w": 358,
+    "h": 66
+   },
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 166,
+     "h": 206
+    },
+    {
+     "y": 382,
+     "h": 147
+    },
+    {
+     "y": 1283,
+     "h": 136
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "E major pentatonic · over A major pentatonic",
+   "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)",
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o3_caged_kept_e_over_a_pent_390_stage": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 681,
+    "w": 358,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 539,
+    "w": 358,
+    "h": 532
+   },
+   "end": {
+    "x": 16,
+    "y": 539,
+    "w": 358,
+    "h": 532
+   },
+   "strip": null,
+   "panel": null,
+   "quick": {
+    "x": 16,
+    "y": 607,
+    "w": 358,
+    "h": 66
+   },
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 166,
+     "h": 206
+    },
+    {
+     "y": 382,
+     "h": 147
+    },
+    {
+     "y": 1283,
+     "h": 136
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "E major pentatonic · over A major pentatonic",
+   "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)",
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o3_caged_kept_e_over_a_pent_390_contrast": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 681,
+    "w": 358,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 539,
+    "w": 358,
+    "h": 532
+   },
+   "end": {
+    "x": 16,
+    "y": 539,
+    "w": 358,
+    "h": 532
+   },
+   "strip": null,
+   "panel": null,
+   "quick": {
+    "x": 16,
+    "y": 607,
+    "w": 358,
+    "h": 66
+   },
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 166,
+     "h": 206
+    },
+    {
+     "y": 382,
+     "h": 147
+    },
+    {
+     "y": 1283,
+     "h": 136
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "E major pentatonic · over A major pentatonic",
+   "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)",
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o3_caged_kept_e_over_a_pent_1280_light": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 385,
+    "w": 1248,
+    "h": 376
+   },
+   "board": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 528
+   },
+   "end": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 528
+   },
+   "strip": null,
+   "panel": null,
+   "quick": {
+    "x": 16,
+    "y": 325,
+    "w": 1248,
+    "h": 52
+   },
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 148,
+     "h": 52
+    },
+    {
+     "y": 210,
+     "h": 63
+    },
+    {
+     "y": 869,
+     "h": 52
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "E major pentatonic · over A major pentatonic",
+   "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)",
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o3_caged_kept_e_over_a_pent_1280_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 385,
+    "w": 1248,
+    "h": 376
+   },
+   "board": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 528
+   },
+   "end": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 528
+   },
+   "strip": null,
+   "panel": null,
+   "quick": {
+    "x": 16,
+    "y": 325,
+    "w": 1248,
+    "h": 52
+   },
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 148,
+     "h": 52
+    },
+    {
+     "y": 210,
+     "h": 63
+    },
+    {
+     "y": 869,
+     "h": 52
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "E major pentatonic · over A major pentatonic",
+   "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)",
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o3_caged_kept_e_over_a_pent_1280_stage": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 385,
+    "w": 1248,
+    "h": 376
+   },
+   "board": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 528
+   },
+   "end": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 528
+   },
+   "strip": null,
+   "panel": null,
+   "quick": {
+    "x": 16,
+    "y": 325,
+    "w": 1248,
+    "h": 52
+   },
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 148,
+     "h": 52
+    },
+    {
+     "y": 210,
+     "h": 63
+    },
+    {
+     "y": 869,
+     "h": 52
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "E major pentatonic · over A major pentatonic",
+   "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)",
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o3_caged_kept_e_over_a_pent_1280_contrast": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 385,
+    "w": 1248,
+    "h": 376
+   },
+   "board": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 528
+   },
+   "end": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 528
+   },
+   "strip": null,
+   "panel": null,
+   "quick": {
+    "x": 16,
+    "y": 325,
+    "w": 1248,
+    "h": 52
+   },
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 148,
+     "h": 52
+    },
+    {
+     "y": 210,
+     "h": 63
+    },
+    {
+     "y": 869,
+     "h": 52
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "E major pentatonic · over A major pentatonic",
+   "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)",
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o3_caged_kept_e_over_a_pent_834_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 509,
+    "w": 802,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 383,
+    "w": 802,
+    "h": 516
+   },
+   "end": {
+    "x": 16,
+    "y": 383,
+    "w": 802,
+    "h": 516
+   },
+   "strip": null,
+   "panel": null,
+   "quick": {
+    "x": 16,
+    "y": 435,
+    "w": 802,
+    "h": 66
+   },
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 802,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 148,
+     "h": 66
+    },
+    {
+     "y": 224,
+     "h": 149
+    },
+    {
+     "y": 1027,
+     "h": 66
+    }
+   ],
+   "docW": 834,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "E major pentatonic · over A major pentatonic",
+   "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)",
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o4_over_none_390_light": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 521,
+    "w": 358,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 469,
+    "w": 358,
+    "h": 442
+   },
+   "end": {
+    "x": 16,
+    "y": 469,
+    "w": 358,
+    "h": 442
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 166,
+     "h": 136
+    },
+    {
+     "y": 312,
+     "h": 147
+    },
+    {
+     "y": 1123,
+     "h": 136
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "E major pentatonic",
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o4_over_none_390_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 521,
+    "w": 358,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 469,
+    "w": 358,
+    "h": 442
+   },
+   "end": {
+    "x": 16,
+    "y": 469,
+    "w": 358,
+    "h": 442
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 166,
+     "h": 136
+    },
+    {
+     "y": 312,
+     "h": 147
+    },
+    {
+     "y": 1123,
+     "h": 136
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "E major pentatonic",
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o4_over_none_390_stage": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 521,
+    "w": 358,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 469,
+    "w": 358,
+    "h": 442
+   },
+   "end": {
+    "x": 16,
+    "y": 469,
+    "w": 358,
+    "h": 442
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 166,
+     "h": 136
+    },
+    {
+     "y": 312,
+     "h": 147
+    },
+    {
+     "y": 1123,
+     "h": 136
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "E major pentatonic",
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o4_over_none_390_contrast": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 521,
+    "w": 358,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 469,
+    "w": 358,
+    "h": 442
+   },
+   "end": {
+    "x": 16,
+    "y": 469,
+    "w": 358,
+    "h": 442
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 166,
+     "h": 136
+    },
+    {
+     "y": 312,
+     "h": 147
+    },
+    {
+     "y": 1123,
+     "h": 136
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "E major pentatonic",
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o4_over_none_1280_light": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 325,
+    "w": 1248,
+    "h": 376
+   },
+   "board": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 468
+   },
+   "end": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 468
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 148,
+     "h": 52
+    },
+    {
+     "y": 210,
+     "h": 63
+    },
+    {
+     "y": 809,
+     "h": 52
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "E major pentatonic",
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o4_over_none_1280_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 325,
+    "w": 1248,
+    "h": 376
+   },
+   "board": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 468
+   },
+   "end": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 468
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 148,
+     "h": 52
+    },
+    {
+     "y": 210,
+     "h": 63
+    },
+    {
+     "y": 809,
+     "h": 52
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "E major pentatonic",
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o4_over_none_1280_stage": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 325,
+    "w": 1248,
+    "h": 376
+   },
+   "board": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 468
+   },
+   "end": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 468
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 148,
+     "h": 52
+    },
+    {
+     "y": 210,
+     "h": 63
+    },
+    {
+     "y": 809,
+     "h": 52
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "E major pentatonic",
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o4_over_none_1280_contrast": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 325,
+    "w": 1248,
+    "h": 376
+   },
+   "board": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 468
+   },
+   "end": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 468
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 148,
+     "h": 52
+    },
+    {
+     "y": 210,
+     "h": 63
+    },
+    {
+     "y": 809,
+     "h": 52
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "E major pentatonic",
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "o4_over_none_834_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 435,
+    "w": 802,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 383,
+    "w": 802,
+    "h": 442
+   },
+   "end": {
+    "x": 16,
+    "y": 383,
+    "w": 802,
+    "h": 442
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 802,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 148,
+     "h": 66
+    },
+    {
+     "y": 224,
+     "h": 149
+    },
+    {
+     "y": 953,
+     "h": 66
+    }
+   ],
+   "docW": 834,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "E major pentatonic",
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "h1_3rds_c_12_390_light": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 575,
+    "w": 358,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 512
+   },
+   "end": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 512
+   },
+   "strip": {
+    "x": 16,
+    "y": 895,
+    "w": 358,
+    "h": 132
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 214
+    },
+    {
+     "y": 440,
+     "h": 73
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "C major · 3rds · I · C–E, major 3rd · strings 1–2",
+   "line": null,
+   "chosen": 4,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h1_3rds_c_12_390_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 575,
+    "w": 358,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 512
+   },
+   "end": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 512
+   },
+   "strip": {
+    "x": 16,
+    "y": 895,
+    "w": 358,
+    "h": 132
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 214
+    },
+    {
+     "y": 440,
+     "h": 73
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "C major · 3rds · I · C–E, major 3rd · strings 1–2",
+   "line": null,
+   "chosen": 4,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h1_3rds_c_12_390_stage": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 575,
+    "w": 358,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 512
+   },
+   "end": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 512
+   },
+   "strip": {
+    "x": 16,
+    "y": 895,
+    "w": 358,
+    "h": 132
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 214
+    },
+    {
+     "y": 440,
+     "h": 73
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "C major · 3rds · I · C–E, major 3rd · strings 1–2",
+   "line": null,
+   "chosen": 4,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h1_3rds_c_12_390_contrast": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 575,
+    "w": 358,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 512
+   },
+   "end": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 512
+   },
+   "strip": {
+    "x": 16,
+    "y": 895,
+    "w": 358,
+    "h": 132
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 214
+    },
+    {
+     "y": 440,
+     "h": 73
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "C major · 3rds · I · C–E, major 3rd · strings 1–2",
+   "line": null,
+   "chosen": 4,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h1_3rds_c_12_1280_light": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 354
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "strip": {
+    "x": 16,
+    "y": 727,
+    "w": 1248,
+    "h": 67
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "C major · 3rds · I · C–E, major 3rd · strings 1–2",
+   "line": null,
+   "chosen": 4,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h1_3rds_c_12_1280_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 354
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "strip": {
+    "x": 16,
+    "y": 727,
+    "w": 1248,
+    "h": 67
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "C major · 3rds · I · C–E, major 3rd · strings 1–2",
+   "line": null,
+   "chosen": 4,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h1_3rds_c_12_1280_stage": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 354
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "strip": {
+    "x": 16,
+    "y": 727,
+    "w": 1248,
+    "h": 67
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "C major · 3rds · I · C–E, major 3rd · strings 1–2",
+   "line": null,
+   "chosen": 4,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h1_3rds_c_12_1280_contrast": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 354
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "strip": {
+    "x": 16,
+    "y": 727,
+    "w": 1248,
+    "h": 67
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "C major · 3rds · I · C–E, major 3rd · strings 1–2",
+   "line": null,
+   "chosen": 4,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h1_3rds_c_12_834_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 413,
+    "w": 802,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 361,
+    "w": 802,
+    "h": 447
+   },
+   "end": {
+    "x": 16,
+    "y": 361,
+    "w": 802,
+    "h": 447
+   },
+   "strip": {
+    "x": 16,
+    "y": 733,
+    "w": 802,
+    "h": 67
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 802,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 198,
+     "h": 66
+    },
+    {
+     "y": 274,
+     "h": 77
+    }
+   ],
+   "docW": 834,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "C major · 3rds · I · C–E, major 3rd · strings 1–2",
+   "line": null,
+   "chosen": 4,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h2_6ths_c_24_V_390_light": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 603,
+    "w": 358,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 540
+   },
+   "end": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 540
+   },
+   "strip": {
+    "x": 16,
+    "y": 923,
+    "w": 358,
+    "h": 132
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 214
+    },
+    {
+     "y": 440,
+     "h": 73
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "C major · 6ths · V · B–G, minor 6th · strings 2–4",
+   "line": null,
+   "chosen": 2,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h2_6ths_c_24_V_390_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 603,
+    "w": 358,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 540
+   },
+   "end": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 540
+   },
+   "strip": {
+    "x": 16,
+    "y": 923,
+    "w": 358,
+    "h": 132
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 214
+    },
+    {
+     "y": 440,
+     "h": 73
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "C major · 6ths · V · B–G, minor 6th · strings 2–4",
+   "line": null,
+   "chosen": 2,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h2_6ths_c_24_V_390_stage": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 603,
+    "w": 358,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 540
+   },
+   "end": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 540
+   },
+   "strip": {
+    "x": 16,
+    "y": 923,
+    "w": 358,
+    "h": 132
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 214
+    },
+    {
+     "y": 440,
+     "h": 73
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "C major · 6ths · V · B–G, minor 6th · strings 2–4",
+   "line": null,
+   "chosen": 2,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h2_6ths_c_24_V_390_contrast": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 603,
+    "w": 358,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 540
+   },
+   "end": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 540
+   },
+   "strip": {
+    "x": 16,
+    "y": 923,
+    "w": 358,
+    "h": 132
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 214
+    },
+    {
+     "y": 440,
+     "h": 73
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "C major · 6ths · V · B–G, minor 6th · strings 2–4",
+   "line": null,
+   "chosen": 2,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h2_6ths_c_24_V_1280_light": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 354
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "strip": {
+    "x": 16,
+    "y": 727,
+    "w": 1248,
+    "h": 67
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "C major · 6ths · V · B–G, minor 6th · strings 2–4",
+   "line": null,
+   "chosen": 2,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h2_6ths_c_24_V_1280_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 354
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "strip": {
+    "x": 16,
+    "y": 727,
+    "w": 1248,
+    "h": 67
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "C major · 6ths · V · B–G, minor 6th · strings 2–4",
+   "line": null,
+   "chosen": 2,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h2_6ths_c_24_V_1280_stage": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 354
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "strip": {
+    "x": 16,
+    "y": 727,
+    "w": 1248,
+    "h": 67
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "C major · 6ths · V · B–G, minor 6th · strings 2–4",
+   "line": null,
+   "chosen": 2,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h2_6ths_c_24_V_1280_contrast": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 354
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "strip": {
+    "x": 16,
+    "y": 727,
+    "w": 1248,
+    "h": 67
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "C major · 6ths · V · B–G, minor 6th · strings 2–4",
+   "line": null,
+   "chosen": 2,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h2_6ths_c_24_V_834_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 413,
+    "w": 802,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 361,
+    "w": 802,
+    "h": 447
+   },
+   "end": {
+    "x": 16,
+    "y": 361,
+    "w": 802,
+    "h": 447
+   },
+   "strip": {
+    "x": 16,
+    "y": 733,
+    "w": 802,
+    "h": 67
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 802,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 198,
+     "h": 66
+    },
+    {
+     "y": 274,
+     "h": 77
+    }
+   ],
+   "docW": 834,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "C major · 6ths · V · B–G, minor 6th · strings 2–4",
+   "line": null,
+   "chosen": 2,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h3_3rds_g_all_0-6_390_light": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 693,
+    "w": 358,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 593,
+    "w": 358,
+    "h": 560
+   },
+   "end": {
+    "x": 16,
+    "y": 593,
+    "w": 358,
+    "h": 560
+   },
+   "strip": {
+    "x": 16,
+    "y": 1013,
+    "w": 358,
+    "h": 132
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 214
+    },
+    {
+     "y": 440,
+     "h": 143
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "G major · 3rds · I · G–B, major 3rd · every string pair, frets 0–6",
+   "line": null,
+   "chosen": 6,
+   "pairs": 15,
+   "lookup": null,
+   "hit": []
+  },
+  "h3_3rds_g_all_0-6_390_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 693,
+    "w": 358,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 593,
+    "w": 358,
+    "h": 560
+   },
+   "end": {
+    "x": 16,
+    "y": 593,
+    "w": 358,
+    "h": 560
+   },
+   "strip": {
+    "x": 16,
+    "y": 1013,
+    "w": 358,
+    "h": 132
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 214
+    },
+    {
+     "y": 440,
+     "h": 143
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "G major · 3rds · I · G–B, major 3rd · every string pair, frets 0–6",
+   "line": null,
+   "chosen": 6,
+   "pairs": 15,
+   "lookup": null,
+   "hit": []
+  },
+  "h3_3rds_g_all_0-6_390_stage": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 693,
+    "w": 358,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 593,
+    "w": 358,
+    "h": 560
+   },
+   "end": {
+    "x": 16,
+    "y": 593,
+    "w": 358,
+    "h": 560
+   },
+   "strip": {
+    "x": 16,
+    "y": 1013,
+    "w": 358,
+    "h": 132
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 214
+    },
+    {
+     "y": 440,
+     "h": 143
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "G major · 3rds · I · G–B, major 3rd · every string pair, frets 0–6",
+   "line": null,
+   "chosen": 6,
+   "pairs": 15,
+   "lookup": null,
+   "hit": []
+  },
+  "h3_3rds_g_all_0-6_390_contrast": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 693,
+    "w": 358,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 593,
+    "w": 358,
+    "h": 560
+   },
+   "end": {
+    "x": 16,
+    "y": 593,
+    "w": 358,
+    "h": 560
+   },
+   "strip": {
+    "x": 16,
+    "y": 1013,
+    "w": 358,
+    "h": 132
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 214
+    },
+    {
+     "y": 440,
+     "h": 143
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "G major · 3rds · I · G–B, major 3rd · every string pair, frets 0–6",
+   "line": null,
+   "chosen": 6,
+   "pairs": 15,
+   "lookup": null,
+   "hit": []
+  },
+  "h3_3rds_g_all_0-6_1280_light": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 354
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "strip": {
+    "x": 16,
+    "y": 727,
+    "w": 1248,
+    "h": 67
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "G major · 3rds · I · G–B, major 3rd · every string pair, frets 0–6",
+   "line": null,
+   "chosen": 6,
+   "pairs": 15,
+   "lookup": null,
+   "hit": []
+  },
+  "h3_3rds_g_all_0-6_1280_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 354
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "strip": {
+    "x": 16,
+    "y": 727,
+    "w": 1248,
+    "h": 67
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "G major · 3rds · I · G–B, major 3rd · every string pair, frets 0–6",
+   "line": null,
+   "chosen": 6,
+   "pairs": 15,
+   "lookup": null,
+   "hit": []
+  },
+  "h3_3rds_g_all_0-6_1280_stage": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 354
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "strip": {
+    "x": 16,
+    "y": 727,
+    "w": 1248,
+    "h": 67
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "G major · 3rds · I · G–B, major 3rd · every string pair, frets 0–6",
+   "line": null,
+   "chosen": 6,
+   "pairs": 15,
+   "lookup": null,
+   "hit": []
+  },
+  "h3_3rds_g_all_0-6_1280_contrast": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 354
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "strip": {
+    "x": 16,
+    "y": 727,
+    "w": 1248,
+    "h": 67
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "G major · 3rds · I · G–B, major 3rd · every string pair, frets 0–6",
+   "line": null,
+   "chosen": 6,
+   "pairs": 15,
+   "lookup": null,
+   "hit": []
+  },
+  "h3_3rds_g_all_0-6_834_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 413,
+    "w": 802,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 361,
+    "w": 802,
+    "h": 447
+   },
+   "end": {
+    "x": 16,
+    "y": 361,
+    "w": 802,
+    "h": 447
+   },
+   "strip": {
+    "x": 16,
+    "y": 733,
+    "w": 802,
+    "h": 67
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 802,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 198,
+     "h": 66
+    },
+    {
+     "y": 274,
+     "h": 77
+    }
+   ],
+   "docW": 834,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "G major · 3rds · I · G–B, major 3rd · every string pair, frets 0–6",
+   "line": null,
+   "chosen": 6,
+   "pairs": 15,
+   "lookup": null,
+   "hit": []
+  },
+  "h4_10ths_g_36_390_light": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 603,
+    "w": 358,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 540
+   },
+   "end": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 540
+   },
+   "strip": {
+    "x": 16,
+    "y": 923,
+    "w": 358,
+    "h": 132
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 214
+    },
+    {
+     "y": 440,
+     "h": 73
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "G major · 10ths · I · G–B, major 10th · strings 3–6",
+   "line": null,
+   "chosen": 4,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h4_10ths_g_36_390_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 603,
+    "w": 358,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 540
+   },
+   "end": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 540
+   },
+   "strip": {
+    "x": 16,
+    "y": 923,
+    "w": 358,
+    "h": 132
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 214
+    },
+    {
+     "y": 440,
+     "h": 73
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "G major · 10ths · I · G–B, major 10th · strings 3–6",
+   "line": null,
+   "chosen": 4,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h4_10ths_g_36_390_stage": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 603,
+    "w": 358,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 540
+   },
+   "end": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 540
+   },
+   "strip": {
+    "x": 16,
+    "y": 923,
+    "w": 358,
+    "h": 132
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 214
+    },
+    {
+     "y": 440,
+     "h": 73
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "G major · 10ths · I · G–B, major 10th · strings 3–6",
+   "line": null,
+   "chosen": 4,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h4_10ths_g_36_390_contrast": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 603,
+    "w": 358,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 540
+   },
+   "end": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 540
+   },
+   "strip": {
+    "x": 16,
+    "y": 923,
+    "w": 358,
+    "h": 132
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 214
+    },
+    {
+     "y": 440,
+     "h": 73
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "G major · 10ths · I · G–B, major 10th · strings 3–6",
+   "line": null,
+   "chosen": 4,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h4_10ths_g_36_1280_light": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 354
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "strip": {
+    "x": 16,
+    "y": 727,
+    "w": 1248,
+    "h": 67
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "G major · 10ths · I · G–B, major 10th · strings 3–6",
+   "line": null,
+   "chosen": 4,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h4_10ths_g_36_1280_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 354
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "strip": {
+    "x": 16,
+    "y": 727,
+    "w": 1248,
+    "h": 67
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "G major · 10ths · I · G–B, major 10th · strings 3–6",
+   "line": null,
+   "chosen": 4,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h4_10ths_g_36_1280_stage": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 354
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "strip": {
+    "x": 16,
+    "y": 727,
+    "w": 1248,
+    "h": 67
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "G major · 10ths · I · G–B, major 10th · strings 3–6",
+   "line": null,
+   "chosen": 4,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h4_10ths_g_36_1280_contrast": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 354
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "strip": {
+    "x": 16,
+    "y": 727,
+    "w": 1248,
+    "h": 67
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "G major · 10ths · I · G–B, major 10th · strings 3–6",
+   "line": null,
+   "chosen": 4,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h4_10ths_g_36_834_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 413,
+    "w": 802,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 361,
+    "w": 802,
+    "h": 447
+   },
+   "end": {
+    "x": 16,
+    "y": 361,
+    "w": 802,
+    "h": 447
+   },
+   "strip": {
+    "x": 16,
+    "y": 733,
+    "w": 802,
+    "h": 67
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 802,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 198,
+     "h": 66
+    },
+    {
+     "y": 274,
+     "h": 77
+    }
+   ],
+   "docW": 834,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "G major · 10ths · I · G–B, major 10th · strings 3–6",
+   "line": null,
+   "chosen": 4,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h5_4ths_am_23_VI_390_light": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 603,
+    "w": 358,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 540
+   },
+   "end": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 540
+   },
+   "strip": {
+    "x": 16,
+    "y": 923,
+    "w": 358,
+    "h": 132
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 214
+    },
+    {
+     "y": 440,
+     "h": 73
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "A minor · 4ths · VI · F–B, augmented 4th · strings 2–3",
+   "line": null,
+   "chosen": 2,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h5_4ths_am_23_VI_390_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 603,
+    "w": 358,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 540
+   },
+   "end": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 540
+   },
+   "strip": {
+    "x": 16,
+    "y": 923,
+    "w": 358,
+    "h": 132
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 214
+    },
+    {
+     "y": 440,
+     "h": 73
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "A minor · 4ths · VI · F–B, augmented 4th · strings 2–3",
+   "line": null,
+   "chosen": 2,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h5_4ths_am_23_VI_390_stage": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 603,
+    "w": 358,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 540
+   },
+   "end": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 540
+   },
+   "strip": {
+    "x": 16,
+    "y": 923,
+    "w": 358,
+    "h": 132
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 214
+    },
+    {
+     "y": 440,
+     "h": 73
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "A minor · 4ths · VI · F–B, augmented 4th · strings 2–3",
+   "line": null,
+   "chosen": 2,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h5_4ths_am_23_VI_390_contrast": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 603,
+    "w": 358,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 540
+   },
+   "end": {
+    "x": 16,
+    "y": 523,
+    "w": 358,
+    "h": 540
+   },
+   "strip": {
+    "x": 16,
+    "y": 923,
+    "w": 358,
+    "h": 132
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 214
+    },
+    {
+     "y": 440,
+     "h": 73
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "A minor · 4ths · VI · F–B, augmented 4th · strings 2–3",
+   "line": null,
+   "chosen": 2,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h5_4ths_am_23_VI_1280_light": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 354
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "strip": {
+    "x": 16,
+    "y": 727,
+    "w": 1248,
+    "h": 67
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "A minor · 4ths · VI · F–B, augmented 4th · strings 2–3",
+   "line": null,
+   "chosen": 2,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h5_4ths_am_23_VI_1280_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 354
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "strip": {
+    "x": 16,
+    "y": 727,
+    "w": 1248,
+    "h": 67
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "A minor · 4ths · VI · F–B, augmented 4th · strings 2–3",
+   "line": null,
+   "chosen": 2,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h5_4ths_am_23_VI_1280_stage": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 354
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "strip": {
+    "x": 16,
+    "y": 727,
+    "w": 1248,
+    "h": 67
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "A minor · 4ths · VI · F–B, augmented 4th · strings 2–3",
+   "line": null,
+   "chosen": 2,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h5_4ths_am_23_VI_1280_contrast": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 354
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 479
+   },
+   "strip": {
+    "x": 16,
+    "y": 727,
+    "w": 1248,
+    "h": 67
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "A minor · 4ths · VI · F–B, augmented 4th · strings 2–3",
+   "line": null,
+   "chosen": 2,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h5_4ths_am_23_VI_834_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 413,
+    "w": 802,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 361,
+    "w": 802,
+    "h": 447
+   },
+   "end": {
+    "x": 16,
+    "y": 361,
+    "w": 802,
+    "h": 447
+   },
+   "strip": {
+    "x": 16,
+    "y": 733,
+    "w": 802,
+    "h": 67
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 802,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 198,
+     "h": 66
+    },
+    {
+     "y": 274,
+     "h": 77
+    }
+   ],
+   "docW": 834,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "A minor · 4ths · VI · F–B, augmented 4th · strings 2–3",
+   "line": null,
+   "chosen": 2,
+   "pairs": 8,
+   "lookup": null,
+   "hit": []
+  },
+  "h6_chords_c_sevenths_390_light": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 697,
+    "w": 358,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 597,
+    "w": 358,
+    "h": 561
+   },
+   "end": {
+    "x": 16,
+    "y": 597,
+    "w": 358,
+    "h": 561
+   },
+   "strip": {
+    "x": 16,
+    "y": 1017,
+    "w": 358,
+    "h": 133
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 288
+    },
+    {
+     "y": 514,
+     "h": 73
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "C major · V7 · G dominant 7th · strings 1–4, root position",
+   "line": null,
+   "chosen": 4,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "h6_chords_c_sevenths_390_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 697,
+    "w": 358,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 597,
+    "w": 358,
+    "h": 561
+   },
+   "end": {
+    "x": 16,
+    "y": 597,
+    "w": 358,
+    "h": 561
+   },
+   "strip": {
+    "x": 16,
+    "y": 1017,
+    "w": 358,
+    "h": 133
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 288
+    },
+    {
+     "y": 514,
+     "h": 73
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "C major · V7 · G dominant 7th · strings 1–4, root position",
+   "line": null,
+   "chosen": 4,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "h6_chords_c_sevenths_390_stage": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 697,
+    "w": 358,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 597,
+    "w": 358,
+    "h": 561
+   },
+   "end": {
+    "x": 16,
+    "y": 597,
+    "w": 358,
+    "h": 561
+   },
+   "strip": {
+    "x": 16,
+    "y": 1017,
+    "w": 358,
+    "h": 133
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 288
+    },
+    {
+     "y": 514,
+     "h": 73
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "C major · V7 · G dominant 7th · strings 1–4, root position",
+   "line": null,
+   "chosen": 4,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "h6_chords_c_sevenths_390_contrast": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 697,
+    "w": 358,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 597,
+    "w": 358,
+    "h": 561
+   },
+   "end": {
+    "x": 16,
+    "y": 597,
+    "w": 358,
+    "h": 561
+   },
+   "strip": {
+    "x": 16,
+    "y": 1017,
+    "w": 358,
+    "h": 133
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 288
+    },
+    {
+     "y": 514,
+     "h": 73
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "C major · V7 · G dominant 7th · strings 1–4, root position",
+   "line": null,
+   "chosen": 4,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "h6_chords_c_sevenths_1280_light": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 354
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 480
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 480
+   },
+   "strip": {
+    "x": 16,
+    "y": 727,
+    "w": 1248,
+    "h": 68
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "C major · V7 · G dominant 7th · strings 1–4, root position",
+   "line": null,
+   "chosen": 4,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "h6_chords_c_sevenths_1280_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 354
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 480
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 480
+   },
+   "strip": {
+    "x": 16,
+    "y": 727,
+    "w": 1248,
+    "h": 68
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "C major · V7 · G dominant 7th · strings 1–4, root position",
+   "line": null,
+   "chosen": 4,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "h6_chords_c_sevenths_1280_stage": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 354
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 480
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 480
+   },
+   "strip": {
+    "x": 16,
+    "y": 727,
+    "w": 1248,
+    "h": 68
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "C major · V7 · G dominant 7th · strings 1–4, root position",
+   "line": null,
+   "chosen": 4,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "h6_chords_c_sevenths_1280_contrast": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 354
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 480
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 480
+   },
+   "strip": {
+    "x": 16,
+    "y": 727,
+    "w": 1248,
+    "h": 68
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "C major · V7 · G dominant 7th · strings 1–4, root position",
+   "line": null,
+   "chosen": 4,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "h6_chords_c_sevenths_834_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 489,
+    "w": 802,
+    "h": 312
+   },
+   "board": {
+    "x": 16,
+    "y": 437,
+    "w": 802,
+    "h": 448
+   },
+   "end": {
+    "x": 16,
+    "y": 437,
+    "w": 802,
+    "h": 448
+   },
+   "strip": {
+    "x": 16,
+    "y": 809,
+    "w": 802,
+    "h": 68
+   },
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 802,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 198,
+     "h": 142
+    },
+    {
+     "y": 350,
+     "h": 77
+    }
+   ],
+   "docW": 834,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "C major · V7 · G dominant 7th · strings 1–4, root position",
+   "line": null,
+   "chosen": 4,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "h7_modes_a_minor_390_light": {
+   "stick": false,
+   "neck": null,
+   "board": null,
+   "end": {
+    "x": 16,
+    "y": 497,
+    "w": 358,
+    "h": 1413.296875
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 136
+    },
+    {
+     "y": 362,
+     "h": 73
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": null,
+   "summary": null,
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": "A minor is Aeolian, the 6th mode of C major",
+   "hit": [
+    "Aeolian"
+   ]
+  },
+  "h7_modes_a_minor_390_dark": {
+   "stick": false,
+   "neck": null,
+   "board": null,
+   "end": {
+    "x": 16,
+    "y": 497,
+    "w": 358,
+    "h": 1413.296875
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 136
+    },
+    {
+     "y": 362,
+     "h": 73
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": null,
+   "summary": null,
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": "A minor is Aeolian, the 6th mode of C major",
+   "hit": [
+    "Aeolian"
+   ]
+  },
+  "h7_modes_a_minor_390_stage": {
+   "stick": false,
+   "neck": null,
+   "board": null,
+   "end": {
+    "x": 16,
+    "y": 497,
+    "w": 358,
+    "h": 1413.296875
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 136
+    },
+    {
+     "y": 362,
+     "h": 73
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": null,
+   "summary": null,
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": "A minor is Aeolian, the 6th mode of C major",
+   "hit": [
+    "Aeolian"
+   ]
+  },
+  "h7_modes_a_minor_390_contrast": {
+   "stick": false,
+   "neck": null,
+   "board": null,
+   "end": {
+    "x": 16,
+    "y": 497,
+    "w": 358,
+    "h": 1413.296875
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 136
+    },
+    {
+     "y": 362,
+     "h": 73
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": null,
+   "summary": null,
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": "A minor is Aeolian, the 6th mode of C major",
+   "hit": [
+    "Aeolian"
+   ]
+  },
+  "h7_modes_a_minor_1280_light": {
+   "stick": false,
+   "neck": null,
+   "board": null,
+   "end": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 410
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": null,
+   "summary": null,
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": "A minor is Aeolian, the 6th mode of C major",
+   "hit": [
+    "Aeolian"
+   ]
+  },
+  "h7_modes_a_minor_1280_dark": {
+   "stick": false,
+   "neck": null,
+   "board": null,
+   "end": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 410
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": null,
+   "summary": null,
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": "A minor is Aeolian, the 6th mode of C major",
+   "hit": [
+    "Aeolian"
+   ]
+  },
+  "h7_modes_a_minor_1280_stage": {
+   "stick": false,
+   "neck": null,
+   "board": null,
+   "end": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 410
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": null,
+   "summary": null,
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": "A minor is Aeolian, the 6th mode of C major",
+   "hit": [
+    "Aeolian"
+   ]
+  },
+  "h7_modes_a_minor_1280_contrast": {
+   "stick": false,
+   "neck": null,
+   "board": null,
+   "end": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 410
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": null,
+   "summary": null,
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": "A minor is Aeolian, the 6th mode of C major",
+   "hit": [
+    "Aeolian"
+   ]
+  },
+  "h7_modes_a_minor_834_dark": {
+   "stick": false,
+   "neck": null,
+   "board": null,
+   "end": {
+    "x": 16,
+    "y": 413,
+    "w": 802,
+    "h": 827.3125
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 802,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 198,
+     "h": 66
+    },
+    {
+     "y": 274,
+     "h": 77
+    }
+   ],
+   "docW": 834,
+   "overflowX": false,
+   "neckScroll": null,
+   "summary": null,
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": "A minor is Aeolian, the 6th mode of C major",
+   "hit": [
+    "Aeolian"
+   ]
+  },
+  "c1_chord_arpeggio_390_light": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 571,
+    "w": 358,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 519,
+    "w": 358,
+    "h": 394
+   },
+   "end": {
+    "x": 16,
+    "y": 519,
+    "w": 358,
+    "h": 394
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 62
+    },
+    {
+     "y": 288,
+     "h": 221
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "G7",
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "c1_chord_arpeggio_390_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 571,
+    "w": 358,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 519,
+    "w": 358,
+    "h": 394
+   },
+   "end": {
+    "x": 16,
+    "y": 519,
+    "w": 358,
+    "h": 394
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 62
+    },
+    {
+     "y": 288,
+     "h": 221
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "G7",
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "c1_chord_arpeggio_390_stage": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 571,
+    "w": 358,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 519,
+    "w": 358,
+    "h": 394
+   },
+   "end": {
+    "x": 16,
+    "y": 519,
+    "w": 358,
+    "h": 394
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 62
+    },
+    {
+     "y": 288,
+     "h": 221
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "G7",
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "c1_chord_arpeggio_390_contrast": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 571,
+    "w": 358,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 519,
+    "w": 358,
+    "h": 394
+   },
+   "end": {
+    "x": 16,
+    "y": 519,
+    "w": 358,
+    "h": 394
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 216,
+     "h": 62
+    },
+    {
+     "y": 288,
+     "h": 221
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "G7",
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "c1_chord_arpeggio_1280_light": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 376
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 426
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 426
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "G7",
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "c1_chord_arpeggio_1280_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 376
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 426
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 426
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "G7",
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "c1_chord_arpeggio_1280_stage": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 376
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 426
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 426
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "G7",
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "c1_chord_arpeggio_1280_contrast": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 365,
+    "w": 1248,
+    "h": 376
+   },
+   "board": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 426
+   },
+   "end": {
+    "x": 16,
+    "y": 323,
+    "w": 1248,
+    "h": 426
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 188,
+     "h": 52
+    },
+    {
+     "y": 250,
+     "h": 63
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "G7",
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "c1_chord_arpeggio_834_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 485,
+    "w": 802,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 433,
+    "w": 802,
+    "h": 394
+   },
+   "end": {
+    "x": 16,
+    "y": 433,
+    "w": 802,
+    "h": 394
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 802,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 198,
+     "h": 62
+    },
+    {
+     "y": 270,
+     "h": 153
+    }
+   ],
+   "docW": 834,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "G7",
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "b0_v057_baseline_390_light": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 521,
+    "w": 358,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 469,
+    "w": 358,
+    "h": 442
+   },
+   "end": {
+    "x": 16,
+    "y": 469,
+    "w": 358,
+    "h": 442
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 166,
+     "h": 136
+    },
+    {
+     "y": 312,
+     "h": 147
+    },
+    {
+     "y": 1123,
+     "h": 136
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "E major pentatonic",
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "b0_v057_baseline_390_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 521,
+    "w": 358,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 469,
+    "w": 358,
+    "h": 442
+   },
+   "end": {
+    "x": 16,
+    "y": 469,
+    "w": 358,
+    "h": 442
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 166,
+     "h": 136
+    },
+    {
+     "y": 312,
+     "h": 147
+    },
+    {
+     "y": 1123,
+     "h": 136
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "E major pentatonic",
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "b0_v057_baseline_390_stage": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 521,
+    "w": 358,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 469,
+    "w": 358,
+    "h": 442
+   },
+   "end": {
+    "x": 16,
+    "y": 469,
+    "w": 358,
+    "h": 442
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 166,
+     "h": 136
+    },
+    {
+     "y": 312,
+     "h": 147
+    },
+    {
+     "y": 1123,
+     "h": 136
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "E major pentatonic",
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "b0_v057_baseline_390_contrast": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 521,
+    "w": 358,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 469,
+    "w": 358,
+    "h": 442
+   },
+   "end": {
+    "x": 16,
+    "y": 469,
+    "w": 358,
+    "h": 442
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 358,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 166,
+     "h": 136
+    },
+    {
+     "y": 312,
+     "h": 147
+    },
+    {
+     "y": 1123,
+     "h": 136
+    }
+   ],
+   "docW": 390,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "E major pentatonic",
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "b0_v057_baseline_1280_light": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 325,
+    "w": 1248,
+    "h": 376
+   },
+   "board": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 468
+   },
+   "end": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 468
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 148,
+     "h": 52
+    },
+    {
+     "y": 210,
+     "h": 63
+    },
+    {
+     "y": 809,
+     "h": 52
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "E major pentatonic",
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "b0_v057_baseline_1280_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 325,
+    "w": 1248,
+    "h": 376
+   },
+   "board": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 468
+   },
+   "end": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 468
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 148,
+     "h": 52
+    },
+    {
+     "y": 210,
+     "h": 63
+    },
+    {
+     "y": 809,
+     "h": 52
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "E major pentatonic",
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "b0_v057_baseline_1280_stage": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 325,
+    "w": 1248,
+    "h": 376
+   },
+   "board": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 468
+   },
+   "end": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 468
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 148,
+     "h": 52
+    },
+    {
+     "y": 210,
+     "h": 63
+    },
+    {
+     "y": 809,
+     "h": 52
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "E major pentatonic",
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "b0_v057_baseline_1280_contrast": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 325,
+    "w": 1248,
+    "h": 376
+   },
+   "board": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 468
+   },
+   "end": {
+    "x": 16,
+    "y": 283,
+    "w": 1248,
+    "h": 468
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 1248,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 148,
+     "h": 52
+    },
+    {
+     "y": 210,
+     "h": 63
+    },
+    {
+     "y": 809,
+     "h": 52
+    }
+   ],
+   "docW": 1280,
+   "overflowX": false,
+   "neckScroll": false,
+   "summary": "E major pentatonic",
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  },
+  "b0_v057_baseline_834_dark": {
+   "stick": true,
+   "neck": {
+    "x": 16,
+    "y": 435,
+    "w": 802,
+    "h": 334
+   },
+   "board": {
+    "x": 16,
+    "y": 383,
+    "w": 802,
+    "h": 442
+   },
+   "end": {
+    "x": 16,
+    "y": 383,
+    "w": 802,
+    "h": 442
+   },
+   "strip": null,
+   "panel": null,
+   "quick": null,
+   "tabs": {
+    "x": 16,
+    "y": 68,
+    "w": 802,
+    "h": 44
+   },
+   "bars": [
+    {
+     "y": 148,
+     "h": 66
+    },
+    {
+     "y": 224,
+     "h": 149
+    },
+    {
+     "y": 953,
+     "h": 66
+    }
+   ],
+   "docW": 834,
+   "overflowX": false,
+   "neckScroll": true,
+   "summary": "E major pentatonic",
+   "line": null,
+   "chosen": 0,
+   "pairs": 0,
+   "lookup": null,
+   "hit": []
+  }
+ },
+ "errors": {}
+}

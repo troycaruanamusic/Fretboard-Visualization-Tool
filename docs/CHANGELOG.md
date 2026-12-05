@@ -2,6 +2,17 @@
 
 One entry per round, newest first. Rounds before this file was created (v0.21 to v0.50) are recorded in the claude.ai Project "Guitar Fretboard Trainer App" (`claude/fretboard-trainer-*.md`) and in the pull requests.
 
+## Docs · Function-first design audit (2026-12-05) — PR #41, branch `docs-function-design-audit-2026-12-05`, stacked on PR #40, on `main` b85ab1c
+No app code changed; the version stays v0.57. Record `docs/reviews/Function_Design_Audit.md`: job statement, eye path per view, inventory with Keep / Change / Cut, tests, ranked changes, notes for the combining pass, and the findings that touch a recorded decision (flagged, not overridden). Folder `docs/reviews/function_design_audit/`: mock-ups A (neck first on a phone), B (Present for a room), C (one shape first, ruler as the color key), D (marker labels sized to the marker); eye-path figures; contact sheets; measures (`data/`); scripts (`scripts/`).
+- Measured on v0.57 (headless Chrome; no real device): on a 390 × 844 phone the neck starts at 70 % of the first screen under 19 controls (94 % on Chord · All positions); at 1,920 × 1,080 marker labels are 11 px, 6.4 arcminutes from 5 m on a 100-inch image (16 is the minimum); at first run every marker is a two-color split and the ruler is gray; text contrast has no failing pair in four themes; Standard CAGED pairs fall to ΔE 3.5–8.8 with simulated color-vision loss (Color-safe 14.4–19.6); gold is within ΔE 6.4–7.6 of a CAGED color in Dark, Stage and High contrast; 11 type sizes, 29 size-and-weight pairs.
+- HANDOFF §4 gains items 93–106. BACKLOG gains §6 (the audit's proposed changes) and §7 (TC's tentative curriculum and lesson notes of Dec 2026, logged as asked on 4 Dec).
+
+## Docs · Harmony tab and Over update mock-up (2026-12-03) — PR #40, branch `overlay-mockup-2026-12-02`, on `main` b85ab1c
+No app code changed; the version stays v0.57. Record `docs/reviews/Harmony_Mockup_2026-12-03.md`; harness patch (replaces the overlay one), capture script, interval check and measures in `docs/reviews/harmony_2026-12-03/`; canvas pages "Over · 3 Dec" and "Harmony · 3 Dec" at https://claude.ai/artifact/4XNUewAPLmnwD2m7K3VPSB. HANDOFF §4: 46–48 and 73–85 settled, 70 superseded, the 2 Dec numbering clashes resolved (Over 73–76 → 82–85, curriculum 74–77 → 86–89), new 90–92. BACKLOG §4 arpeggios: home moved to Chord · Arpeggio.
+
+## Docs · Overlay (Over) mock-up (2026-12-02) — branch `overlay-mockup-2026-12-02`, on `layout-v057-2026-11-30`
+No app code changed; the version stays v0.57. Record `docs/reviews/Overlay_Mockup_2026-12-02.md`, harness patch, capture script and measures in `docs/reviews/overlay_2026-12-02/`; canvas https://claude.ai/artifact/4XNUewAPLmnwD2m7K3VPSB. HANDOFF §4 gains items 45–76; BACKLOG §4 logs arpeggios and fingering.
+
 ## v0.57 · Layout round on TC's 30 Nov feedback (2026-11-30) — PR #39, branch `layout-v057-2026-11-30`, on `main` 4632423 (#38 merged)
 Spelling in this entry and in new docs is American from here on (TC 30 Nov); older entries are left as written.
 - **Feedback address** (HANDOFF §4 item 25): `FEEDBACK` = troycaruanamusic@gmail.com in `apps/fretboard/about.js`, mail only. Help now shows Feedback, its jump link and the Privacy sentence about it; the build no longer warns.

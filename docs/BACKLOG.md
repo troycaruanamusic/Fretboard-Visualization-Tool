@@ -35,7 +35,36 @@ Planned and proposed work, in order. Source for §1–§3: `docs/reviews/Competi
 - More themes beyond the four, if wanted.
 - Color-safe check by a red-green color-blind player (hands-on test, review §7); the figures are a simulation only.
 - Upside-down left-handed view (strings flipped top to bottom), only if a player asks (HANDOFF §4 item 38).
+- **Arpeggios** (TC 2 Dec, HANDOFF §4 items 70–71; home changed 3 Dec, item 73 a: Chord · Arpeggio, was All positions, which already lights every chord tone per window; the round adds the runs list under it and no Scale-menu entries. The text below is the 2 Dec plan): Scale-menu entries under an Arpeggios heading, played as a line through every chord tone in the CAGED window (more than the voicing: C in the C shape adds G on string 1 fret 3; the A shape needs C♯ on string 5 fret 4). First set: major, minor, diminished and augmented triads; 7, maj7, m7, m7♭5, dim7. Major-type qualities use the major windows, minor-type the minor; dim, aug and dim7 windows to check. Risk (layer check 1): whether Chord → All positions already lights every chord tone per window; checked in the Harmony concept round. Round after the overlay build, with the scale list review (item 72: Scale menu, runs list or both; options: grouped headings, a short default list with More scales, fewer default rows). Lessons: Learn units 4–6. Source: Project doc `claude/fretboard-trainer-arpeggios-decisions-2026-12-02.md`.
+- **Fingering** (parked, TC 2 Dec): to specify later for chords, scales and runs: economy of motion, efficient fingering, barre chords. No round planned.
 
 ## 5. Out of scope (recorded)
 - Other tunings (25 and 29 Nov). The review found demand in 5 apps (U4); the decision stands; flagged in review §4.3.
 - Microphone features; tuner; metronome (separate apps).
+
+## 6. Function-first design audit (5 Dec 2026): proposed changes
+Source: `docs/reviews/Function_Design_Audit.md` §5. All proposed; none accepted yet (HANDOFF §4 items 93–106). Layout items wait for the watch-first session (item 56); the type scale and gold wait for the combining pass across the four apps.
+1. **Neck first on phones** (mock-up A; item 94). Head menu, Key and Scale on one row, Display button, summary line hidden while it repeats, sentence under the neck. Effort M.
+2. **Present** (mock-up B; item 95). The neck sized for a room; interim: first run at 1,600 px and wider picks XL and 0–15. Effort M (interim S).
+3. **One shape first; the ruler as the color key** (mock-up C; items 96–97). First run opens on Position 1 C; ruler spans colored whenever the dots are. Effort S.
+4. **Marker labels half the marker** (mock-up D; item 98), then the type scale 12 · 14 · 16 · 20 with three weights (item 99). Effort S, then M.
+5. **Links open to fit the screen** (item 100). Effort S.
+6. **Gold and CAGED apart** (items 101–102). Effort S once decided.
+7. **Touch widths to 44 px** (Position numbers, Octaves, numerals, ‹ ›, − +, ▲ ▼, ☆). Effort S.
+8. **Cut the repeats** (summary line, panel hint, Filter label). Effort S.
+9. **String numbers on the neck** (item 103). Effort S.
+10. **Small cues** (inlays, hatch, step-chip swatch letter, one highlighted-tone look). Effort S.
+11. **Saved rows, Help sections, Identify name, ▸** (item 104). Effort S.
+Also for the list review (items 6 and 72): the runs list's first column reads "Three strings" on 28 of 38 rows for C major pentatonic.
+
+## 7. Curriculum and lessons: tentative notes (TC, Dec 2026)
+Logged as TC asked on 4 Dec, to inform later steps. **Everything here is tentative;** none of it is a decision. The decided curriculum items are HANDOFF §4 items 49–57, 62–66 and 86–89.
+- **Larger project:** possibly a Patreon channel with a laid-out guitar curriculum; the app as the expository device for parts of it. Aim: a subscriber base and recurring income (Patreon, the app or both; pricing open), business for one-on-one teaching, and a way in for beginners who do not know what to look for. Lessons in sequence, with any lesson open for touch-ups.
+- **Doubts to weigh first:** a crowded market; time, development and hosting costs; filming and editing as the real time sink. Idea: build over the winter, push from spring 2027.
+- **Content ideas:** fundamentals outside theory (right-hand tone, pick or fingers, pick grip, fingerstyle, pickup selector and tone knobs, picking position); a theory sequence with NNS and ear training: root → triads → 7ths → pentatonic → major and minor (relative minor, modes) → chromatic and blues notes (♭7, ♭3, the country ♭5); everything built from shapes (CAGED) off the root.
+- **Earlier proposal to merge** (the "Interactive Guitar Fretboard App Development" chat): shape first (open strings → one box → two boxes → full CAGED → chord tones in shapes → arpeggios → moving triads → over changes), with theory steps as the spine and shapes as how each shows on the neck. New against it: the chromatic and blues layer, a note-naming start, ear training, NNS, tone and technique.
+- **Open:** technique or note names first; the pedagogy deep dive (best practices and a teaching philosophy) in a later session.
+- **Format:** video is the hang-up (camera time, scripting, angles, light); a clear non-video format preferred if one works. If filmed: title cards, several shots (picking hand, fretting hand), tab with correct rhythm scrolling in sync.
+- **Non-video formats under thought:** in-app lessons (short text steps that open preset views); audio with synced scrolling tab; written lessons with diagrams and audio; short hands-only clips; animated fretboard playback (recordable for social clips); live group classes; a workbook; practice packs pairing backing tracks with ChordCharts charts; in-app drills, quizzes and ear training.
+- **Planned feature, tentative: an in-app lesson player.** Each lesson a scripted, steppable run of fretboard states (light the root → add the 3rd → add the 5th → move to the A shape) with captions and recorded audio. Built once; lessons are then step lists plus an audio file; synced tab could join later.
+- **Chord relationships** (♭7 of V = 4 of I; the IV's tones in the key; what Vsus4 means for I): a flow or Sankey-style view of a typed progression, Nashville numbers first, for intermediate and advanced players of any instrument. Likely a separate view or app, not the Harmony tab (which shows movement on the neck).

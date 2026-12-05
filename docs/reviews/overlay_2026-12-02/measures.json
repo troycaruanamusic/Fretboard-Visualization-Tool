@@ -1,0 +1,3206 @@
+{
+ "f1_e_over_a_pent_390_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 919,
+   "w": 358,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 851,
+   "w": 358,
+   "h": 458
+  },
+  "sum": {
+   "x": 16,
+   "y": 851,
+   "w": 299.359375,
+   "h": 20
+  },
+  "ovline": {
+   "x": 16,
+   "y": 873,
+   "w": 358,
+   "h": 38
+  },
+  "panel": {
+   "x": 16,
+   "y": 380,
+   "w": 358,
+   "h": 304
+  },
+  "over": {
+   "x": 16,
+   "y": 328,
+   "w": 165.40625,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 166,
+    "h": 206
+   },
+   {
+    "y": 390,
+    "h": 284
+   }
+  ],
+  "docW": 390,
+  "overflowX": false,
+  "overOnly": 11,
+  "summary": "E major pentatonic · over A major pentatonic",
+  "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)"
+ },
+ "f1_e_over_a_pent_390_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 919,
+   "w": 358,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 851,
+   "w": 358,
+   "h": 458
+  },
+  "sum": {
+   "x": 16,
+   "y": 851,
+   "w": 299.359375,
+   "h": 20
+  },
+  "ovline": {
+   "x": 16,
+   "y": 873,
+   "w": 358,
+   "h": 38
+  },
+  "panel": {
+   "x": 16,
+   "y": 380,
+   "w": 358,
+   "h": 304
+  },
+  "over": {
+   "x": 16,
+   "y": 328,
+   "w": 165.40625,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 166,
+    "h": 206
+   },
+   {
+    "y": 390,
+    "h": 284
+   }
+  ],
+  "docW": 390,
+  "overflowX": false,
+  "overOnly": 11,
+  "summary": "E major pentatonic · over A major pentatonic",
+  "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)"
+ },
+ "f1_e_over_a_pent_834_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 605,
+   "w": 802,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 553,
+   "w": 802,
+   "h": 442
+  },
+  "sum": {
+   "x": 16,
+   "y": 565,
+   "w": 299.359375,
+   "h": 20
+  },
+  "ovline": {
+   "x": 331.359375,
+   "y": 566,
+   "w": 461.546875,
+   "h": 18
+  },
+  "panel": {
+   "x": 16,
+   "y": 222,
+   "w": 802,
+   "h": 162
+  },
+  "over": {
+   "x": 459.53125,
+   "y": 170,
+   "w": 165.40625,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 66
+   },
+   {
+    "y": 232,
+    "h": 142
+   }
+  ],
+  "docW": 834,
+  "overflowX": false,
+  "overOnly": 11,
+  "summary": "E major pentatonic · over A major pentatonic",
+  "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)"
+ },
+ "f1_e_over_a_pent_834_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 605,
+   "w": 802,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 553,
+   "w": 802,
+   "h": 442
+  },
+  "sum": {
+   "x": 16,
+   "y": 565,
+   "w": 299.359375,
+   "h": 20
+  },
+  "ovline": {
+   "x": 331.359375,
+   "y": 566,
+   "w": 461.546875,
+   "h": 18
+  },
+  "panel": {
+   "x": 16,
+   "y": 222,
+   "w": 802,
+   "h": 162
+  },
+  "over": {
+   "x": 459.53125,
+   "y": 170,
+   "w": 165.40625,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 66
+   },
+   {
+    "y": 232,
+    "h": 142
+   }
+  ],
+  "docW": 834,
+  "overflowX": false,
+  "overOnly": 11,
+  "summary": "E major pentatonic · over A major pentatonic",
+  "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)"
+ },
+ "f1_e_over_a_pent_1280_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 467,
+   "w": 1248,
+   "h": 376
+  },
+  "board": {
+   "x": 16,
+   "y": 425,
+   "w": 1248,
+   "h": 468
+  },
+  "sum": {
+   "x": 16,
+   "y": 432,
+   "w": 299.359375,
+   "h": 20
+  },
+  "ovline": {
+   "x": 331.359375,
+   "y": 433,
+   "w": 461.546875,
+   "h": 18
+  },
+  "panel": {
+   "x": 16,
+   "y": 208,
+   "w": 1248,
+   "h": 134
+  },
+  "over": {
+   "x": 459.53125,
+   "y": 166,
+   "w": 165.40625,
+   "h": 34
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 52
+   },
+   {
+    "y": 218,
+    "h": 114
+   }
+  ],
+  "docW": 1280,
+  "overflowX": false,
+  "overOnly": 11,
+  "summary": "E major pentatonic · over A major pentatonic",
+  "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)"
+ },
+ "f1_e_over_a_pent_1280_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 467,
+   "w": 1248,
+   "h": 376
+  },
+  "board": {
+   "x": 16,
+   "y": 425,
+   "w": 1248,
+   "h": 468
+  },
+  "sum": {
+   "x": 16,
+   "y": 432,
+   "w": 299.359375,
+   "h": 20
+  },
+  "ovline": {
+   "x": 331.359375,
+   "y": 433,
+   "w": 461.546875,
+   "h": 18
+  },
+  "panel": {
+   "x": 16,
+   "y": 208,
+   "w": 1248,
+   "h": 134
+  },
+  "over": {
+   "x": 459.53125,
+   "y": 166,
+   "w": 165.40625,
+   "h": 34
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 52
+   },
+   {
+    "y": 218,
+    "h": 114
+   }
+  ],
+  "docW": 1280,
+  "overflowX": false,
+  "overOnly": 11,
+  "summary": "E major pentatonic · over A major pentatonic",
+  "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)"
+ },
+ "f2_a_maj_over_a_min_pent_390_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 607,
+   "w": 358,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 539,
+   "w": 358,
+   "h": 458
+  },
+  "sum": {
+   "x": 16,
+   "y": 539,
+   "w": 301.59375,
+   "h": 20
+  },
+  "ovline": {
+   "x": 16,
+   "y": 561,
+   "w": 358,
+   "h": 38
+  },
+  "panel": null,
+  "over": {
+   "x": 16,
+   "y": 328,
+   "w": 165.875,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 166,
+    "h": 206
+   },
+   {
+    "y": 382,
+    "h": 147
+   }
+  ],
+  "docW": 390,
+  "overflowX": false,
+  "overOnly": 32,
+  "summary": "A major pentatonic · over A minor pentatonic",
+  "line": "Shared A E (R 5)·Scale only B C♯ F♯ (2 3 6)·Over only C D G (♭3 4 ♭7)"
+ },
+ "f2_a_maj_over_a_min_pent_390_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 607,
+   "w": 358,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 539,
+   "w": 358,
+   "h": 458
+  },
+  "sum": {
+   "x": 16,
+   "y": 539,
+   "w": 301.59375,
+   "h": 20
+  },
+  "ovline": {
+   "x": 16,
+   "y": 561,
+   "w": 358,
+   "h": 38
+  },
+  "panel": null,
+  "over": {
+   "x": 16,
+   "y": 328,
+   "w": 165.875,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 166,
+    "h": 206
+   },
+   {
+    "y": 382,
+    "h": 147
+   }
+  ],
+  "docW": 390,
+  "overflowX": false,
+  "overOnly": 32,
+  "summary": "A major pentatonic · over A minor pentatonic",
+  "line": "Shared A E (R 5)·Scale only B C♯ F♯ (2 3 6)·Over only C D G (♭3 4 ♭7)"
+ },
+ "f2_a_maj_over_a_min_pent_834_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 435,
+   "w": 802,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 383,
+   "w": 802,
+   "h": 442
+  },
+  "sum": {
+   "x": 16,
+   "y": 384,
+   "w": 301.59375,
+   "h": 20
+  },
+  "ovline": {
+   "x": 24,
+   "y": 408,
+   "w": 516.21875,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 170,
+   "w": 165.875,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 66
+   },
+   {
+    "y": 224,
+    "h": 149
+   }
+  ],
+  "docW": 834,
+  "overflowX": false,
+  "overOnly": 32,
+  "summary": "A major pentatonic · over A minor pentatonic",
+  "line": "Shared A E (R 5)·Scale only B C♯ F♯ (2 3 6)·Over only C D G (♭3 4 ♭7)"
+ },
+ "f2_a_maj_over_a_min_pent_834_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 435,
+   "w": 802,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 383,
+   "w": 802,
+   "h": 442
+  },
+  "sum": {
+   "x": 16,
+   "y": 384,
+   "w": 301.59375,
+   "h": 20
+  },
+  "ovline": {
+   "x": 24,
+   "y": 408,
+   "w": 516.21875,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 170,
+   "w": 165.875,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 66
+   },
+   {
+    "y": 224,
+    "h": 149
+   }
+  ],
+  "docW": 834,
+  "overflowX": false,
+  "overOnly": 32,
+  "summary": "A major pentatonic · over A minor pentatonic",
+  "line": "Shared A E (R 5)·Scale only B C♯ F♯ (2 3 6)·Over only C D G (♭3 4 ♭7)"
+ },
+ "f2_a_maj_over_a_min_pent_1280_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 325,
+   "w": 1248,
+   "h": 376
+  },
+  "board": {
+   "x": 16,
+   "y": 283,
+   "w": 1248,
+   "h": 468
+  },
+  "sum": {
+   "x": 16,
+   "y": 290,
+   "w": 301.59375,
+   "h": 20
+  },
+  "ovline": {
+   "x": 333.59375,
+   "y": 291,
+   "w": 516.21875,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 166,
+   "w": 165.875,
+   "h": 34
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 52
+   },
+   {
+    "y": 210,
+    "h": 63
+   }
+  ],
+  "docW": 1280,
+  "overflowX": false,
+  "overOnly": 32,
+  "summary": "A major pentatonic · over A minor pentatonic",
+  "line": "Shared A E (R 5)·Scale only B C♯ F♯ (2 3 6)·Over only C D G (♭3 4 ♭7)"
+ },
+ "f2_a_maj_over_a_min_pent_1280_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 325,
+   "w": 1248,
+   "h": 376
+  },
+  "board": {
+   "x": 16,
+   "y": 283,
+   "w": 1248,
+   "h": 468
+  },
+  "sum": {
+   "x": 16,
+   "y": 290,
+   "w": 301.59375,
+   "h": 20
+  },
+  "ovline": {
+   "x": 333.59375,
+   "y": 291,
+   "w": 516.21875,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 166,
+   "w": 165.875,
+   "h": 34
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 52
+   },
+   {
+    "y": 210,
+    "h": 63
+   }
+  ],
+  "docW": 1280,
+  "overflowX": false,
+  "overOnly": 32,
+  "summary": "A major pentatonic · over A minor pentatonic",
+  "line": "Shared A E (R 5)·Scale only B C♯ F♯ (2 3 6)·Over only C D G (♭3 4 ♭7)"
+ },
+ "f3_e_over_b_390_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 849,
+   "w": 358,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 781,
+   "w": 358,
+   "h": 458
+  },
+  "sum": {
+   "x": 16,
+   "y": 781,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 16,
+   "y": 803,
+   "w": 358,
+   "h": 38
+  },
+  "panel": {
+   "x": 16,
+   "y": 310,
+   "w": 358,
+   "h": 304
+  },
+  "over": {
+   "x": 229,
+   "y": 258,
+   "w": 89.75,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 166,
+    "h": 136
+   },
+   {
+    "y": 320,
+    "h": 284
+   }
+  ],
+  "docW": 390,
+  "overflowX": false,
+  "overOnly": 10,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f3_e_over_b_390_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 849,
+   "w": 358,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 781,
+   "w": 358,
+   "h": 458
+  },
+  "sum": {
+   "x": 16,
+   "y": 781,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 16,
+   "y": 803,
+   "w": 358,
+   "h": 38
+  },
+  "panel": {
+   "x": 16,
+   "y": 310,
+   "w": 358,
+   "h": 304
+  },
+  "over": {
+   "x": 229,
+   "y": 258,
+   "w": 89.75,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 166,
+    "h": 136
+   },
+   {
+    "y": 320,
+    "h": 284
+   }
+  ],
+  "docW": 390,
+  "overflowX": false,
+  "overOnly": 10,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f3_e_over_b_834_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 605,
+   "w": 802,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 553,
+   "w": 802,
+   "h": 442
+  },
+  "sum": {
+   "x": 16,
+   "y": 565,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 254.53125,
+   "y": 566,
+   "w": 468.453125,
+   "h": 18
+  },
+  "panel": {
+   "x": 16,
+   "y": 222,
+   "w": 802,
+   "h": 162
+  },
+  "over": {
+   "x": 459.53125,
+   "y": 170,
+   "w": 89.75,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 66
+   },
+   {
+    "y": 232,
+    "h": 142
+   }
+  ],
+  "docW": 834,
+  "overflowX": false,
+  "overOnly": 10,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f3_e_over_b_834_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 605,
+   "w": 802,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 553,
+   "w": 802,
+   "h": 442
+  },
+  "sum": {
+   "x": 16,
+   "y": 565,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 254.53125,
+   "y": 566,
+   "w": 468.453125,
+   "h": 18
+  },
+  "panel": {
+   "x": 16,
+   "y": 222,
+   "w": 802,
+   "h": 162
+  },
+  "over": {
+   "x": 459.53125,
+   "y": 170,
+   "w": 89.75,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 66
+   },
+   {
+    "y": 232,
+    "h": 142
+   }
+  ],
+  "docW": 834,
+  "overflowX": false,
+  "overOnly": 10,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f3_e_over_b_1280_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 405,
+   "w": 1248,
+   "h": 376
+  },
+  "board": {
+   "x": 16,
+   "y": 363,
+   "w": 1248,
+   "h": 468
+  },
+  "sum": {
+   "x": 16,
+   "y": 370,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 254.53125,
+   "y": 371,
+   "w": 468.453125,
+   "h": 18
+  },
+  "panel": {
+   "x": 16,
+   "y": 208,
+   "w": 1248,
+   "h": 72
+  },
+  "over": {
+   "x": 459.53125,
+   "y": 166,
+   "w": 89.75,
+   "h": 34
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 52
+   },
+   {
+    "y": 218,
+    "h": 52
+   }
+  ],
+  "docW": 1280,
+  "overflowX": false,
+  "overOnly": 10,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f3_e_over_b_1280_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 405,
+   "w": 1248,
+   "h": 376
+  },
+  "board": {
+   "x": 16,
+   "y": 363,
+   "w": 1248,
+   "h": 468
+  },
+  "sum": {
+   "x": 16,
+   "y": 370,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 254.53125,
+   "y": 371,
+   "w": 468.453125,
+   "h": 18
+  },
+  "panel": {
+   "x": 16,
+   "y": 208,
+   "w": 1248,
+   "h": 72
+  },
+  "over": {
+   "x": 459.53125,
+   "y": 166,
+   "w": 89.75,
+   "h": 34
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 52
+   },
+   {
+    "y": 218,
+    "h": 52
+   }
+  ],
+  "docW": 1280,
+  "overflowX": false,
+  "overOnly": 10,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f4_e_over_a_390_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 537,
+   "w": 358,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 469,
+   "w": 358,
+   "h": 458
+  },
+  "sum": {
+   "x": 16,
+   "y": 469,
+   "w": 223.484375,
+   "h": 20
+  },
+  "ovline": {
+   "x": 16,
+   "y": 491,
+   "w": 358,
+   "h": 38
+  },
+  "panel": null,
+  "over": {
+   "x": 229,
+   "y": 258,
+   "w": 90.484375,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 166,
+    "h": 136
+   },
+   {
+    "y": 312,
+    "h": 147
+   }
+  ],
+  "docW": 390,
+  "overflowX": false,
+  "overOnly": 11,
+  "summary": "E major pentatonic · over A major",
+  "line": "Shared C♯ E (3 5)·Scale only B F♯ G♯ (2 6 7)·Over only A (R)"
+ },
+ "f4_e_over_a_390_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 537,
+   "w": 358,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 469,
+   "w": 358,
+   "h": 458
+  },
+  "sum": {
+   "x": 16,
+   "y": 469,
+   "w": 223.484375,
+   "h": 20
+  },
+  "ovline": {
+   "x": 16,
+   "y": 491,
+   "w": 358,
+   "h": 38
+  },
+  "panel": null,
+  "over": {
+   "x": 229,
+   "y": 258,
+   "w": 90.484375,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 166,
+    "h": 136
+   },
+   {
+    "y": 312,
+    "h": 147
+   }
+  ],
+  "docW": 390,
+  "overflowX": false,
+  "overOnly": 11,
+  "summary": "E major pentatonic · over A major",
+  "line": "Shared C♯ E (3 5)·Scale only B F♯ G♯ (2 6 7)·Over only A (R)"
+ },
+ "f4_e_over_a_834_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 435,
+   "w": 802,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 383,
+   "w": 802,
+   "h": 442
+  },
+  "sum": {
+   "x": 16,
+   "y": 395,
+   "w": 223.484375,
+   "h": 20
+  },
+  "ovline": {
+   "x": 255.484375,
+   "y": 396,
+   "w": 460.515625,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 170,
+   "w": 90.484375,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 66
+   },
+   {
+    "y": 224,
+    "h": 149
+   }
+  ],
+  "docW": 834,
+  "overflowX": false,
+  "overOnly": 11,
+  "summary": "E major pentatonic · over A major",
+  "line": "Shared C♯ E (3 5)·Scale only B F♯ G♯ (2 6 7)·Over only A (R)"
+ },
+ "f4_e_over_a_834_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 435,
+   "w": 802,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 383,
+   "w": 802,
+   "h": 442
+  },
+  "sum": {
+   "x": 16,
+   "y": 395,
+   "w": 223.484375,
+   "h": 20
+  },
+  "ovline": {
+   "x": 255.484375,
+   "y": 396,
+   "w": 460.515625,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 170,
+   "w": 90.484375,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 66
+   },
+   {
+    "y": 224,
+    "h": 149
+   }
+  ],
+  "docW": 834,
+  "overflowX": false,
+  "overOnly": 11,
+  "summary": "E major pentatonic · over A major",
+  "line": "Shared C♯ E (3 5)·Scale only B F♯ G♯ (2 6 7)·Over only A (R)"
+ },
+ "f4_e_over_a_1280_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 325,
+   "w": 1248,
+   "h": 376
+  },
+  "board": {
+   "x": 16,
+   "y": 283,
+   "w": 1248,
+   "h": 468
+  },
+  "sum": {
+   "x": 16,
+   "y": 290,
+   "w": 223.484375,
+   "h": 20
+  },
+  "ovline": {
+   "x": 255.484375,
+   "y": 291,
+   "w": 460.515625,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 166,
+   "w": 90.484375,
+   "h": 34
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 52
+   },
+   {
+    "y": 210,
+    "h": 63
+   }
+  ],
+  "docW": 1280,
+  "overflowX": false,
+  "overOnly": 11,
+  "summary": "E major pentatonic · over A major",
+  "line": "Shared C♯ E (3 5)·Scale only B F♯ G♯ (2 6 7)·Over only A (R)"
+ },
+ "f4_e_over_a_1280_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 325,
+   "w": 1248,
+   "h": 376
+  },
+  "board": {
+   "x": 16,
+   "y": 283,
+   "w": 1248,
+   "h": 468
+  },
+  "sum": {
+   "x": 16,
+   "y": 290,
+   "w": 223.484375,
+   "h": 20
+  },
+  "ovline": {
+   "x": 255.484375,
+   "y": 291,
+   "w": 460.515625,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 166,
+   "w": 90.484375,
+   "h": 34
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 52
+   },
+   {
+    "y": 210,
+    "h": 63
+   }
+  ],
+  "docW": 1280,
+  "overflowX": false,
+  "overOnly": 11,
+  "summary": "E major pentatonic · over A major",
+  "line": "Shared C♯ E (3 5)·Scale only B F♯ G♯ (2 6 7)·Over only A (R)"
+ },
+ "f5_caged_kept_e_over_a_pent_390_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 607,
+   "w": 358,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 539,
+   "w": 358,
+   "h": 458
+  },
+  "sum": {
+   "x": 16,
+   "y": 539,
+   "w": 299.359375,
+   "h": 20
+  },
+  "ovline": {
+   "x": 16,
+   "y": 561,
+   "w": 358,
+   "h": 38
+  },
+  "panel": null,
+  "over": {
+   "x": 16,
+   "y": 328,
+   "w": 165.40625,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 166,
+    "h": 206
+   },
+   {
+    "y": 382,
+    "h": 147
+   }
+  ],
+  "docW": 390,
+  "overflowX": false,
+  "overOnly": 11,
+  "summary": "E major pentatonic · over A major pentatonic",
+  "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)"
+ },
+ "f5_caged_kept_e_over_a_pent_390_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 607,
+   "w": 358,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 539,
+   "w": 358,
+   "h": 458
+  },
+  "sum": {
+   "x": 16,
+   "y": 539,
+   "w": 299.359375,
+   "h": 20
+  },
+  "ovline": {
+   "x": 16,
+   "y": 561,
+   "w": 358,
+   "h": 38
+  },
+  "panel": null,
+  "over": {
+   "x": 16,
+   "y": 328,
+   "w": 165.40625,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 166,
+    "h": 206
+   },
+   {
+    "y": 382,
+    "h": 147
+   }
+  ],
+  "docW": 390,
+  "overflowX": false,
+  "overOnly": 11,
+  "summary": "E major pentatonic · over A major pentatonic",
+  "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)"
+ },
+ "f5_caged_kept_e_over_a_pent_834_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 435,
+   "w": 802,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 383,
+   "w": 802,
+   "h": 442
+  },
+  "sum": {
+   "x": 16,
+   "y": 395,
+   "w": 299.359375,
+   "h": 20
+  },
+  "ovline": {
+   "x": 331.359375,
+   "y": 396,
+   "w": 461.546875,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 170,
+   "w": 165.40625,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 66
+   },
+   {
+    "y": 224,
+    "h": 149
+   }
+  ],
+  "docW": 834,
+  "overflowX": false,
+  "overOnly": 11,
+  "summary": "E major pentatonic · over A major pentatonic",
+  "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)"
+ },
+ "f5_caged_kept_e_over_a_pent_834_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 435,
+   "w": 802,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 383,
+   "w": 802,
+   "h": 442
+  },
+  "sum": {
+   "x": 16,
+   "y": 395,
+   "w": 299.359375,
+   "h": 20
+  },
+  "ovline": {
+   "x": 331.359375,
+   "y": 396,
+   "w": 461.546875,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 170,
+   "w": 165.40625,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 66
+   },
+   {
+    "y": 224,
+    "h": 149
+   }
+  ],
+  "docW": 834,
+  "overflowX": false,
+  "overOnly": 11,
+  "summary": "E major pentatonic · over A major pentatonic",
+  "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)"
+ },
+ "f5_caged_kept_e_over_a_pent_1280_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 325,
+   "w": 1248,
+   "h": 376
+  },
+  "board": {
+   "x": 16,
+   "y": 283,
+   "w": 1248,
+   "h": 468
+  },
+  "sum": {
+   "x": 16,
+   "y": 290,
+   "w": 299.359375,
+   "h": 20
+  },
+  "ovline": {
+   "x": 331.359375,
+   "y": 291,
+   "w": 461.546875,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 166,
+   "w": 165.40625,
+   "h": 34
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 52
+   },
+   {
+    "y": 210,
+    "h": 63
+   }
+  ],
+  "docW": 1280,
+  "overflowX": false,
+  "overOnly": 11,
+  "summary": "E major pentatonic · over A major pentatonic",
+  "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)"
+ },
+ "f5_caged_kept_e_over_a_pent_1280_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 325,
+   "w": 1248,
+   "h": 376
+  },
+  "board": {
+   "x": 16,
+   "y": 283,
+   "w": 1248,
+   "h": 468
+  },
+  "sum": {
+   "x": 16,
+   "y": 290,
+   "w": 299.359375,
+   "h": 20
+  },
+  "ovline": {
+   "x": 331.359375,
+   "y": 291,
+   "w": 461.546875,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 166,
+   "w": 165.40625,
+   "h": 34
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 52
+   },
+   {
+    "y": 210,
+    "h": 63
+   }
+  ],
+  "docW": 1280,
+  "overflowX": false,
+  "overOnly": 11,
+  "summary": "E major pentatonic · over A major pentatonic",
+  "line": "Shared E F♯ B C♯ (R 2 5 6)·Scale only G♯ (3)·Over only A (4)"
+ },
+ "f6_caged_kept_e_over_b_390_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 537,
+   "w": 358,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 469,
+   "w": 358,
+   "h": 458
+  },
+  "sum": {
+   "x": 16,
+   "y": 469,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 16,
+   "y": 491,
+   "w": 358,
+   "h": 38
+  },
+  "panel": null,
+  "over": {
+   "x": 229,
+   "y": 258,
+   "w": 89.75,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 166,
+    "h": 136
+   },
+   {
+    "y": 312,
+    "h": 147
+   }
+  ],
+  "docW": 390,
+  "overflowX": false,
+  "overOnly": 10,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f6_caged_kept_e_over_b_390_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 537,
+   "w": 358,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 469,
+   "w": 358,
+   "h": 458
+  },
+  "sum": {
+   "x": 16,
+   "y": 469,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 16,
+   "y": 491,
+   "w": 358,
+   "h": 38
+  },
+  "panel": null,
+  "over": {
+   "x": 229,
+   "y": 258,
+   "w": 89.75,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 166,
+    "h": 136
+   },
+   {
+    "y": 312,
+    "h": 147
+   }
+  ],
+  "docW": 390,
+  "overflowX": false,
+  "overOnly": 10,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f6_caged_kept_e_over_b_834_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 435,
+   "w": 802,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 383,
+   "w": 802,
+   "h": 442
+  },
+  "sum": {
+   "x": 16,
+   "y": 395,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 254.53125,
+   "y": 396,
+   "w": 468.453125,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 170,
+   "w": 89.75,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 66
+   },
+   {
+    "y": 224,
+    "h": 149
+   }
+  ],
+  "docW": 834,
+  "overflowX": false,
+  "overOnly": 10,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f6_caged_kept_e_over_b_834_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 435,
+   "w": 802,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 383,
+   "w": 802,
+   "h": 442
+  },
+  "sum": {
+   "x": 16,
+   "y": 395,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 254.53125,
+   "y": 396,
+   "w": 468.453125,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 170,
+   "w": 89.75,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 66
+   },
+   {
+    "y": 224,
+    "h": 149
+   }
+  ],
+  "docW": 834,
+  "overflowX": false,
+  "overOnly": 10,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f6_caged_kept_e_over_b_1280_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 325,
+   "w": 1248,
+   "h": 376
+  },
+  "board": {
+   "x": 16,
+   "y": 283,
+   "w": 1248,
+   "h": 468
+  },
+  "sum": {
+   "x": 16,
+   "y": 290,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 254.53125,
+   "y": 291,
+   "w": 468.453125,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 166,
+   "w": 89.75,
+   "h": 34
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 52
+   },
+   {
+    "y": 210,
+    "h": 63
+   }
+  ],
+  "docW": 1280,
+  "overflowX": false,
+  "overOnly": 10,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f6_caged_kept_e_over_b_1280_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 325,
+   "w": 1248,
+   "h": 376
+  },
+  "board": {
+   "x": 16,
+   "y": 283,
+   "w": 1248,
+   "h": 468
+  },
+  "sum": {
+   "x": 16,
+   "y": 290,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 254.53125,
+   "y": 291,
+   "w": 468.453125,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 166,
+   "w": 89.75,
+   "h": 34
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 52
+   },
+   {
+    "y": 210,
+    "h": 63
+   }
+  ],
+  "docW": 1280,
+  "overflowX": false,
+  "overOnly": 10,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f7_e_over_b_position4_390_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 607,
+   "w": 358,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 469,
+   "w": 358,
+   "h": 582
+  },
+  "sum": {
+   "x": 16,
+   "y": 481,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 16,
+   "y": 561,
+   "w": 358,
+   "h": 38
+  },
+  "panel": null,
+  "over": {
+   "x": 229,
+   "y": 258,
+   "w": 89.75,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 166,
+    "h": 136
+   },
+   {
+    "y": 312,
+    "h": 147
+   }
+  ],
+  "docW": 390,
+  "overflowX": false,
+  "overOnly": 4,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f7_e_over_b_position4_390_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 607,
+   "w": 358,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 469,
+   "w": 358,
+   "h": 582
+  },
+  "sum": {
+   "x": 16,
+   "y": 481,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 16,
+   "y": 561,
+   "w": 358,
+   "h": 38
+  },
+  "panel": null,
+  "over": {
+   "x": 229,
+   "y": 258,
+   "w": 89.75,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 166,
+    "h": 136
+   },
+   {
+    "y": 312,
+    "h": 147
+   }
+  ],
+  "docW": 390,
+  "overflowX": false,
+  "overOnly": 4,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f7_e_over_b_position4_834_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 455,
+   "w": 802,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 383,
+   "w": 802,
+   "h": 536
+  },
+  "sum": {
+   "x": 16,
+   "y": 395,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 24,
+   "y": 429,
+   "w": 468.453125,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 170,
+   "w": 89.75,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 66
+   },
+   {
+    "y": 224,
+    "h": 149
+   }
+  ],
+  "docW": 834,
+  "overflowX": false,
+  "overOnly": 4,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f7_e_over_b_position4_834_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 455,
+   "w": 802,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 383,
+   "w": 802,
+   "h": 536
+  },
+  "sum": {
+   "x": 16,
+   "y": 395,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 24,
+   "y": 429,
+   "w": 468.453125,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 170,
+   "w": 89.75,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 66
+   },
+   {
+    "y": 224,
+    "h": 149
+   }
+  ],
+  "docW": 834,
+  "overflowX": false,
+  "overOnly": 4,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f7_e_over_b_position4_1280_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 325,
+   "w": 1248,
+   "h": 376
+  },
+  "board": {
+   "x": 16,
+   "y": 283,
+   "w": 1248,
+   "h": 532
+  },
+  "sum": {
+   "x": 16,
+   "y": 290,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 440.921875,
+   "y": 291,
+   "w": 468.453125,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 166,
+   "w": 89.75,
+   "h": 34
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 52
+   },
+   {
+    "y": 210,
+    "h": 63
+   }
+  ],
+  "docW": 1280,
+  "overflowX": false,
+  "overOnly": 4,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f7_e_over_b_position4_1280_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 325,
+   "w": 1248,
+   "h": 376
+  },
+  "board": {
+   "x": 16,
+   "y": 283,
+   "w": 1248,
+   "h": 532
+  },
+  "sum": {
+   "x": 16,
+   "y": 290,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 440.921875,
+   "y": 291,
+   "w": 468.453125,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 166,
+   "w": 89.75,
+   "h": 34
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 52
+   },
+   {
+    "y": 210,
+    "h": 63
+   }
+  ],
+  "docW": 1280,
+  "overflowX": false,
+  "overOnly": 4,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f8_off_390_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 521,
+   "w": 358,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 469,
+   "w": 358,
+   "h": 442
+  },
+  "sum": {
+   "x": 16,
+   "y": 481,
+   "w": 126.28125,
+   "h": 20
+  },
+  "ovline": null,
+  "panel": null,
+  "over": {
+   "x": 229,
+   "y": 258,
+   "w": 74.734375,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 166,
+    "h": 136
+   },
+   {
+    "y": 312,
+    "h": 147
+   }
+  ],
+  "docW": 390,
+  "overflowX": false,
+  "overOnly": 0,
+  "summary": "E major pentatonic",
+  "line": null
+ },
+ "f8_off_390_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 521,
+   "w": 358,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 469,
+   "w": 358,
+   "h": 442
+  },
+  "sum": {
+   "x": 16,
+   "y": 481,
+   "w": 126.28125,
+   "h": 20
+  },
+  "ovline": null,
+  "panel": null,
+  "over": {
+   "x": 229,
+   "y": 258,
+   "w": 74.734375,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 166,
+    "h": 136
+   },
+   {
+    "y": 312,
+    "h": 147
+   }
+  ],
+  "docW": 390,
+  "overflowX": false,
+  "overOnly": 0,
+  "summary": "E major pentatonic",
+  "line": null
+ },
+ "f8_off_834_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 435,
+   "w": 802,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 383,
+   "w": 802,
+   "h": 442
+  },
+  "sum": {
+   "x": 16,
+   "y": 395,
+   "w": 126.28125,
+   "h": 20
+  },
+  "ovline": null,
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 170,
+   "w": 74.734375,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 66
+   },
+   {
+    "y": 224,
+    "h": 149
+   }
+  ],
+  "docW": 834,
+  "overflowX": false,
+  "overOnly": 0,
+  "summary": "E major pentatonic",
+  "line": null
+ },
+ "f8_off_834_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 435,
+   "w": 802,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 383,
+   "w": 802,
+   "h": 442
+  },
+  "sum": {
+   "x": 16,
+   "y": 395,
+   "w": 126.28125,
+   "h": 20
+  },
+  "ovline": null,
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 170,
+   "w": 74.734375,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 66
+   },
+   {
+    "y": 224,
+    "h": 149
+   }
+  ],
+  "docW": 834,
+  "overflowX": false,
+  "overOnly": 0,
+  "summary": "E major pentatonic",
+  "line": null
+ },
+ "f8_off_1280_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 325,
+   "w": 1248,
+   "h": 376
+  },
+  "board": {
+   "x": 16,
+   "y": 283,
+   "w": 1248,
+   "h": 468
+  },
+  "sum": {
+   "x": 16,
+   "y": 290,
+   "w": 126.28125,
+   "h": 20
+  },
+  "ovline": null,
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 166,
+   "w": 74.734375,
+   "h": 34
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 52
+   },
+   {
+    "y": 210,
+    "h": 63
+   }
+  ],
+  "docW": 1280,
+  "overflowX": false,
+  "overOnly": 0,
+  "summary": "E major pentatonic",
+  "line": null
+ },
+ "f8_off_1280_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 325,
+   "w": 1248,
+   "h": 376
+  },
+  "board": {
+   "x": 16,
+   "y": 283,
+   "w": 1248,
+   "h": 468
+  },
+  "sum": {
+   "x": 16,
+   "y": 290,
+   "w": 126.28125,
+   "h": 20
+  },
+  "ovline": null,
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 166,
+   "w": 74.734375,
+   "h": 34
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 52
+   },
+   {
+    "y": 210,
+    "h": 63
+   }
+  ],
+  "docW": 1280,
+  "overflowX": false,
+  "overOnly": 0,
+  "summary": "E major pentatonic",
+  "line": null
+ },
+ "f9_filter_highlight_390_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 858.75,
+   "w": 358,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 790.75,
+   "w": 358,
+   "h": 458
+  },
+  "sum": {
+   "x": 16,
+   "y": 790.75,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 16,
+   "y": 812.75,
+   "w": 358,
+   "h": 38
+  },
+  "panel": null,
+  "over": {
+   "x": 229,
+   "y": 258,
+   "w": 89.75,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 166,
+    "h": 136
+   },
+   {
+    "y": 312,
+    "h": 147
+   }
+  ],
+  "docW": 390,
+  "overflowX": false,
+  "overOnly": 10,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f9_filter_highlight_390_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 858.75,
+   "w": 358,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 790.75,
+   "w": 358,
+   "h": 458
+  },
+  "sum": {
+   "x": 16,
+   "y": 790.75,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 16,
+   "y": 812.75,
+   "w": 358,
+   "h": 38
+  },
+  "panel": null,
+  "over": {
+   "x": 229,
+   "y": 258,
+   "w": 89.75,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 166,
+    "h": 136
+   },
+   {
+    "y": 312,
+    "h": 147
+   }
+  ],
+  "docW": 390,
+  "overflowX": false,
+  "overOnly": 10,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f9_filter_highlight_834_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 566.375,
+   "w": 802,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 514.375,
+   "w": 802,
+   "h": 442
+  },
+  "sum": {
+   "x": 16,
+   "y": 526.375,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 254.53125,
+   "y": 527.375,
+   "w": 468.453125,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 170,
+   "w": 89.75,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 66
+   },
+   {
+    "y": 224,
+    "h": 149
+   }
+  ],
+  "docW": 834,
+  "overflowX": false,
+  "overOnly": 10,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f9_filter_highlight_834_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 566.375,
+   "w": 802,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 514.375,
+   "w": 802,
+   "h": 442
+  },
+  "sum": {
+   "x": 16,
+   "y": 526.375,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 254.53125,
+   "y": 527.375,
+   "w": 468.453125,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 170,
+   "w": 89.75,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 66
+   },
+   {
+    "y": 224,
+    "h": 149
+   }
+  ],
+  "docW": 834,
+  "overflowX": false,
+  "overOnly": 10,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f9_filter_highlight_1280_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 442.375,
+   "w": 1248,
+   "h": 376
+  },
+  "board": {
+   "x": 16,
+   "y": 400.375,
+   "w": 1248,
+   "h": 468
+  },
+  "sum": {
+   "x": 16,
+   "y": 407.375,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 254.53125,
+   "y": 408.375,
+   "w": 468.453125,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 166,
+   "w": 89.75,
+   "h": 34
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 52
+   },
+   {
+    "y": 210,
+    "h": 63
+   }
+  ],
+  "docW": 1280,
+  "overflowX": false,
+  "overOnly": 10,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f9_filter_highlight_1280_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 442.375,
+   "w": 1248,
+   "h": 376
+  },
+  "board": {
+   "x": 16,
+   "y": 400.375,
+   "w": 1248,
+   "h": 468
+  },
+  "sum": {
+   "x": 16,
+   "y": 407.375,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 254.53125,
+   "y": 408.375,
+   "w": 468.453125,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 166,
+   "w": 89.75,
+   "h": 34
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 52
+   },
+   {
+    "y": 210,
+    "h": 63
+   }
+  ],
+  "docW": 1280,
+  "overflowX": false,
+  "overOnly": 10,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f10_degree_row_in_board_390_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 611,
+   "w": 358,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 469,
+   "w": 358,
+   "h": 532
+  },
+  "sum": {
+   "x": 16,
+   "y": 469,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 16,
+   "y": 491,
+   "w": 358,
+   "h": 38
+  },
+  "panel": null,
+  "over": {
+   "x": 229,
+   "y": 258,
+   "w": 89.75,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 166,
+    "h": 136
+   },
+   {
+    "y": 312,
+    "h": 147
+   }
+  ],
+  "docW": 390,
+  "overflowX": false,
+  "overOnly": 10,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f10_degree_row_in_board_390_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 611,
+   "w": 358,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 469,
+   "w": 358,
+   "h": 532
+  },
+  "sum": {
+   "x": 16,
+   "y": 469,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 16,
+   "y": 491,
+   "w": 358,
+   "h": 38
+  },
+  "panel": null,
+  "over": {
+   "x": 229,
+   "y": 258,
+   "w": 89.75,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 166,
+    "h": 136
+   },
+   {
+    "y": 312,
+    "h": 147
+   }
+  ],
+  "docW": 390,
+  "overflowX": false,
+  "overOnly": 10,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f10_degree_row_in_board_834_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 509,
+   "w": 802,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 383,
+   "w": 802,
+   "h": 516
+  },
+  "sum": {
+   "x": 16,
+   "y": 395,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 254.53125,
+   "y": 396,
+   "w": 468.453125,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 170,
+   "w": 89.75,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 66
+   },
+   {
+    "y": 224,
+    "h": 149
+   }
+  ],
+  "docW": 834,
+  "overflowX": false,
+  "overOnly": 10,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f10_degree_row_in_board_834_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 509,
+   "w": 802,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 383,
+   "w": 802,
+   "h": 516
+  },
+  "sum": {
+   "x": 16,
+   "y": 395,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 254.53125,
+   "y": 396,
+   "w": 468.453125,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 170,
+   "w": 89.75,
+   "h": 44
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 66
+   },
+   {
+    "y": 224,
+    "h": 149
+   }
+  ],
+  "docW": 834,
+  "overflowX": false,
+  "overOnly": 10,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f10_degree_row_in_board_1280_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 385,
+   "w": 1248,
+   "h": 376
+  },
+  "board": {
+   "x": 16,
+   "y": 283,
+   "w": 1248,
+   "h": 528
+  },
+  "sum": {
+   "x": 16,
+   "y": 290,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 254.53125,
+   "y": 291,
+   "w": 468.453125,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 166,
+   "w": 89.75,
+   "h": 34
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 52
+   },
+   {
+    "y": 210,
+    "h": 63
+   }
+  ],
+  "docW": 1280,
+  "overflowX": false,
+  "overOnly": 10,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f10_degree_row_in_board_1280_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 385,
+   "w": 1248,
+   "h": 376
+  },
+  "board": {
+   "x": 16,
+   "y": 283,
+   "w": 1248,
+   "h": 528
+  },
+  "sum": {
+   "x": 16,
+   "y": 290,
+   "w": 222.53125,
+   "h": 20
+  },
+  "ovline": {
+   "x": 254.53125,
+   "y": 291,
+   "w": 468.453125,
+   "h": 18
+  },
+  "panel": null,
+  "over": {
+   "x": 459.53125,
+   "y": 166,
+   "w": 89.75,
+   "h": 34
+  },
+  "bars": [
+   {
+    "y": 148,
+    "h": 52
+   },
+   {
+    "y": 210,
+    "h": 63
+   }
+  ],
+  "docW": 1280,
+  "overflowX": false,
+  "overOnly": 10,
+  "summary": "E major pentatonic · over B major",
+  "line": "Shared B F♯ (R 5)·Scale only C♯ E G♯ (2 4 6)·Over only D♯ (3)"
+ },
+ "f0_v057_baseline_390_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 521,
+   "w": 358,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 469,
+   "w": 358,
+   "h": 442
+  },
+  "sum": {
+   "x": 16,
+   "y": 481,
+   "w": 126.28125,
+   "h": 20
+  },
+  "ovline": null,
+  "panel": null,
+  "over": null,
+  "bars": [
+   {
+    "y": 166,
+    "h": 136
+   },
+   {
+    "y": 312,
+    "h": 147
+   }
+  ],
+  "docW": 390,
+  "overflowX": false,
+  "overOnly": 0,
+  "summary": "E major pentatonic",
+  "line": null
+ },
+ "f0_v057_baseline_390_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 521,
+   "w": 358,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 469,
+   "w": 358,
+   "h": 442
+  },
+  "sum": {
+   "x": 16,
+   "y": 481,
+   "w": 126.28125,
+   "h": 20
+  },
+  "ovline": null,
+  "panel": null,
+  "over": null,
+  "bars": [
+   {
+    "y": 166,
+    "h": 136
+   },
+   {
+    "y": 312,
+    "h": 147
+   }
+  ],
+  "docW": 390,
+  "overflowX": false,
+  "overOnly": 0,
+  "summary": "E major pentatonic",
+  "line": null
+ },
+ "f0_v057_baseline_834_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 435,
+   "w": 802,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 383,
+   "w": 802,
+   "h": 442
+  },
+  "sum": {
+   "x": 16,
+   "y": 395,
+   "w": 126.28125,
+   "h": 20
+  },
+  "ovline": null,
+  "panel": null,
+  "over": null,
+  "bars": [
+   {
+    "y": 148,
+    "h": 66
+   },
+   {
+    "y": 224,
+    "h": 149
+   }
+  ],
+  "docW": 834,
+  "overflowX": false,
+  "overOnly": 0,
+  "summary": "E major pentatonic",
+  "line": null
+ },
+ "f0_v057_baseline_834_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 435,
+   "w": 802,
+   "h": 334
+  },
+  "board": {
+   "x": 16,
+   "y": 383,
+   "w": 802,
+   "h": 442
+  },
+  "sum": {
+   "x": 16,
+   "y": 395,
+   "w": 126.28125,
+   "h": 20
+  },
+  "ovline": null,
+  "panel": null,
+  "over": null,
+  "bars": [
+   {
+    "y": 148,
+    "h": 66
+   },
+   {
+    "y": 224,
+    "h": 149
+   }
+  ],
+  "docW": 834,
+  "overflowX": false,
+  "overOnly": 0,
+  "summary": "E major pentatonic",
+  "line": null
+ },
+ "f0_v057_baseline_1280_dark": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 325,
+   "w": 1248,
+   "h": 376
+  },
+  "board": {
+   "x": 16,
+   "y": 283,
+   "w": 1248,
+   "h": 468
+  },
+  "sum": {
+   "x": 16,
+   "y": 290,
+   "w": 126.28125,
+   "h": 20
+  },
+  "ovline": null,
+  "panel": null,
+  "over": null,
+  "bars": [
+   {
+    "y": 148,
+    "h": 52
+   },
+   {
+    "y": 210,
+    "h": 63
+   }
+  ],
+  "docW": 1280,
+  "overflowX": false,
+  "overOnly": 0,
+  "summary": "E major pentatonic",
+  "line": null
+ },
+ "f0_v057_baseline_1280_light": {
+  "stick": true,
+  "neck": {
+   "x": 16,
+   "y": 325,
+   "w": 1248,
+   "h": 376
+  },
+  "board": {
+   "x": 16,
+   "y": 283,
+   "w": 1248,
+   "h": 468
+  },
+  "sum": {
+   "x": 16,
+   "y": 290,
+   "w": 126.28125,
+   "h": 20
+  },
+  "ovline": null,
+  "panel": null,
+  "over": null,
+  "bars": [
+   {
+    "y": 148,
+    "h": 52
+   },
+   {
+    "y": 210,
+    "h": 63
+   }
+  ],
+  "docW": 1280,
+  "overflowX": false,
+  "overOnly": 0,
+  "summary": "E major pentatonic",
+  "line": null
+ }
+}
