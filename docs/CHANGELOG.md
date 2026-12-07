@@ -2,6 +2,12 @@
 
 One entry per round, newest first. Rounds before this file was created (v0.21 to v0.50) are recorded in the claude.ai Project "Guitar Fretboard Trainer App" (`claude/fretboard-trainer-*.md`) and in the pull requests.
 
+## Docs · Harmony tab and Over update mock-up (2026-12-03) — PR #40, branch `overlay-mockup-2026-12-02`, on `main` b85ab1c
+No app code changed; the version stays v0.57. Record `docs/reviews/Harmony_Mockup_2026-12-03.md`; harness patch (replaces the overlay one), capture script, interval check and measures in `docs/reviews/harmony_2026-12-03/`; canvas pages "Over · 3 Dec" and "Harmony · 3 Dec" at https://claude.ai/artifact/4XNUewAPLmnwD2m7K3VPSB. HANDOFF §4: 46–48 and 73–85 settled, 70 superseded, the 2 Dec numbering clashes resolved (Over 73–76 → 82–85, curriculum 74–77 → 86–89), new 90–92. BACKLOG §4 arpeggios: home moved to Chord · Arpeggio.
+
+## Docs · Overlay (Over) mock-up (2026-12-02) — branch `overlay-mockup-2026-12-02`, on `layout-v057-2026-11-30`
+No app code changed; the version stays v0.57. Record `docs/reviews/Overlay_Mockup_2026-12-02.md`, harness patch, capture script and measures in `docs/reviews/overlay_2026-12-02/`; canvas https://claude.ai/artifact/4XNUewAPLmnwD2m7K3VPSB. HANDOFF §4 gains items 45–76; BACKLOG §4 logs arpeggios and fingering.
+
 ## v0.57 · Layout round on TC's 30 Nov feedback (2026-11-30) — PR #39, branch `layout-v057-2026-11-30`, on `main` 4632423 (#38 merged)
 Spelling in this entry and in new docs is American from here on (TC 30 Nov); older entries are left as written.
 - **Feedback address** (HANDOFF §4 item 25): `FEEDBACK` = troycaruanamusic@gmail.com in `apps/fretboard/about.js`, mail only. Help now shows Feedback, its jump link and the Privacy sentence about it; the build no longer warns.
