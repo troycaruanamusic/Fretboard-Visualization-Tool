@@ -19,6 +19,7 @@ Labels as in the spec: **[F]** fact, **[I]** inference, **[O]** opinion. Nothing
 ## Spec value replaces audit value
 From the spec's section 7.2 (the audit = `docs/reviews/Function_Design_Audit.md`).
 
+| Item | Audit value | Spec value | Why |
 |---|---|---|---|
 | Type scale (item 99) | 12 · 14 · 16 · 20; weights 400 / 600 / 800 | 12 · 14 · 16 · 20 (+ 24 for Identify's chord name); weights 400 / 500 / 600; Fira Sans Condensed + Fira Sans | The sizes agree; weights and faces from the baseline |
 | Mapping | 20 title; 15 tabs; 14 controls; 13 / 12.5 lists and rulers; 11 captions | Title 20 · tabs and controls 16 · list rows and Help 14 · captions, tags, headers, fret numbers 12 | 11 sizes → 4 |
