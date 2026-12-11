@@ -47,9 +47,9 @@ Source: `docs/reviews/Function_Design_Audit.md` §5. All proposed; none accepted
 1. **Neck first on phones** (mock-up A; item 94). Head menu, Key and Scale on one row, Display button, summary line hidden while it repeats, sentence under the neck. Effort M.
 2. **Present** (mock-up B; item 95). The neck sized for a room; interim: first run at 1,600 px and wider picks XL and 0–15. Effort M (interim S).
 3. **One shape first; the ruler as the color key** (mock-up C; items 96–97). First run opens on Position 1 C; ruler spans colored whenever the dots are. Effort S.
-4. **Marker labels half the marker** (mock-up D; item 98), then the type scale 12 · 14 · 16 · 20 with three weights (item 99). Effort S, then M.
+4. **Marker labels half the marker** (mock-up D; item 98), then the type scale 12 · 14 · 16 · 20 with three weights (item 99). Effort S, then M. The family spec sets the scale and faces (9 Dec, §8 below).
 5. **Links open to fit the screen** (item 100). Effort S.
-6. **Gold and CAGED apart** (items 101–102). Effort S once decided.
+6. **Gold and CAGED apart** (items 101–102). Effort S once decided. The family spec's answer: no gold in this app (item 108, §8 below).
 7. **Touch widths to 44 px** (Position numbers, Octaves, numerals, ‹ ›, − +, ▲ ▼, ☆). Effort S.
 8. **Cut the repeats** (summary line, panel hint, Filter label). Effort S.
 9. **String numbers on the neck** (item 103). Effort S.
@@ -68,3 +68,11 @@ Logged as TC asked on 4 Dec, to inform later steps. **Everything here is tentati
 - **Non-video formats under thought:** in-app lessons (short text steps that open preset views); audio with synced scrolling tab; written lessons with diagrams and audio; short hands-only clips; animated fretboard playback (recordable for social clips); live group classes; a workbook; practice packs pairing backing tracks with ChordCharts charts; in-app drills, quizzes and ear training.
 - **Planned feature, tentative: an in-app lesson player.** Each lesson a scripted, steppable run of fretboard states (light the root → add the 3rd → add the 5th → move to the A shape) with captions and recorded audio. Built once; lessons are then step lists plus an audio file; synced tab could join later.
 - **Chord relationships** (♭7 of V = 4 of I; the IV's tones in the key; what Vsus4 means for I): a flow or Sankey-style view of a typed progression, Nashville numbers first, for intermediate and advanced players of any instrument. Likely a separate view or app, not the Harmony tab (which shows movement on the neck).
+
+## 8. Family design system (9 Dec 2026): the design build
+Source: `docs/family/README.md` (this app's "Spec value replaces audit value" table); the spec is in the ChordCharts repo. Proposed; waits for HANDOFF §4 items 107–110, the audit's items 93–104 and the watch-first session (item 56). One build, after ChordCharts, Chord Paths and the steel app.
+1. Tokens: the family neutrals in `core/design.css` (Light, Dark; Stage and High contrast keep their neutrals), the board on `panel`, fret wires and inlays on `edge`, `gray` for the other-note dot. Effort S.
+2. On = an ink fill: segmented controls, Major / Minor, the tabs as one segmented control in the head; Key without gold. Effort S–M.
+3. Type: Fira Sans Condensed + Fira Sans self-hosted, the signs face in place of "FT Music"; 12 · 14 · 16 · 20; captions in sentence case. Effort M.
+4. Shapes: 1.5 px ink edges with no fill, radius 8 / 12, marker corner 20 %, drawn icons for the typed glyphs. Effort M.
+5. Checks: this repo's audit scripts and the family's `family_tests.py` re-run on the new values.
